@@ -216,11 +216,11 @@
             </p>
           </div>
           <div class="card">
-            <h3>A merge check for coverage</h3>
+            <h3>Merge checks for coverage</h3>
             <p>
-              "Coverage meets the bar" shows on the pull request whether coverage is under the
-              thresholds you set in the pipeline, or dropped more points than you allow. On
-              Bitbucket Premium, make it required and it blocks the merge.
+              "Coverage: whole repository" and "Coverage: changed lines" show on the pull request
+              whether coverage is under your targets, or dropped more points than you allow. On
+              Bitbucket Premium, make them required and they block the merge.
             </p>
           </div>
           <div class="card">
@@ -280,9 +280,10 @@
           <li>
             <h3>Optional: block merges</h3>
             <p>
-              Enable custom merge checks once in Workspace settings, then add "Coverage meets the
-              bar" in Repository settings → Custom merge checks. On
-              Bitbucket Premium, tick required to block merges that fail it.
+              Enable custom merge checks once in Workspace settings, then add "Coverage: whole
+              repository" and "Coverage: changed lines" in Repository settings → Custom merge
+              checks. Without Premium they show on the pull request but don't block it; on
+              Bitbucket Premium, tick required to block merges that fail them.
             </p>
           </li>
         </ol>
