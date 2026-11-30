@@ -136,8 +136,9 @@
           Under <strong>By group</strong>, click <strong>Check members and other uses</strong>. AccessLens
           reads Jira at that moment and lists the group's members, the products it gives access to,
           the notification schemes that email it, the filters that are shared with it, editable by it,
-          emailed to it or name it in JQL, and the dashboards shared with it. Run it before you delete
-          or rename a group.
+          emailed to it or name it in JQL, and the dashboards shared with it. Dashboards are looked up
+          twice, as AccessLens and as you, so a dashboard shared with the group shows up if either of
+          you can see it. Run it before you delete or rename a group.
         </p>
         <p>
           Some places can't be checked: global permissions, issue security levels, workflows, group
