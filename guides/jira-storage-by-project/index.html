@@ -48,7 +48,7 @@
             "name": "Can I see Jira Cloud storage by project?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not in Jira itself, as of December 2026. Atlassian's knowledge base has a Python script that adds up attachment sizes per project, and the browser snippet in this guide does the same without an API token. JRACLOUD-75922 asks for it in the product."
+              "text": "Not in Jira itself (checked December 2026). Atlassian's knowledge base has a Python script that adds up attachment sizes per project, and the browser snippet in this guide does the same without an API token. JRACLOUD-75922 asks for it in the product."
             }
           },
           {
@@ -144,7 +144,7 @@
           <li><a href="#native">What Jira shows you</a></li>
           <li><a href="#per-project">Storage per project</a></li>
           <li><a href="#delete">Freeing space</a></li>
-          <li><a href="#compare">Side by side</a></li>
+          <li><a href="#compare">Options compared</a></li>
           <li><a href="#faq">Questions</a></li>
           <li><a href="#satchel">Where Satchel fits</a></li>
         </ol>
@@ -159,24 +159,24 @@
         <p class="manual__meta">Jira Cloud · Updated <time datetime="2026-12-03">3 December 2026</time></p>
 
         <p class="manual__lede">
-          The site is close to its storage limit and nobody can say which project filled it. Or
-          finance asks why the number jumped last quarter. Or you open one old issue and find the
-          same screen recording attached twice. Jira Cloud gives you one total per app, so the first
-          job is finding out where the space went.
+          The site is close to its storage limit, nobody can say which project filled it, and the
+          first old issue you open has the same screen recording attached twice. Jira Cloud gives you
+          one storage total per app, so before you delete anything you need to know where the space
+          went.
         </p>
         <p>
-          We make Satchel for Jira, one of the apps that report storage per project, so weigh the
-          last section with that in mind. Everything before it works on any Jira Cloud site with no
-          app installed.
+          We make Satchel for Jira, an app that reports storage per project, and it comes up in the
+          last section. Everything before that works on any Jira Cloud site with no app installed.
         </p>
 
         <h2 id="native">What Jira Cloud shows you</h2>
         <p>
-          Site admins can see storage in Atlassian Administration: open the site, then
-          <strong>Site settings</strong> and <strong>Storage</strong>. For each app on the site you get
-          the storage used and, unless the plan has no limit, the amount left
-          (<a href="https://support.atlassian.com/security-and-access-policies/docs/track-storage-and-move-data-across-products/">Atlassian's storage page</a>).
-          Attachments are most of what fills it.
+          Site admins can see storage in Atlassian Administration: select the site (under
+          <strong>Apps</strong> in the newer admin layout), then <strong>Site settings</strong> and
+          <strong>Storage</strong>. For each app on the site you get the storage used and, unless the
+          plan has no limit, the amount left. Atlassian's
+          <a href="https://support.atlassian.com/security-and-access-policies/docs/track-storage-and-move-data-across-products/">page on tracking storage</a>
+          says this storage is used mainly for attachments.
         </p>
         <p>
           The limit depends on the plan. Atlassian's
@@ -186,12 +186,11 @@
           content, and upgrading is the only way to get more.
         </p>
         <p>
-          The Storage page does not say which project uses it. Atlassian's own knowledge base article
-          on the subject starts from that: storage
-          <a href="https://support.atlassian.com/jira/kb/find-total-attachment-size-per-project-in-jira-cloud-using-rest-api/">“can be tracked per product but not per space”</a>.
-          The request for a finer breakdown,
+          The Storage page does not say which project uses it. Atlassian's knowledge base says storage
+          <a href="https://support.atlassian.com/jira/kb/find-total-attachment-size-per-project-in-jira-cloud-using-rest-api/">“can be tracked per product but not per space”</a>
+          (Jira now calls projects spaces). The request for a finer breakdown,
           <a href="https://jira.atlassian.com/browse/JRACLOUD-75922">JRACLOUD-75922</a>, has 219 votes
-          and is marked In Progress, but Atlassian's last update on it is from August 2024. JQL can find
+          and is marked In Progress, but Atlassian's last status update on it is from August 2024. JQL can find
           issues with attachments (<code>attachments IS NOT EMPTY</code>), and it cannot filter or sort
           them by size.
         </p>
@@ -201,18 +200,22 @@
 
         <h2 id="per-project">Storage per project, without an app</h2>
         <p>
-          The attachment field on every issue carries each file's size in bytes, so adding them up is
-          a matter of reading every issue that has attachments. Atlassian's
+          Each issue's attachment field lists every file with its size in bytes, so you can add them
+          up by reading every issue that has attachments. The same
           <a href="https://support.atlassian.com/jira/kb/find-total-attachment-size-per-project-in-jira-cloud-using-rest-api/">knowledge base article</a>
-          has a Python script for it, which needs an API token. If you would rather not create one,
-          sign in to Jira, open the browser's developer console on any Jira page, and paste this:
+          has a Python script for this that needs an API token. Without a token, you can run the
+          snippet below in the browser console on any Jira page while you are signed in. It only
+          reads. Chrome asks you to type <code>allow pasting</code> the first time you paste into the
+          console.
         </p>
         <pre><code>const JQL = 'attachments IS NOT EMPTY';
 const perProject = {}, files = [];
 let token;
 do {
   const url = '/rest/api/3/search/jql?fields=attachment,project&amp;maxResults=100&amp;jql=' + encodeURIComponent(JQL) + (token ? '&amp;nextPageToken=' + token : '');
-  const page = await (await fetch(url, { headers: { Accept: 'application/json' } })).json();
+  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  if (!res.ok) throw new Error('Jira answered ' + res.status + ': ' + await res.text());
+  const page = await res.json();
   for (const issue of page.issues) {
     for (const a of issue.fields.attachment) {
       const key = issue.fields.project.key;
@@ -231,28 +234,32 @@ console.table(files.sort((a, b) =&gt; b.MB - a.MB).slice(0, 20));</code></pre>
           two different issues.
         </p>
         <p>
-          The snippet runs as you, so it only counts issues you can see. Run it as someone who can
-          browse every project, or the totals come out low with nothing to say so. To narrow it, change
-          the JQL on the first line, for example to
-          <code>project = FIN AND attachments IS NOT EMPTY</code>.
+          The snippet runs as you, so it only counts issues you can see; run it as someone who can
+          browse every project. Atlassian describes this per-project sum as an approximation, so it may
+          not match the Storage page. If you change the JQL on the first line, for example to
+          <code>project = FIN AND attachments IS NOT EMPTY</code>, test it in issue search first: on our
+          site a misspelled query came back empty rather than with an error. It makes one request per
+          100 issues, so a large site takes a while.
         </p>
 
         <h2 id="delete">Freeing space</h2>
         <p>
-          Storage only goes down when files are deleted. In the issue view that is one file at a time;
-          deleting several at once has been requested since 2006
-          (<a href="https://jira.atlassian.com/browse/JRACLOUD-11297">JRACLOUD-11297</a>, 271 votes).
-          Jira Automation has a <strong>Delete attachments</strong> action that matches files by a
-          regular expression on the filename, or takes all of them. Atlassian's
-          <a href="https://support.atlassian.com/atlassian-cloud/kb/how-to-use-automation-rules-in-jira-to-delete-attachments-from-old-issues/">article on it</a>
-          pairs it with a scheduled trigger and a JQL query, such as every closed issue in a project
-          that has not changed for a year:
+          Storage only goes down when files are deleted. A way to select and delete several
+          attachments at once has been requested since 2006
+          (<a href="https://jira.atlassian.com/browse/JRACLOUD-11297">JRACLOUD-11297</a>, 271 votes,
+          still Gathering Interest). Jira Automation has a <strong>Delete attachments</strong> action
+          that removes all of an issue's attachments, or the ones whose filename matches a regular
+          expression. Atlassian's
+          <a href="https://support.atlassian.com/atlassian-cloud/kb/how-to-use-automation-rules-in-jira-to-delete-attachments-from-old-issues/">article on deleting attachments from old issues</a>
+          runs it from a scheduled rule with a JQL query, such as every closed issue in a project that
+          has not changed for a year:
         </p>
         <pre><code>project = FIN AND attachments IS NOT EMPTY AND statusCategory = Done AND updated &lt; -365d</code></pre>
         <p>
-          That is enough when your rule really is “every attachment on those issues”. The action goes
-          by filename, though, so it cannot pick the largest files or keep one copy of a duplicate, and
-          it shows no list before it runs. A deleted attachment also cannot come back: the same article warns
+          Run that JQL in issue search first to see which issues the rule will touch. If your rule
+          really is “every attachment on those issues”, Automation is enough. The action goes by
+          filename, though, so it cannot pick the largest files or keep one copy of a duplicate, and it
+          does not list the files before it deletes them. A deleted attachment cannot come back: the same article warns
           there is no backup to restore from, and a restore feature is still only a request
           (<a href="https://jira.atlassian.com/browse/JRACLOUD-81027">JRACLOUD-81027</a>, 50 votes).
           Download a copy first; our guide on
@@ -260,7 +267,7 @@ console.table(files.sort((a, b) =&gt; b.MB - a.MB).slice(0, 20));</code></pre>
           covers the ways to do that.
         </p>
 
-        <h2 id="compare">Side by side</h2>
+        <h2 id="compare">The options compared</h2>
         <div class="table-wrap" role="region" tabindex="0" aria-label="Table, scrolls horizontally">
           <table>
             <thead><tr><th>You need</th><th>Native option</th><th>What you get</th></tr></thead>
@@ -282,7 +289,7 @@ console.table(files.sort((a, b) =&gt; b.MB - a.MB).slice(0, 20));</code></pre>
         </p>
         <h3>Can I see Jira Cloud storage by project?</h3>
         <p>
-          Not in Jira itself, as of December 2026. Atlassian's knowledge base has a Python script that adds up attachment sizes per project, and the browser snippet in this guide does the same without an API token. JRACLOUD-75922 asks for it in the product.
+          Not in Jira itself (checked December 2026). Atlassian's knowledge base has a Python script that adds up attachment sizes per project, and the browser snippet in this guide does the same without an API token. JRACLOUD-75922 asks for it in the product.
         </p>
         <h3>How do I find the largest attachments in Jira?</h3>
         <p>
@@ -303,8 +310,8 @@ console.table(files.sort((a, b) =&gt; b.MB - a.MB).slice(0, 20));</code></pre>
 
         <h2 id="satchel">Where Satchel fits</h2>
         <p>
-          <a href="/satchel/">Satchel for Jira</a>, which we make, keeps that inventory inside Jira. From
-          the project's <strong>Satchel</strong> page, <strong>Run full project inventory</strong> records
+          <a href="/satchel/">Satchel for Jira</a>, which we make, does the per-project count inside
+          Jira. From the project's <strong>Satchel</strong> page, <strong>Run full project inventory</strong> records
           every attachment's name, size, type, uploader, issue and date in the background. It stores that
           metadata, never the files. The <strong>Storage</strong> report then breaks the project's total
           down by uploader, file type, issue type and age, and lists the biggest files. The duplicate
