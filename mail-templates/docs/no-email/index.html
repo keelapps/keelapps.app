@@ -9,7 +9,7 @@
     <title>Why didn't the email arrive? — Mail Templates for Jira</title>
     <meta
       name="description"
-      content="A checklist for when a Mail Templates email did not arrive: the rule and site switches, whether the event matched, recipient access, hourly limits and the subscription."
+      content="A checklist for when a Mail Templates email did not arrive: the rule and site switches, whether the event matched, recipient access, send limits and the subscription."
     />
     <link rel="canonical" href="https://keelapps.app/mail-templates/docs/no-email/" />
     <link rel="icon" href="/assets/favicon.png" sizes="32x32" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="Why didn't the email arrive? — Mail Templates for Jira" />
     <meta
       property="og:description"
-      content="A checklist for when a Mail Templates email did not arrive: the rule and site switches, whether the event matched, recipient access, hourly limits and the subscription."
+      content="A checklist for when a Mail Templates email did not arrive: the rule and site switches, whether the event matched, recipient access, send limits and the subscription."
     />
     <meta property="og:image" content="https://keelapps.app/assets/banner.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -119,7 +119,7 @@
           <li><strong>Did the event actually match?</strong> A status change needs a real status transition; editing a summary is not one.</li>
           <li><strong>Can the recipient see the issue?</strong> Jira drops those who cannot, and the log says <strong>Nobody to send to</strong>.</li>
           <li><strong>Was the comment restricted?</strong> Restricted comments and internal notes are never mailed; the log says <strong>Restricted comment</strong>.</li>
-          <li><strong>Was the hourly limit hit?</strong> The log says so.</li>
+          <li><strong>Was a send limit hit?</strong> The log says which one.</li>
           <li><strong>Is the subscription active?</strong> The log says <strong>No subscription</strong>.</li>
         </ol>
 

@@ -9,7 +9,7 @@
     <title>Site switch and hourly limits — Mail Templates for Jira</title>
     <meta
       name="description"
-      content="The Mail Templates admin page: a site-wide off switch, hourly email limits per project and for the whole site (200 and 1,000 by default), and the projects that have rules."
+      content="The Mail Templates admin page: a site-wide off switch, hourly email limits per project and for the whole site (200 and 1,000 by default), a fixed daily limit, and the projects that have rules."
     />
     <link rel="canonical" href="https://keelapps.app/mail-templates/docs/site-settings/" />
     <link rel="icon" href="/assets/favicon.png" sizes="32x32" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="Site switch and hourly limits — Mail Templates for Jira" />
     <meta
       property="og:description"
-      content="The Mail Templates admin page: a site-wide off switch, hourly email limits per project and for the whole site (200 and 1,000 by default), and the projects that have rules."
+      content="The Mail Templates admin page: a site-wide off switch, hourly email limits per project and for the whole site (200 and 1,000 by default), a fixed daily limit, and the projects that have rules."
     />
     <meta property="og:image" content="https://keelapps.app/assets/banner.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -111,20 +111,27 @@
 
         <p class="manual__lede">
           Jira administrators get a site page under <strong>Settings → Apps → Mail Templates for
-          Jira</strong>. It has a site-wide off switch, hourly send limits per project and for the
+          Jira</strong>. It has a site-wide off switch, send limits per project and for the
           whole site, and the list of projects that have rules configured.
         </p>
 
-        <h2 id="limits">Hourly limits</h2>
+        <h2 id="limits">Send limits</h2>
         <p>
-          By default a project can send 200 emails an hour and the site 1,000. Both are whole
-          numbers you can change; the site limit cannot be set below the per-project one, since no
-          project could then reach its own limit.
+          By default a project can send 200 emails an hour and the site 1,000. You can change
+          both within the range the admin page shows. The site limit cannot be set below the
+          per-project one, since no project could then reach its own limit.
+        </p>
+        <p>
+          There is also a daily limit for the whole site that no setting raises, and the limits are
+          tighter for the first few days after install. Mail from this app goes out through
+          Atlassian&rsquo;s own mail servers, and these limits keep it from being used for bulk
+          mail. If they get in the way of
+          real work, write to hello@keelapps.app.
         </p>
         <p>
           The limits exist because a bulk edit of five hundred issues is five hundred events. When a
-          limit is reached, the remaining events are recorded as <strong>Hourly limit
-          reached</strong> instead of being sent.
+          limit is reached, the remaining events are recorded as <strong>Limit
+          reached</strong> instead of being sent, with the limit that applied.
         </p>
 
         <!-- docs-pager:begin -->
