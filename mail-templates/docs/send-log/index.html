@@ -9,7 +9,7 @@
     <title>Read the send log — Mail Templates for Jira</title>
     <meta
       name="description"
-      content="The Mail Templates send log lists a project's last 50 events and what happened to each: sent, turned off, no matching rule, hourly limit reached, blocked by Jira and more."
+      content="The Mail Templates send log lists a project's last 50 events and what happened to each: sent, turned off, no matching rule, limit reached, blocked by Jira and more."
     />
     <link rel="canonical" href="https://keelapps.app/mail-templates/docs/send-log/" />
     <link rel="icon" href="/assets/favicon.png" sizes="32x32" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="Read the send log — Mail Templates for Jira" />
     <meta
       property="og:description"
-      content="The Mail Templates send log lists a project's last 50 events and what happened to each: sent, turned off, no matching rule, hourly limit reached, blocked by Jira and more."
+      content="The Mail Templates send log lists a project's last 50 events and what happened to each: sent, turned off, no matching rule, limit reached, blocked by Jira and more."
     />
     <meta property="og:image" content="https://keelapps.app/assets/banner.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -124,7 +124,7 @@
               <tr><td>Turned off</td><td>the rule, the project or the site switch was off when the event arrived</td></tr>
               <tr><td>No matching rule</td><td>nothing was configured for that event type</td></tr>
               <tr><td>Already sent</td><td>a duplicate delivery of the same event; one event, one email</td></tr>
-              <tr><td>Hourly limit reached</td><td>the project or site limit was used up for that hour</td></tr>
+              <tr><td>Limit reached</td><td>a send limit was used up; the detail column says which one (<a href="/mail-templates/docs/site-settings/#limits">send limits</a>)</td></tr>
               <tr><td>Nobody to send to</td><td>the rule addressed no one, or Jira dropped everyone for lack of access</td></tr>
               <tr><td>Restricted comment</td><td>the comment was restricted or internal, so it was not mailed</td></tr>
               <tr><td>No subscription</td><td>the site's subscription has lapsed</td></tr>
