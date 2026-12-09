@@ -1,5 +1,5 @@
 /* Home page. The promise above the waterline on the tint, beside every app's
-   Marketplace icon by product; the fleet; what every hull shares, beside the
+   Marketplace icon by product; the fleet; the film; what every hull shares, beside the
    hull it is drawn from; and the offer once more, inverted, before support. */
 
 .home {
@@ -224,6 +224,7 @@
 }
 
 .fleet h2,
+.film h2,
 .guides h2,
 .built h2,
 .cta h2,
@@ -372,7 +373,50 @@
 }
 
 
-/* Guides: the newest how-tos, between the fleet and the shared stations. */
+/* The film. One player across the measure, on the page itself: the same
+   click-to-load poster as a product demo (MAINTAINING.md, "Video embeds"),
+   with the navy end card as its poster. */
+
+.film {
+  border-top: var(--rule-gauge) solid var(--color-rule);
+  padding: var(--space-xx-large) var(--bleed) var(--space-xxx-large);
+}
+
+.film__intro {
+  max-width: 44rem;
+}
+
+.film__intro p:last-child {
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-large);
+  line-height: 1.55;
+  margin-top: var(--space-medium);
+}
+
+.film__figure {
+  margin-top: var(--space-x-large);
+  scroll-margin-top: var(--space-large);
+}
+
+.film__player {
+  aspect-ratio: 16 / 9;
+  background: #0F2536;
+  border: var(--rule-gauge) solid var(--color-rule-strong);
+  border-radius: var(--radius-large);
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.film figcaption {
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-small);
+  margin-top: var(--space-small);
+  max-width: var(--measure);
+}
+
+
+/* Guides: the newest how-tos, between the film and the shared stations. */
 
 .guides {
   border-top: var(--rule-gauge) solid var(--color-rule);

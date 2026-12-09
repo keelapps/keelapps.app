@@ -10,7 +10,7 @@ our own visits, see [`MAINTAINING.md`](MAINTAINING.md)). Every asset is same-ori
 the two brand faces are served from `assets/fonts/` — and the mark in the
 masthead is inline SVG rather than an image.
 Two third parties are contacted: Google Analytics on every page load, and
-`youtube-nocookie.com` only after a visitor clicks play on a product demo —
+`youtube-nocookie.com` only after a visitor clicks play on a product demo or the home page film —
 those players sit behind a same-origin poster until then.
 
 | App | Product | Documentation | Privacy policy | Status |
