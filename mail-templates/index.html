@@ -128,7 +128,7 @@
             Jira Cloud's own notification emails cannot be rewritten: not the subject, not
             the body, not per project. The
             <a href="https://jira.atlassian.com/browse/JRACLOUD-7266">request to change that</a>
-            has been open since 2005. Automation's Send email can, one rule at a time, and every
+            has been open since 2005. Automation's email action can, one rule at a time, and every
             run spends automation steps from your plan. Mail Templates gives each project one
             template per event (issue created, status changed, comment added), with a preview
             of the exact email and a log of every send, delivered by Jira's own notification
@@ -313,7 +313,7 @@
               <tr>
                 <th>Question</th>
                 <th>Jira notifications</th>
-                <th>Automation: Send email</th>
+                <th>Automation: Send customized email</th>
                 <th>Mail Templates</th>
               </tr>
             </thead>
@@ -370,7 +370,12 @@
         <h2 id="app-guides-title">Guides on notification templates</h2>
         <ol class="guide-list guide-list--home">
           <li class="guide-item">
-            <p class="guide-item__meta">Jira Cloud · <time datetime="2026-10-07">7 October 2026</time></p>
+            <p class="guide-item__meta">Jira Cloud · <time datetime="2026-12-10">10 December 2026</time></p>
+            <h3 class="guide-item__title"><a href="/guides/jira-status-change-notifications/">How to email people who aren't watchers when a Jira issue changes status</a></h3>
+            <p class="guide-item__summary">Jira emails the assignee, reporter and watchers by default.</p>
+          </li>
+          <li class="guide-item">
+            <p class="guide-item__meta">Jira Cloud · <time datetime="2026-12-10">10 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/jira-custom-email-notifications/">How to customize Jira Cloud notification emails</a></h3>
             <p class="guide-item__summary">Jira Cloud's notification emails cannot be edited.</p>
           </li>
