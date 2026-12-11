@@ -270,7 +270,9 @@ own libraries. `coverage/llms-full.txt` is the pipe README
 (`reporter/pipe/README.md` in coverage-for-bitbucket) plus the app's merge
 checks and limits: when a pipe release changes the README or the version,
 update it with the docs page. Context7 re-reads them on its own schedule; a
-refresh can be asked for on the library's page there.
+refresh can be asked for on the library's page there. `coverage/context7.json`
+and `releases/context7.json` prove we own those two libraries (Context7's
+claim check): keep them, unchanged.
 
 The title of a product page leads with what people search for, then the app's
 name (`Recurring tasks in Jira Cloud, on any schedule — Recur for Jira`). Its
