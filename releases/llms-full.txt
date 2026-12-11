@@ -1,0 +1,109 @@
+# Releases for Bitbucket
+
+> Release pages for Bitbucket Cloud git tags, like GitHub Releases. Every tag becomes a release with its notes (from the annotated tag message or the version's CHANGELOG.md section), the pull requests and direct commits since the previous release with their approvers and Jira keys, whether the tagged commit built, its Code Insights reports, the matching files in Downloads, and a Markdown or JSON export. A free, read-only Forge app: nothing to configure, it reads what git and Bitbucket already recorded.
+
+- Documentation: https://keelapps.app/releases/docs/
+- App: https://marketplace.atlassian.com/apps/2865803561
+- Install the app: https://keelapps.app/releases/install/
+
+## Setting it up
+
+1. As a workspace administrator, install Releases for Bitbucket on your workspace from https://keelapps.app/releases/install/. Atlassian's install page asks which workspace.
+2. Open any repository and choose Releases under Apps in its sidebar. The Latest release card also shows on the repository's Source page.
+
+A release is a git tag. There is nothing to create in the app: tag a commit, push the tag, and it is on the page.
+
+```sh
+git tag -a v1.0.0 -m "First release"
+git push origin v1.0.0
+```
+
+## Release notes
+
+Notes come from git, never from the app, so nobody can change them after the fact. The first of these that exists is used:
+
+1. The annotated tag's message (`git tag -a`). Messages that only repeat the version, such as `Tagging for release 1.2.0`, and signatures are skipped. The first line is the release's headline in the list.
+2. The version's section of the changelog at the tagged commit. Files looked for, first found wins: `CHANGELOG.md`, `CHANGES.md`, `HISTORY.md`, `RELEASE_NOTES.md`, `NEWS.md`. The section starts at the heading that carries the version, with or without a leading `v`, and ends at the next heading of the same or a higher level.
+3. Neither: the page says so and lists the titles of the pull requests in the release.
+
+A multi-line tag message from a file:
+
+```sh
+cat > notes.md <<'EOF'
+CSV export for reports
+
+- Export any report as CSV (TAL-21)
+- Fix the date column in UTC sites (TAL-24)
+EOF
+git tag -a v1.2.0 -F notes.md
+git push origin v1.2.0
+```
+
+Changelog headings that match version 1.2.0:
+
+```markdown
+## [1.2.0] - 2026-11-01
+## 1.2.0
+### v1.2.0 (2026-11-01)
+```
+
+Bitbucket's web UI can also create an annotated tag on a commit (Create tag); its Description field becomes the tag message.
+
+## Which release a release is compared with
+
+Changes are counted from the previous release: the next lower version on the same line.
+
+- 2.0.0 counts from 1.9.0, not from 2.0.0-rc.3.
+- A 1.4.2 tagged after 2.0.0 counts from 1.4.1.
+- Tags with a different prefix are separate lines: `pipe-v1.3.0` and `v1.3.0` never count from each other.
+- The first tag on a line counts every commit up to it.
+
+## Changes and evidence
+
+Each release lists the pull requests whose commits are in it, with author, who approved it, and the Jira work item keys in the title or branch name, then the commits that went in without a pull request, with commits from release bots (Bitbucket Pipelines, Dependabot, Renovate and the like) told apart.
+
+Evidence, each finding marked good, to check, or a note:
+
+- how many pull requests were approved by someone other than their author;
+- which were merged by their author with no other approval, or while a reviewer was still asking for changes;
+- commits without a pull request, release automation counted separately;
+- whether the tagged commit built, from its build statuses;
+- every Code Insights report on the tagged commit, such as coverage or a security scan;
+- a lightweight tag, which records neither who tagged it nor when.
+
+## Artifacts from a pipeline
+
+A release shows the files in the repository's Downloads whose names carry the version, with or without a leading `v`: `app-1.2.0.zip` and `app-v1.2.0.tar.gz` belong to v1.2.0, `app-11.2.0.zip` does not. Upload them from a tag pipeline, for example with Atlassian's `bitbucket-upload-file` pipe. `BITBUCKET_ACCESS_TOKEN` here is a secured repository variable holding a repository access token with Repositories: Read and Write.
+
+```yaml
+pipelines:
+  tags:
+    'v*':
+      - step:
+          name: Build and upload
+          script:
+            - tar -czf "app-$BITBUCKET_TAG.tar.gz" dist
+            - pipe: atlassian/bitbucket-upload-file:0.7.5
+              variables:
+                BITBUCKET_ACCESS_TOKEN: $BITBUCKET_ACCESS_TOKEN
+                FILENAME: "app-$BITBUCKET_TAG.tar.gz"
+```
+
+## Export
+
+Each release copies out as Markdown, for a wiki page, a customer or a change ticket, or as JSON, for an audit file. Both say which repository it came from and when it was read.
+
+## Limits
+
+- The newest 1,000 tags are listed.
+- 500 commits and 60 pull requests per release. Past that, the release says it was cut short.
+- Bitbucket Cloud only. Bitbucket Data Center has no Forge apps.
+
+## Permissions
+
+| Scope | Why |
+| --- | --- |
+| `read:repository:bitbucket` | tags, commits, the changelog at a tag, Downloads, build statuses and Code Insights reports |
+| `read:pullrequest:bitbucket` | merged pull requests, their approvals and their commits |
+
+Everything is read as the person viewing the page, so Bitbucket's repository permissions decide what each person sees. The app has no write scope, no storage and no outbound calls.

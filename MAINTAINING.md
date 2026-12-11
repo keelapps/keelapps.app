@@ -264,6 +264,14 @@ in `sitemap.xml`. The key file `a9964848687fb73b79acadd822f565ff.txt` at the
 root proves we own the host: keep it, and keep its contents equal to its name.
 Bing Webmaster Tools shows the submissions under IndexNow.
 
+`coverage/llms-full.txt` and `releases/llms-full.txt` are plain-Markdown
+references for AI coding tools, indexed by Context7 (context7.com) as their
+own libraries. `coverage/llms-full.txt` is the pipe README
+(`reporter/pipe/README.md` in coverage-for-bitbucket) plus the app's merge
+checks and limits: when a pipe release changes the README or the version,
+update it with the docs page. Context7 re-reads them on its own schedule; a
+refresh can be asked for on the library's page there.
+
 The title of a product page leads with what people search for, then the app's
 name (`Recurring tasks in Jira Cloud, on any schedule — Recur for Jira`). Its
 `og:title` says the same. The demo's `VideoObject` keeps its own name.
