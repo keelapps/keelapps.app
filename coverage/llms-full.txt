@@ -1,0 +1,203 @@
+# Coverage for Bitbucket
+
+> Code coverage and test results on Bitbucket Cloud pull requests. A Bitbucket Pipelines pipe, `keelapps/coverage-for-bitbucket`, reads Cobertura, JaCoCo, LCOV or Go coverage and JUnit XML and writes Code Insights reports on the commit: line coverage, coverage of the changed lines, uncovered changed lines marked in the pull request diff, and every test with its output. No token is needed inside Pipelines. The free Coverage for Bitbucket app adds a pull request panel and merge checks. The pipe is listed in Bitbucket's official Pipelines integrations.
+
+- Documentation: https://keelapps.app/coverage/docs/
+- Pipe source: https://bitbucket.org/keelapps/coverage-for-bitbucket
+- App: https://marketplace.atlassian.com/apps/3957122878
+- Install the app: https://keelapps.app/coverage/install/
+
+Show code coverage and every test result on the pull request: line coverage, coverage of the changed lines, the change against the destination branch, uncovered changed lines marked in the diff, and every test with its output. Reads Cobertura, JaCoCo, LCOV and Go coverage and JUnit XML, and writes Code Insights reports on the commit. Nothing leaves Bitbucket and no token is needed.
+
+The reports show in Bitbucket on their own. The free [Coverage for Bitbucket](https://keelapps.app/coverage/) app adds a Coverage and tests panel on the pull request, a merge check, and a Coverage page per repository with the main branch's trend and every file.
+
+## YAML Definition
+
+Add the following snippet to the after-script section of your `bitbucket-pipelines.yml` file, in the step that runs your tests:
+
+```yaml
+- pipe: keelapps/coverage-for-bitbucket:1.3.0
+  variables:
+    COVERAGE_FILE: '<string>'
+    # FLAG: '<string>' # Optional
+    # TEST_RESULTS: '<string>' # Optional
+    # COVERAGE_FORMAT: '<string>' # Optional
+    # MIN_COVERAGE: '<number>' # Optional
+    # MIN_CHANGED_COVERAGE: '<number>' # Optional
+    # MAX_DROP: '<number>' # Optional
+    # DIFF_BASE: '<string>' # Optional
+    # REPORT_LINK: '<string>' # Optional
+    # FAIL_STEP: '<boolean>' # Optional
+    # DRY_RUN: '<boolean>' # Optional
+```
+
+## Variables
+
+| Variable | Usage |
+| --- | --- |
+| COVERAGE_FILE (*) | The coverage file: a path, a glob, or several separated by commas. Cobertura XML (coverage.py, gcovr, Istanbul, coverlet, PHPUnit), JaCoCo XML, LCOV or a Go coverprofile. |
+| FLAG | A name for this step's reports when several steps report on one commit, such as `web` and `api`. Without it, a second step replaces the first one's report. |
+| TEST_RESULTS | JUnit XML files. Default: the folders Pipelines scans (`test-results/`, `test-reports/`, `surefire-reports/`, `failsafe-reports/`, `TestResults/`). `none` to skip. |
+| COVERAGE_FORMAT | `cobertura`, `jacoco`, `lcov` or `go`. Default: detected from the file. |
+| MIN_COVERAGE | The coverage report fails below this line coverage, in percent. Overrides `checks.project.target` in `coverage.yml`. |
+| MIN_CHANGED_COVERAGE | The coverage report fails below this coverage of changed lines, in percent. Overrides `checks.patch.target`. |
+| MAX_DROP | With the app's merge check: fail when line coverage drops more than this many points against the destination branch. Overrides `checks.project.threshold`. |
+| DIFF_BASE | Branch or commit to compare with. Default: the pull request's destination in pull-request pipelines, else `main`, then `master`. |
+| REPORT_LINK | A URL the coverage report links to, such as an HTML coverage report. |
+| FAIL_STEP | `true` to also fail the step when the coverage report fails. Default: `false`. |
+| DRY_RUN | `true` to print the reports instead of sending them. Default: `false`. |
+
+_(*) = required variable._
+
+## Details
+
+The pipe reads your coverage file, diffs the commit against the destination branch with git, and writes two [Code Insights](https://support.atlassian.com/bitbucket-cloud/docs/code-insights/) reports on the commit through the Pipelines auth proxy:
+
+* **Coverage**: line coverage, coverage of the changed lines, and the thresholds you set. One annotation per changed file with its totals and one per uncovered range of changed lines, so Bitbucket marks them in the pull request diff. On the main branch's own pipeline, where there is nothing to compare with, one annotation per file with its totals and uncovered lines instead.
+* **Tests**: every test case from the JUnit XML, passed ones included, with its output. Bitbucket's own test report lists failed cases only.
+
+Run the pipe in `after-script`: a failing test stops `script`, and the pull request should still show which test failed. Code Insights allows 1,000 annotations per report; when a change has more uncovered ranges, the report says so.
+
+In pull-request pipelines Bitbucket builds the merge of source and destination. Line numbers then match the source commit unless the destination changed the same file; the totals are right either way.
+
+## Repository rules: `coverage.yml`
+
+Set the bar once for the repository instead of on every step. The file is
+`coverage.yml` at the repository root (`.coverage.yml` works too):
+
+```yaml
+checks:
+  project:          # line coverage of the whole repository
+    target: auto    # no lower than the destination branch; or a number such as 80
+    threshold: 1    # with auto: points it may drop
+  patch:            # the lines a pull request changes
+    target: 80
+ignore:             # left out of every figure
+  - "tests/**"
+  - "**/migrations/**"
+```
+
+- `checks.project.target`: `auto` (the default) holds line coverage to the
+  destination branch, allowing a drop of `threshold` points (default 0). A
+  number such as `80` is a fixed minimum instead, like `MIN_COVERAGE`.
+- `checks.patch.target`: the minimum coverage of the lines a pull request
+  changes, like `MIN_CHANGED_COVERAGE`.
+- `ignore`: paths from the repository root. `*` stays within a folder, `**`
+  crosses folders, and a path ending in `/` means the whole folder. Ignored
+  files count nowhere and get no annotations.
+
+The step reads the file on every run (pipe 1.3 or later). When it compares
+with a base, the pull request's destination or `main`, it uses the copy on
+that base, and so do the app's two merge checks, "Coverage: whole repository"
+and "Coverage: changed lines". Editing the file in a pull request therefore
+cannot lower that pull request's bar or hide its files; the change applies
+once it is merged. Only when the base has no file yet does the step use the
+pull request's copy, which is how a repository adopts it. A variable set on
+the step wins over the file for that step, so existing pipelines keep
+working. Keys the file does not know, such as a misspelt `treshold`, stop the
+step with the line to fix rather than leaving a check off. A `coverage.yml`
+with neither `checks` nor `ignore` at the top belongs to another tool and is
+left alone.
+
+## Prerequisites
+
+* Tests that write a coverage file in one of the formats above. For JUnit results, a test runner that writes JUnit XML.
+* Optional: the [Coverage for Bitbucket](https://keelapps.app/coverage/) app in your workspace, for the pull request panel, the merge check and the repository Coverage page.
+
+## Examples
+
+Basic example, Python with pytest:
+
+```yaml
+- step:
+    name: Test
+    script:
+      - pip install pytest pytest-cov
+      - pytest --junitxml=test-results/junit.xml --cov --cov-report=xml:coverage.xml
+    after-script:
+      - pipe: keelapps/coverage-for-bitbucket:1.3.0
+        variables:
+          COVERAGE_FILE: 'coverage.xml'
+```
+
+Java with Maven and JaCoCo, failing the report below 80% on changed lines:
+
+```yaml
+- step:
+    name: Test
+    script:
+      - mvn -B verify
+    after-script:
+      - pipe: keelapps/coverage-for-bitbucket:1.3.0
+        variables:
+          COVERAGE_FILE: '**/target/site/jacoco/jacoco.xml'
+          MIN_CHANGED_COVERAGE: '80'
+```
+
+Advanced example, two test steps in parallel with a flag each, every variable set:
+
+```yaml
+- parallel:
+    - step:
+        name: Web tests
+        script:
+          - cd web && npm ci && npx vitest run --coverage --coverage.reporter=cobertura --reporter=junit --outputFile.junit=test-results/junit.xml
+        after-script:
+          - pipe: keelapps/coverage-for-bitbucket:1.3.0
+            variables:
+              FLAG: 'web'
+              COVERAGE_FILE: 'web/coverage/cobertura-coverage.xml'
+              TEST_RESULTS: 'web/test-results/*.xml'
+              COVERAGE_FORMAT: 'cobertura'
+              MIN_COVERAGE: '70'
+              MIN_CHANGED_COVERAGE: '80'
+              MAX_DROP: '1'
+              DIFF_BASE: 'main'
+              REPORT_LINK: 'https://example.com/coverage/web/'
+              FAIL_STEP: 'true'
+              DRY_RUN: 'false'
+    - step:
+        name: API tests
+        script:
+          - cd api && pip install -r requirements.txt pytest pytest-cov && pytest --junitxml=test-results/junit.xml --cov --cov-report=xml:coverage.xml
+        after-script:
+          - pipe: keelapps/coverage-for-bitbucket:1.3.0
+            variables:
+              FLAG: 'api'
+              COVERAGE_FILE: 'api/coverage.xml'
+```
+
+More build tools (Gradle, .NET, Go, Rust, PHPUnit, RSpec, Jest) are in the [setup guide](https://keelapps.app/coverage/docs/).
+
+
+## Coverage formats
+
+| Format | Written by, for example |
+| --- | --- |
+| Cobertura XML | coverage.py and pytest-cov (`--cov-report=xml`), gcovr, Istanbul and nyc (cobertura reporter), coverlet |
+| JaCoCo XML | the JaCoCo Maven and Gradle plugins, Kover |
+| LCOV | Istanbul, c8 and Vitest (lcov reporter), lcov for C and C++, Flutter |
+| Go coverprofile | `go test -coverprofile=cover.out` |
+
+Paths in the coverage file are matched to the files in the repository, so reports that name files relative to a source folder or by Go module path still line up with the diff. Several coverage files are merged into one report.
+
+## The app's merge checks
+
+Custom merge checks are off in a new workspace. A workspace administrator turns them on once in Workspace settings → Custom merge checks → Enable. Then, in Repository settings → Custom merge checks, add one or both:
+
+- **Coverage: whole repository** fails when line coverage is below `MIN_COVERAGE`, or dropped more than `MAX_DROP` points against the target branch.
+- **Coverage: changed lines** fails when the lines the pull request changes are covered less than `MIN_CHANGED_COVERAGE`.
+
+A `coverage.yml` at the repository root can set the same targets, and the checks read it from the target branch. Both checks also fail when the commit has no Coverage report yet. Bitbucket treats every custom merge check as advisory unless it is marked required, and "required" is only on Bitbucket Premium: on Free and Standard a failing check shows on the pull request and Merge stays available.
+
+Run the pipe on the main branch too, so pull requests have a report to compare with.
+
+## Outside Bitbucket Pipelines
+
+The pipe is a container image, so another CI can run it against a Bitbucket Cloud repository. Set `BITBUCKET_REPO_FULL_NAME` (workspace/repository), `BITBUCKET_COMMIT`, and `BITBUCKET_ACCESS_TOKEN`: a repository access token with Pull requests: Write. Run it in a full clone, so it can compare with the target branch.
+
+## Limits
+
+- 1,000 annotations per report, a Code Insights limit. The Tests report lists the first 1,000 tests, failures first. Either says so when it stops.
+- Line coverage only. Branch coverage is not reported.
+- Bitbucket Cloud only.
