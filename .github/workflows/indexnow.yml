@@ -1,0 +1,48 @@
+name: IndexNow
+
+# Tells Bing (and the other IndexNow engines: Yandex, Seznam, Naver, Yep) which
+# pages changed, right after GitHub Pages has published them. Bing feeds
+# Copilot and ChatGPT search, so a new guide shows up there in hours instead of
+# waiting for the next crawl. The key file at the site root proves we own the
+# host; see MAINTAINING.md, "Search engines".
+on:
+  workflow_run:
+    # GitHub's own Pages workflow. Listed under both of its names: the display
+    # name and the id GitHub uses for it.
+    workflows: ["pages build and deployment", "pages-build-deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every URL in sitemap.xml
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Submit changed URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          ALL: ${{ inputs.all }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+        run: tools/indexnow

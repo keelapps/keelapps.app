@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Submit changed keelapps.app URLs to IndexNow. Run by
+# .github/workflows/indexnow.yml after each Pages deploy.
+#
+#   tools/indexnow --dry-run [BASE] [HEAD]   print the URLs, send nothing
+#
+# Which URLs: every page (X/index.html -> https://keelapps.app/X/), plus
+# llms.txt, changed between the last successful deploy and this one. Falls
+# back to every URL in sitemap.xml when there is no earlier deploy to compare
+# with, or when asked to (ALL=true).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+HOST=keelapps.app
+KEY_FILE=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -n1 || true)
+KEY=${KEY_FILE%.txt}
+[ -n "$KEY" ] || { echo "no IndexNow key file at the repo root" >&2; exit 1; }
+
+dry_run=false
+if [ "${1:-}" = "--dry-run" ]; then dry_run=true; shift; fi
+
+all_urls() {
+  grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<\/*loc>//g'
+  echo "https://$HOST/llms.txt"
+}
+
+changed_urls() {  # $1 base, $2 head
+  git diff --name-only --diff-filter=AMR "$1" "$2" | while read -r f; do
+    case "$f" in
+      index.html) echo "https://$HOST/" ;;
+      404.html) ;;
+      */index.html) echo "https://$HOST/${f%index.html}" ;;
+      llms.txt) echo "https://$HOST/$f" ;;
+    esac
+  done
+}
+
+base=${1:-}
+head=${2:-${HEAD_SHA:-HEAD}}
+if [ -z "$base" ] && [ "${EVENT:-}" = "workflow_run" ]; then
+  # The deploy before this one: the newest successful run of the same Pages
+  # workflow on main that is not this run.
+  base=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/${WORKFLOW_ID}/runs?branch=main&status=success&per_page=10" \
+    --jq "[.workflow_runs[] | select(.id != ${RUN_ID})][0].head_sha // empty" || true)
+fi
+
+if [ "${ALL:-false}" = "true" ] || [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+  echo "Submitting every URL in sitemap.xml"
+  urls=$(all_urls)
+else
+  echo "Submitting URLs changed in $base..$head"
+  # Only URLs we want indexed: noindex pages (install, review-thanks) are
+  # left out of sitemap.xml on purpose, so they are dropped here too.
+  urls=$(changed_urls "$base" "$head" | grep -Fx -f <(all_urls) || true)
+fi
+urls=$(printf '%s\n' "$urls" | sed '/^$/d' | sort -u)
+
+if [ -z "$urls" ]; then
+  echo "No page changed; nothing to submit."
+  exit 0
+fi
+printf '%s\n' "$urls"
+echo "$(printf '%s\n' "$urls" | wc -l) URL(s)"
+$dry_run && exit 0
+
+body=$(printf '%s\n' "$urls" | jq -R . | jq -s \
+  --arg host "$HOST" --arg key "$KEY" --arg loc "https://$HOST/$KEY_FILE" \
+  '{host: $host, key: $key, keyLocation: $loc, urlList: .}')
+
+# Wait until the key file is live: Pages may still be warming its CDN.
+for i in 1 2 3 4 5 6; do
+  live=$(curl -fsS "https://$HOST/$KEY_FILE" 2>/dev/null || true)
+  [ "$live" = "$KEY" ] && break
+  echo "Key file not live yet, retry $i"; sleep 20
+done
+[ "$live" = "$KEY" ] || { echo "Key file https://$HOST/$KEY_FILE is not serving the key" >&2; exit 1; }
+
+code=$(curl -sS -o /tmp/indexnow.out -w '%{http_code}' \
+  -H 'Content-Type: application/json; charset=utf-8' \
+  --data "$body" https://api.indexnow.org/indexnow)
+echo "IndexNow answered HTTP $code"
+cat /tmp/indexnow.out; echo
+# 200 = received, 202 = received and the key is still being checked.
+case "$code" in 200|202) ;; *) exit 1 ;; esac
