@@ -247,6 +247,22 @@ apps" row, `<head>` boilerplate and UTM tags are left out of the comparison:
 `tools/make-chrome` rewrites them on every page at once, and a sitemap that
 dates all 49 pages to the same day is one search engines stop trusting.
 
+IndexNow tells Bing (which feeds Copilot and ChatGPT search) and the other
+IndexNow engines about changed pages within minutes of a deploy, instead of
+waiting for the next crawl. `.github/workflows/indexnow.yml` runs after every
+successful GitHub Pages deploy of `main` and calls `tools/indexnow`, which
+submits each page whose `index.html` changed since the previous deploy, plus
+`llms.txt`. Nothing to do by hand. To preview or resubmit:
+
+```sh
+tools/indexnow --dry-run origin/main~1 origin/main   # list the URLs, send nothing
+```
+
+Run the workflow by hand (Actions, IndexNow, Run workflow) to submit every URL
+in `sitemap.xml`. The key file `a9964848687fb73b79acadd822f565ff.txt` at the
+root proves we own the host: keep it, and keep its contents equal to its name.
+Bing Webmaster Tools shows the submissions under IndexNow.
+
 The title of a product page leads with what people search for, then the app's
 name (`Recurring tasks in Jira Cloud, on any schedule — Recur for Jira`). Its
 `og:title` says the same. The demo's `VideoObject` keeps its own name.
