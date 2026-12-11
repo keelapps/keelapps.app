@@ -49,7 +49,9 @@ if [ "${ALL:-false}" = "true" ] || [ -z "$base" ] || ! git cat-file -e "$base^{c
   urls=$(all_urls)
 else
   echo "Submitting URLs changed in $base..$head"
-  urls=$(changed_urls "$base" "$head")
+  # Only URLs we want indexed: noindex pages (install, review-thanks) are
+  # left out of sitemap.xml on purpose, so they are dropped here too.
+  urls=$(changed_urls "$base" "$head" | grep -Fx -f <(all_urls) || true)
 fi
 urls=$(printf '%s\n' "$urls" | sed '/^$/d' | sort -u)
 

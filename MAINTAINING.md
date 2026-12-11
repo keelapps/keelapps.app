@@ -252,7 +252,8 @@ IndexNow engines about changed pages within minutes of a deploy, instead of
 waiting for the next crawl. `.github/workflows/indexnow.yml` runs after every
 successful GitHub Pages deploy of `main` and calls `tools/indexnow`, which
 submits each page whose `index.html` changed since the previous deploy, plus
-`llms.txt`. Nothing to do by hand. To preview or resubmit:
+`llms.txt`. Pages missing from `sitemap.xml` (the `noindex` install and
+thank-you pages) are never submitted. Nothing to do by hand. To preview or resubmit:
 
 ```sh
 tools/indexnow --dry-run origin/main~1 origin/main   # list the URLs, send nothing
