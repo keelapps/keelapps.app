@@ -289,8 +289,9 @@ the page's `FAQPage` block in `<head>` (between `<!-- faq-ld:begin -->` and
 answer restates something the page or the app's code already proves; a new claim
 needs its source first, the same as anywhere else on the site.
 
-Each live product page carries one `application/ld+json` block in its `<head>`
-— a `SoftwareApplication` with its demo as a `VideoObject` — and the home page
+Each live product page carries a hand-written `application/ld+json` block in its
+`<head>` — a `SoftwareApplication` with its demo as a `VideoObject` — next to the
+generated `FAQPage` above, and the home page
 an `Organization`. It is data, not script: nothing executes and nothing is
 fetched. Three rules:
 
