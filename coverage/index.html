@@ -61,6 +61,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I show code coverage on Bitbucket Cloud pull requests?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bitbucket Cloud does not show coverage on a pull request (BCLOUD-15935). Coverage for Bitbucket adds one pipe to your test step; the pull request then shows changed-line coverage, the change against the target branch, uncovered lines marked in the diff, and every test with its output."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Bitbucket block a merge when coverage drops?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Coverage for Bitbucket adds a merge check with thresholds and an allowed drop. Bitbucket enforces a merge check as blocking only on the Premium plan; on other plans it is reported but does not block."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it need a token in my pipeline, or send code outside Bitbucket?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Bitbucket Pipelines the pipe needs no credentials, and the app declares no external network access, so nothing leaves Bitbucket. It reads the coverage file your tests write; it does not run your tests."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Coverage for Bitbucket cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is free on every workspace. Bitbucket Cloud apps are not billed through the Marketplace."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -347,6 +389,42 @@
           <p>
             <strong>Line coverage only.</strong> Branch coverage is not reported in this release.
           </p>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about Coverage for Bitbucket</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>How do I show code coverage on Bitbucket Cloud pull requests?</h3>
+          <p>
+            Bitbucket Cloud does not show coverage on a pull request
+            (BCLOUD-15935). Coverage for Bitbucket adds one pipe to your
+            test step; the pull request then shows changed-line coverage,
+            the change against the target branch, uncovered lines marked in
+            the diff, and every test with its output.
+          </p>
+          <h3>Can Bitbucket block a merge when coverage drops?</h3>
+          <p>
+            Coverage for Bitbucket adds a merge check with thresholds and an
+            allowed drop. Bitbucket enforces a merge check as blocking only
+            on the Premium plan; on other plans it is reported but does not
+            block.
+          </p>
+          <h3>Does it need a token in my pipeline, or send code outside Bitbucket?</h3>
+          <p>
+            In Bitbucket Pipelines the pipe needs no credentials, and the
+            app declares no external network access, so nothing leaves
+            Bitbucket. It reads the coverage file your tests write; it does
+            not run your tests.
+          </p>
+          <h3>How much does Coverage for Bitbucket cost?</h3>
+          <p>
+            It is free on every workspace. Bitbucket Cloud apps are not
+            billed through the Marketplace.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 

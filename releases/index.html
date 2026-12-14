@@ -60,6 +60,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Bitbucket Cloud have release pages like GitHub Releases?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Bitbucket Cloud can compare two tags but has no page for a release (BCLOUD-11404). Releases for Bitbucket turns every tag into one: notes from the tag or the changelog, the pull requests since the previous release with who approved them, whether it built, and its files from Downloads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export Bitbucket release notes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Releases for Bitbucket exports any release as Markdown or JSON."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Releases create tags or change my repository?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is read-only: it does not create tags, draft notes or upload files, and it declares no external network access, so nothing leaves Bitbucket."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Releases for Bitbucket cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is free on every workspace. Bitbucket Cloud apps are not billed through the Marketplace."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -338,6 +380,39 @@
             <strong>Big releases are cut short.</strong> A release reads up to 500 commits and 60
             pull requests, and the newest 1,000 tags are listed. Past that, the page says so.
           </p>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about Releases for Bitbucket</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>Does Bitbucket Cloud have release pages like GitHub Releases?</h3>
+          <p>
+            No. Bitbucket Cloud can compare two tags but has no page for a
+            release (BCLOUD-11404). Releases for Bitbucket turns every tag
+            into one: notes from the tag or the changelog, the pull requests
+            since the previous release with who approved them, whether it
+            built, and its files from Downloads.
+          </p>
+          <h3>Can I export Bitbucket release notes?</h3>
+          <p>
+            Yes. Releases for Bitbucket exports any release as Markdown or
+            JSON.
+          </p>
+          <h3>Does Releases create tags or change my repository?</h3>
+          <p>
+            No. It is read-only: it does not create tags, draft notes or
+            upload files, and it declares no external network access, so
+            nothing leaves Bitbucket.
+          </p>
+          <h3>How much does Releases for Bitbucket cost?</h3>
+          <p>
+            It is free on every workspace. Bitbucket Cloud apps are not
+            billed through the Marketplace.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 

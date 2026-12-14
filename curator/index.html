@@ -64,6 +64,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I add or remove a label on many Confluence pages at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Confluence Cloud changes labels one page at a time and cannot rename, merge or delete a label. Curator for Confluence filters a space or a page tree and re-labels what it found in one batch, previewed page by page before anything is written."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I move a set of Confluence pages that don’t share a parent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Confluence moves one page with its whole tree at a time. Curator moves any filtered set of pages, for example every page with a given label, into another parent or space as one batch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I undo a bulk change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Relabels and moves can be undone as a whole batch. Archiving cannot, because Confluence has no API to restore archived pages; Confluence restores them under Space settings → Content → Archived."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does data leave Atlassian, and what does Curator cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Previews, undo journals and history stay in your Atlassian tenant; the app declares no external network access. It is free for sites up to 10 users, and above that priced per user per month and billed by Atlassian."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -368,6 +410,42 @@
             <strong>Attachments are out of scope</strong>, deliberately. For those, see
             <a href="/satchel-confluence/">Satchel for Confluence</a>.
           </p>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about Curator for Confluence</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>How do I add or remove a label on many Confluence pages at once?</h3>
+          <p>
+            Confluence Cloud changes labels one page at a time and cannot
+            rename, merge or delete a label. Curator for Confluence filters
+            a space or a page tree and re-labels what it found in one batch,
+            previewed page by page before anything is written.
+          </p>
+          <h3>How do I move a set of Confluence pages that don’t share a parent?</h3>
+          <p>
+            Confluence moves one page with its whole tree at a time. Curator
+            moves any filtered set of pages, for example every page with a
+            given label, into another parent or space as one batch.
+          </p>
+          <h3>Can I undo a bulk change?</h3>
+          <p>
+            Relabels and moves can be undone as a whole batch. Archiving
+            cannot, because Confluence has no API to restore archived pages;
+            Confluence restores them under Space settings → Content →
+            Archived.
+          </p>
+          <h3>Does data leave Atlassian, and what does Curator cost?</h3>
+          <p>
+            Previews, undo journals and history stay in your Atlassian
+            tenant; the app declares no external network access. It is free
+            for sites up to 10 users, and above that priced per user per
+            month and billed by Atlassian.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 

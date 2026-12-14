@@ -564,3 +564,20 @@
   margin-top: var(--space-large);
   max-width: var(--measure);
 }
+
+
+/* Questions: the answers people (and AI assistants) look for, one heading
+   each. The same pairs are written into the page's FAQPage data by
+   tools/make-chrome. */
+
+.faq .prose h3 {
+  font-size: var(--font-size-large);
+}
+
+.faq .prose h3:not(:first-child) {
+  margin-top: var(--space-large);
+}
+
+.faq .prose h3 + p {
+  margin-top: var(--space-small);
+}

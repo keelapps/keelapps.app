@@ -64,6 +64,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I give colleagues a Jira link with fields already filled in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Jira Cloud a create-issue link fills in only some fields (JRACLOUD-80547). A Prefill for Jira link opens a short form that asks only what the submitter can answer; the project, issue type and the fields you fix are set and can be hidden."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can people without a Jira account submit a Prefill form?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Submitters are your own signed-in Jira users with permission to create issues in the project, and each issue is created as the person who submitted it. For people without a seat, look at Jira’s own forms or Jira Service Management."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Prefill an issue template app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It does not manage issue templates or change Jira’s create screen. What it hands people is its own short form behind a link."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does data leave Atlassian, and what does Prefill cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Forms and counters live in Forge storage on your own site, and the app declares no external network access. It is free for sites up to 10 users, and above that priced per user per month and billed by Atlassian."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -379,6 +421,42 @@
             never for a hidden one, whose value is applied on the server and never sent to a
             submitter's browser.
           </p>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about Prefill for Jira</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>How do I give colleagues a Jira link with fields already filled in?</h3>
+          <p>
+            In Jira Cloud a create-issue link fills in only some fields
+            (JRACLOUD-80547). A Prefill for Jira link opens a short form
+            that asks only what the submitter can answer; the project, issue
+            type and the fields you fix are set and can be hidden.
+          </p>
+          <h3>Can people without a Jira account submit a Prefill form?</h3>
+          <p>
+            No. Submitters are your own signed-in Jira users with permission
+            to create issues in the project, and each issue is created as
+            the person who submitted it. For people without a seat, look at
+            Jira’s own forms or Jira Service Management.
+          </p>
+          <h3>Is Prefill an issue template app?</h3>
+          <p>
+            No. It does not manage issue templates or change Jira’s create
+            screen. What it hands people is its own short form behind a
+            link.
+          </p>
+          <h3>Does data leave Atlassian, and what does Prefill cost?</h3>
+          <p>
+            Forms and counters live in Forge storage on your own site, and
+            the app declares no external network access. It is free for
+            sites up to 10 users, and above that priced per user per month
+            and billed by Atlassian.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 

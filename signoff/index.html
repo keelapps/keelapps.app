@@ -64,6 +64,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is there a Confluence page approval app that works on the Free and Standard plans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Signoff works on every Confluence plan, Free included. Confluence’s own approvals are available on Premium and Enterprise only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to an approval when the page is edited afterwards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each approval names the exact page version it covered. The badge compares that against the live page every time it renders, so it reads “Approved · page changed” as soon as anyone edits, with re-approval one click away."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Signoff block a page from being published until it is approved?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Signoff reports approval status; it does not hold back publication. Confluence Premium and Enterprise can require approval before a new page is published."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are approval records kept, and what does Signoff cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Forge storage on your own site: the app declares no external network access, so nothing leaves Atlassian. It is free for sites up to 10 users, and above that priced per user per month and billed by Atlassian."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -328,6 +370,41 @@
             before you pick an approval app, is in the
             <a href="/guides/confluence-page-approval/">guide to page approval in Confluence</a>.
           </p>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about Signoff for Confluence</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>Is there a Confluence page approval app that works on the Free and Standard plans?</h3>
+          <p>
+            Yes. Signoff works on every Confluence plan, Free included.
+            Confluence’s own approvals are available on Premium and
+            Enterprise only.
+          </p>
+          <h3>What happens to an approval when the page is edited afterwards?</h3>
+          <p>
+            Each approval names the exact page version it covered. The badge
+            compares that against the live page every time it renders, so it
+            reads “Approved · page changed” as soon as anyone edits, with
+            re-approval one click away.
+          </p>
+          <h3>Can Signoff block a page from being published until it is approved?</h3>
+          <p>
+            No. Signoff reports approval status; it does not hold back
+            publication. Confluence Premium and Enterprise can require
+            approval before a new page is published.
+          </p>
+          <h3>Where are approval records kept, and what does Signoff cost?</h3>
+          <p>
+            In Forge storage on your own site: the app declares no external
+            network access, so nothing leaves Atlassian. It is free for
+            sites up to 10 users, and above that priced per user per month
+            and billed by Atlassian.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 

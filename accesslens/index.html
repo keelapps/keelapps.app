@@ -64,6 +64,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is there an app that shows which Jira projects a group or user can access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. AccessLens for Jira answers by group, by user or by project, with project roles and, where your site permits reading group members, group membership expanded to effective access. Jira itself cannot list the projects a group can reach (JRACLOUD-71967)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see what Jira permissions looked like on a past date?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in Jira itself: its audit log keeps 180 days of events, not the permission state. AccessLens takes dated snapshots on a schedule or by hand, compares any two of them, and records each access review with the reviewer’s account id and a UTC timestamp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does AccessLens change permissions or send data outside Atlassian?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is read-only and never changes a permission. It runs on Atlassian Forge and declares no external network access, so permission data never leaves Atlassian."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does AccessLens for Jira cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is free for sites up to 10 users. Above that it is priced per user per month and billed by Atlassian through the Marketplace."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -329,6 +371,42 @@
             <a href="/guides/rovo-permission-check/">guide to checking permissions before you turn on Rovo</a>
             lists what to look at first.
           </p>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about AccessLens for Jira</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>Is there an app that shows which Jira projects a group or user can access?</h3>
+          <p>
+            Yes. AccessLens for Jira answers by group, by user or by
+            project, with project roles and, where your site permits reading
+            group members, group membership expanded to effective access.
+            Jira itself cannot list the projects a group can reach
+            (JRACLOUD-71967).
+          </p>
+          <h3>Can I see what Jira permissions looked like on a past date?</h3>
+          <p>
+            Not in Jira itself: its audit log keeps 180 days of events, not
+            the permission state. AccessLens takes dated snapshots on a
+            schedule or by hand, compares any two of them, and records each
+            access review with the reviewer’s account id and a UTC
+            timestamp.
+          </p>
+          <h3>Does AccessLens change permissions or send data outside Atlassian?</h3>
+          <p>
+            No. It is read-only and never changes a permission. It runs on
+            Atlassian Forge and declares no external network access, so
+            permission data never leaves Atlassian.
+          </p>
+          <h3>How much does AccessLens for Jira cost?</h3>
+          <p>
+            It is free for sites up to 10 users. Above that it is priced per
+            user per month and billed by Atlassian through the Marketplace.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 

@@ -64,6 +64,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I get one summary of Jira changes instead of an email for every event?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Digest for Jira folds everything that changed in a period into one structured summary, grouped how you choose and delivered to an in-app inbox. Jira’s own email groups only the changes made to one issue within about ten minutes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Digest different from a Jira filter subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A filter subscription mails the issues a saved filter matches: the list, not what changed in each of them. Digest shows what changed against a JQL, on your own cadence and time zone, with comments that mention you called out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Digest change Jira’s own notifications or send data outside Atlassian?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It never filters, rewrites or intercepts Jira’s notifications, it uses read-only scopes, and it declares no external network access, so nothing leaves Atlassian."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Digest for Jira cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is free for sites up to 10 users, and one subscription is free on any site. Above that it is priced per user per month and billed by Atlassian."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -332,6 +374,41 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about Digest for Jira</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>Can I get one summary of Jira changes instead of an email for every event?</h3>
+          <p>
+            Yes. Digest for Jira folds everything that changed in a period
+            into one structured summary, grouped how you choose and
+            delivered to an in-app inbox. Jira’s own email groups only the
+            changes made to one issue within about ten minutes.
+          </p>
+          <h3>How is Digest different from a Jira filter subscription?</h3>
+          <p>
+            A filter subscription mails the issues a saved filter matches:
+            the list, not what changed in each of them. Digest shows what
+            changed against a JQL, on your own cadence and time zone, with
+            comments that mention you called out.
+          </p>
+          <h3>Does Digest change Jira’s own notifications or send data outside Atlassian?</h3>
+          <p>
+            No. It never filters, rewrites or intercepts Jira’s
+            notifications, it uses read-only scopes, and it declares no
+            external network access, so nothing leaves Atlassian.
+          </p>
+          <h3>How much does Digest for Jira cost?</h3>
+          <p>
+            It is free for sites up to 10 users, and one subscription is
+            free on any site. Above that it is priced per user per month and
+            billed by Atlassian.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 

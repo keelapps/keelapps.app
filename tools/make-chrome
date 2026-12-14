@@ -29,6 +29,10 @@ from the pages themselves:
     Marketplace's own reports say which page and which button sent an install.
   * the home hero's shelf, between <!-- shelf:begin --> and <!-- shelf:end -->:
     every app's Marketplace icon under the Atlassian product it runs in.
+  * a product page's FAQPage structured data, between <!-- faq-ld:begin -->
+    and <!-- faq-ld:end --> in <head>, read from the questions written between
+    <!-- faq:begin --> and <!-- faq:end --> on the page: each <h3> a question,
+    the <p> after it the answer. Edit the visible questions; the data follows.
 
 A card's words are not in this file. Its headline is the product page's own
 <h1>, its demo length the page's VideoObject duration, its Marketplace link the
@@ -43,6 +47,8 @@ and tools/make-sitemap. The home page's copy counts the fleet in words ("Twelve
 apps") — change those by hand.
 """
 
+import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -552,6 +558,40 @@ def region(text, name, body, n):
             f"{pad}<!-- {name}:end -->" + text[m.end():])
 
 
+# --- Questions, for people and for search engines ---------------------------
+#
+# Search engines and AI assistants lift a page's question-and-answer pairs
+# whole, so a product page answers the questions people ask about the app in
+# its own words, and says the same thing to machines in a FAQPage block. The
+# page is the source: the block is rebuilt from it, so the two cannot differ.
+
+FAQ_PAIR = re.compile(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", re.S)
+
+
+def plain(fragment):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
+
+
+def faq_ld(text, path):
+    m = re.search(r"<!-- faq:begin -->(.*?)<!-- faq:end -->", text, re.S)
+    if not m:
+        return None
+    pairs = FAQ_PAIR.findall(m.group(1))
+    if not pairs:
+        sys.exit(f"{path.relative_to(ROOT)}: no <h3>/<p> pairs between faq:begin and faq:end")
+    data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": plain(q),
+             "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+            for q, a in pairs
+        ],
+    }
+    body = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{indent(body, 2)}\n</script>'
+
+
 # --- Marketplace links say where they were clicked ------------------------
 #
 # Every <a> that leads to marketplace.atlassian.com carries four UTM tags,
@@ -666,6 +706,9 @@ def render(path):
         text = region(text, "shelf", shelf(), 10)
     if rel == ("guides",):
         text = region(text, "guides", guide_list(full=True), 8)
+    ld = faq_ld(text, path)
+    if ld:
+        text = region(text, "faq-ld", ld, 4)
     if app:
         text = region(text, "app-guides", app_guides(app), 6)
         text = region(text, "related", related(app), 6)
