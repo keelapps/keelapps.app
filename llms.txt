@@ -41,6 +41,7 @@ Each app below answers one question that the Atlassian product does not answer o
 - [How to email people who aren't watchers when a Jira issue changes status](https://keelapps.app/guides/jira-status-change-notifications/)
 - [How to create recurring tasks in Jira Cloud](https://keelapps.app/guides/jira-recurring-tasks/)
 - [How to get a page approved in Confluence Cloud, on any plan](https://keelapps.app/guides/confluence-page-approval/)
+- [How to make release notes from tags in Bitbucket Cloud](https://keelapps.app/guides/bitbucket-release-notes/)
 
 ## Optional
 

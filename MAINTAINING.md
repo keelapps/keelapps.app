@@ -45,7 +45,9 @@ than by hand.
 - each product page's "Guides on …" row, between `<!-- app-guides:begin -->`
   and `<!-- app-guides:end -->`: every guide that links to that app's
   Marketplace listing, so a guide reaches its product page by linking to the
-  listing. A page with no such guide keeps the two markers and nothing between;
+  listing. A Bitbucket app's page carries no listing link (it installs from
+  `/<slug>/install/`), so for those a link to `/<slug>/` in the guide's
+  `<article>` counts instead. A page with no such guide keeps the two markers and nothing between;
 - each product page's "more apps" row, between `<!-- related:begin -->` and
   `<!-- related:end -->`;
 - the theme colours, the two font preloads and the Google tag in every `<head>`;
