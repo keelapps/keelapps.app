@@ -387,8 +387,13 @@ class Guide:
             sys.exit(f"guides/{self.slug}/index.html has no 'Product · Updated <time>' line")
         self.product, self.date, self.date_text = meta.groups()
         # The apps a guide is about are the ones whose listing it links to.
+        # An app with no listing on its page (a Bitbucket app, installed from
+        # its /install/ page) counts when the guide's text links to its page.
         listed = set(re.findall(r'href="https://marketplace\.atlassian\.com/apps/(\d+)', page))
-        self.apps = [a.slug for a in FLEET if a.listing_id in listed]
+        text = page.split('<article', 1)[-1].split('</article>', 1)[0]
+        linked = set(re.findall(r'href="/([a-z-]+)/"', text))
+        self.apps = [a.slug for a in FLEET
+                     if a.listing_id in listed or (not a.live and a.slug in linked)]
 
     def item(self, full):
         summary = self.summary if full else re.split(r"(?<=\.) ", self.summary, maxsplit=1)[0]
