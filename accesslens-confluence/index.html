@@ -64,6 +64,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is there an app that shows which Confluence spaces a group can access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. AccessLens for Confluence answers by group, by user or by space, with group membership expanded to effective access, and lists the restricted pages that name the group or person. Confluence’s User access report lists a group’s spaces only as admin or user."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I find every restricted page in a Confluence space?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Confluence lists restricted pages one space at a time in space settings. AccessLens lists them per space with the restriction type and where each one is inherited from, and flags problems such as restrictions that grant nothing and pages only one person can read."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does AccessLens for Confluence change anything or send data outside Atlassian?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It has no write scopes at all, runs on Atlassian Forge and declares no external network access, so audit data never leaves your Atlassian tenant."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does AccessLens for Confluence cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is free for sites up to 10 users. Above that it is priced per user per month and billed by Atlassian through the Marketplace."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -388,6 +430,42 @@
             scope of any kind. It cannot create, change or delete a space permission, a page
             restriction, a page or a comment, even if it were asked to.
           </p>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about AccessLens for Confluence</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>Is there an app that shows which Confluence spaces a group can access?</h3>
+          <p>
+            Yes. AccessLens for Confluence answers by group, by user or by
+            space, with group membership expanded to effective access, and
+            lists the restricted pages that name the group or person.
+            Confluence’s User access report lists a group’s spaces only as
+            admin or user.
+          </p>
+          <h3>How do I find every restricted page in a Confluence space?</h3>
+          <p>
+            Confluence lists restricted pages one space at a time in space
+            settings. AccessLens lists them per space with the restriction
+            type and where each one is inherited from, and flags problems
+            such as restrictions that grant nothing and pages only one
+            person can read.
+          </p>
+          <h3>Does AccessLens for Confluence change anything or send data outside Atlassian?</h3>
+          <p>
+            No. It has no write scopes at all, runs on Atlassian Forge and
+            declares no external network access, so audit data never leaves
+            your Atlassian tenant.
+          </p>
+          <h3>How much does AccessLens for Confluence cost?</h3>
+          <p>
+            It is free for sites up to 10 users. Above that it is priced per
+            user per month and billed by Atlassian through the Marketplace.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 

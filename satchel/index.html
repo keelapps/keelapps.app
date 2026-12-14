@@ -64,6 +64,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I download all attachments from a Jira project or a JQL search?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jira Cloud’s own Download all works one issue at a time. Satchel for Jira zips everything a JQL query matches, or a whole project, foldered by issue key, in archives of up to 1 GB and 5,000 files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see which Jira files use the most storage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jira reports storage for the whole site. Satchel shows it by uploader, file type, issue type and age, lists the biggest files, and groups likely duplicates by filename and exact byte size."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my attachments pass through a vendor server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Satchel builds the archive in your own browser from your own Jira session and declares no external network access, so attachment bytes never reach a server of ours. We don’t run one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Satchel for Jira cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is free for sites up to 10 users. Above that it is priced per user per month and billed by Atlassian, and the single-issue zip stays free on every install."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -380,6 +422,41 @@
             Satchel holds would allow it, but the only write call in its code is the attachment
             delete, and the interface has no path to upload.
           </p>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about Satchel for Jira</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>How do I download all attachments from a Jira project or a JQL search?</h3>
+          <p>
+            Jira Cloud’s own Download all works one issue at a time. Satchel
+            for Jira zips everything a JQL query matches, or a whole
+            project, foldered by issue key, in archives of up to 1 GB and
+            5,000 files.
+          </p>
+          <h3>Can I see which Jira files use the most storage?</h3>
+          <p>
+            Jira reports storage for the whole site. Satchel shows it by
+            uploader, file type, issue type and age, lists the biggest
+            files, and groups likely duplicates by filename and exact byte
+            size.
+          </p>
+          <h3>Do my attachments pass through a vendor server?</h3>
+          <p>
+            No. Satchel builds the archive in your own browser from your own
+            Jira session and declares no external network access, so
+            attachment bytes never reach a server of ours. We don’t run one.
+          </p>
+          <h3>How much does Satchel for Jira cost?</h3>
+          <p>
+            It is free for sites up to 10 users. Above that it is priced per
+            user per month and billed by Atlassian, and the single-issue zip
+            stays free on every install.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 

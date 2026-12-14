@@ -280,8 +280,18 @@ The title of a product page leads with what people search for, then the app's
 name (`Recurring tasks in Jira Cloud, on any schedule — Recur for Jira`). Its
 `og:title` says the same. The demo's `VideoObject` keeps its own name.
 
-Each live product page carries one `application/ld+json` block in its `<head>`
-— a `SoftwareApplication` with its demo as a `VideoObject` — and the home page
+Each product page ends with a Questions section: four questions people ask an AI
+assistant or a search engine about the job the app does, each answered in two or
+three sentences that name the app. Write them between `<!-- faq:begin -->` and
+`<!-- faq:end -->` as `<h3>` question, `<p>` answer. `tools/make-chrome` rebuilds
+the page's `FAQPage` block in `<head>` (between `<!-- faq-ld:begin -->` and
+`<!-- faq-ld:end -->`) from those pairs, so never edit that block by hand. Every
+answer restates something the page or the app's code already proves; a new claim
+needs its source first, the same as anywhere else on the site.
+
+Each live product page carries a hand-written `application/ld+json` block in its
+`<head>` — a `SoftwareApplication` with its demo as a `VideoObject` — next to the
+generated `FAQPage` above, and the home page
 an `Organization`. It is data, not script: nothing executes and nothing is
 fetched. Three rules:
 

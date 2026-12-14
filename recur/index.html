@@ -64,6 +64,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I create recurring tasks in Jira Cloud on a custom schedule?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jira’s Set to recur repeats a work item up to monthly; anything else, such as quarterly or the first Monday, needs an Automation rule per task. Recur for Jira creates issues from templates on any interval, at an hour in the time zone you pick, correct across daylight saving."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Recur use my Jira Automation allowance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Set to recur and Automation rules both spend steps from your plan’s allowance on every run; Recur does not."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if last month’s recurring issue is still open?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You choose per template: create the next one anyway, skip it, or wait for the open one to close. Each template keeps a log of what Recur did, including the times it deliberately did nothing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does data leave Atlassian, and what does Recur cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nothing leaves your Atlassian tenant: Recur runs on Forge and declares no external network access. It is free for sites up to 10 users, and above that priced per user per month and billed by Atlassian."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -326,6 +368,41 @@
             expressions to copy, is in the
             <a href="/guides/jira-recurring-tasks/">guide to recurring tasks in Jira</a>.
           </p>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about Recur for Jira</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>How do I create recurring tasks in Jira Cloud on a custom schedule?</h3>
+          <p>
+            Jira’s Set to recur repeats a work item up to monthly; anything
+            else, such as quarterly or the first Monday, needs an Automation
+            rule per task. Recur for Jira creates issues from templates on
+            any interval, at an hour in the time zone you pick, correct
+            across daylight saving.
+          </p>
+          <h3>Does Recur use my Jira Automation allowance?</h3>
+          <p>
+            No. Set to recur and Automation rules both spend steps from your
+            plan’s allowance on every run; Recur does not.
+          </p>
+          <h3>What happens if last month’s recurring issue is still open?</h3>
+          <p>
+            You choose per template: create the next one anyway, skip it, or
+            wait for the open one to close. Each template keeps a log of
+            what Recur did, including the times it deliberately did nothing.
+          </p>
+          <h3>Does data leave Atlassian, and what does Recur cost?</h3>
+          <p>
+            Nothing leaves your Atlassian tenant: Recur runs on Forge and
+            declares no external network access. It is free for sites up to
+            10 users, and above that priced per user per month and billed by
+            Atlassian.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 

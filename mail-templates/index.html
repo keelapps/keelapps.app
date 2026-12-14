@@ -63,6 +63,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I change the wording of Jira Cloud notification emails?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not Jira’s own: Jira Cloud’s notification templates are fixed (JRACLOUD-7266). Mail Templates for Jira sends an email of your own alongside them, one template per project and event (issue created, status changed, comment added), with your subject, your body and issue fields as variables."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Mail Templates replace Jira’s own notification emails?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It adds a message on top. Forge gives an app no way to suppress what the notification scheme sends, so to avoid a duplicate, switch that event off in the project’s notification scheme."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it use my Jira Automation allowance or send mail through an outside server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Neither. Emails go through Jira’s own notification service, not Automation, and the app declares no external network access, so nothing leaves Atlassian."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Mail Templates for Jira cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is free for sites up to 10 users. Above that it is priced per user per month and billed by Atlassian through the Marketplace."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -361,6 +403,41 @@
             <a href="/guides/jira-custom-email-notifications/">guide to custom Jira
             notification emails</a>.
           </p>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about Mail Templates for Jira</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>Can I change the wording of Jira Cloud notification emails?</h3>
+          <p>
+            Not Jira’s own: Jira Cloud’s notification templates are fixed
+            (JRACLOUD-7266). Mail Templates for Jira sends an email of your
+            own alongside them, one template per project and event (issue
+            created, status changed, comment added), with your subject, your
+            body and issue fields as variables.
+          </p>
+          <h3>Does Mail Templates replace Jira’s own notification emails?</h3>
+          <p>
+            No. It adds a message on top. Forge gives an app no way to
+            suppress what the notification scheme sends, so to avoid a
+            duplicate, switch that event off in the project’s notification
+            scheme.
+          </p>
+          <h3>Does it use my Jira Automation allowance or send mail through an outside server?</h3>
+          <p>
+            Neither. Emails go through Jira’s own notification service, not
+            Automation, and the app declares no external network access, so
+            nothing leaves Atlassian.
+          </p>
+          <h3>How much does Mail Templates for Jira cost?</h3>
+          <p>
+            It is free for sites up to 10 users. Above that it is priced per
+            user per month and billed by Atlassian through the Marketplace.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 

@@ -64,6 +64,48 @@
         }
       }
     </script>
+    <!-- faq-ld:begin -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I find stale or outdated pages in Confluence Cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Confluence shows when a page was last updated, and its content manager filters a space by last activity. Evergreen for Confluence gives every page a Fresh, Aging or Stale badge and lists each space’s aging and stale pages, worst first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a page owner confirm a page is still correct without editing it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. With Evergreen anyone reading the page can confirm it in one click, without editing the page, creating a version or notifying watchers. Confluence’s Verified status is set page by page by the owner or an admin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Evergreen archive or delete pages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It has no code that archives or deletes anything; it only shows freshness and records confirmations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does data leave Atlassian, and what does Evergreen cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It runs entirely on Forge and declares no external network access, so nothing leaves your Atlassian tenant. It is free for sites up to 10 users, and above that priced per user per month and billed by Atlassian."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- faq-ld:end -->
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/reset.css" />
@@ -329,6 +371,41 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Questions about Evergreen for Confluence</h2>
+        <div class="prose">
+          <!-- faq:begin -->
+          <h3>How do I find stale or outdated pages in Confluence Cloud?</h3>
+          <p>
+            Confluence shows when a page was last updated, and its content
+            manager filters a space by last activity. Evergreen for
+            Confluence gives every page a Fresh, Aging or Stale badge and
+            lists each space’s aging and stale pages, worst first.
+          </p>
+          <h3>Can a page owner confirm a page is still correct without editing it?</h3>
+          <p>
+            Yes. With Evergreen anyone reading the page can confirm it in
+            one click, without editing the page, creating a version or
+            notifying watchers. Confluence’s Verified status is set page by
+            page by the owner or an admin.
+          </p>
+          <h3>Can Evergreen archive or delete pages?</h3>
+          <p>
+            No. It has no code that archives or deletes anything; it only
+            shows freshness and records confirmations.
+          </p>
+          <h3>Does data leave Atlassian, and what does Evergreen cost?</h3>
+          <p>
+            It runs entirely on Forge and declares no external network
+            access, so nothing leaves your Atlassian tenant. It is free for
+            sites up to 10 users, and above that priced per user per month
+            and billed by Atlassian.
+          </p>
+          <!-- faq:end -->
         </div>
       </section>
 
