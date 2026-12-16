@@ -9,7 +9,7 @@
     <title>Before you turn on Rovo: check who can see what in Jira and Confluence (2026) — keelapps</title>
     <meta
       name="description"
-      content="Rovo and AI tools connected through the Atlassian MCP server only show what a user can already see. That makes old over-sharing easy to find. What to check in Confluence and Jira before you roll Rovo out, and the settings you have for Rovo itself."
+      content="Rovo and AI tools connected through the Atlassian MCP server show people only what they can already see, so old over-sharing becomes easy to find. What to check in Confluence and Jira, the site-wide reports that make it work on large sites, and the Rovo settings that help."
     />
     <link rel="canonical" href="https://keelapps.app/guides/rovo-permission-check/" />
     <link rel="icon" href="/assets/favicon.png" sizes="32x32" />
@@ -45,18 +45,18 @@
           },
           {
             "@type": "Question",
-            "name": "What should I check before turning on Rovo?",
+            "name": "Is Rovo already turned on for my site?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Check which Confluence spaces allow anonymous access or are open to every logged-in user, which Jira projects are open to the public or to every licensed user, who is in the groups that reach sensitive spaces and projects, which spaces have no admin, and whether guests and people who left still have access."
+              "text": "Probably. Atlassian turns Rovo on automatically for Standard, Premium and Enterprise plans. Organization admins can block it for individual apps in Atlassian Administration under AI and Rovo, then Access, and Enterprise admins can limit it to groups."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I keep Rovo out of one Confluence space or Jira project?",
+            "name": "What should I check before turning on Rovo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not as of October 2026. Rovo follows each user's permissions, and there is no setting to exclude a single space or project; the request is ROVO-974. To keep content out of Rovo answers, restrict who can see it."
+              "text": "Check which Confluence spaces allow anonymous access or are open to every Confluence user, which Jira spaces are open to the public or to everyone with Jira (including team-managed spaces set to Open or Limited), who is in the groups that reach sensitive content, which spaces have no admin, and whether guests and people who left still have access."
             }
           },
           {
@@ -64,7 +64,15 @@
             "name": "How do I find every Confluence space with anonymous access?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Confluence administration, Settings, Security, Anonymous access shows whether anonymous access is allowed on the site. Atlassian's documentation describes no site-wide list of the spaces that use it, so you check each space's settings under Users, or use an audit app that reads every space, such as AccessLens for Confluence, which we make."
+              "text": "Download a space report: Confluence administration, Data management, Space reports, Create report. It has an Anonymous access column for every space, plus public link counts. It does not list who else can see each space; for that, use the User access report one group at a time, or an audit app such as AccessLens for Confluence, which we make."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I keep Rovo out of one Confluence space or Jira project?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not inside Rovo itself, as of December 2026; the request is ROVO-974. For AI tools that connect through the Atlassian MCP server, a Guard Standard data security policy can block chosen spaces and projects. To keep content out of Rovo answers in Jira and Confluence, restrict who can see it."
             }
           },
           {
@@ -72,7 +80,7 @@
             "name": "Is there an app that shows who can see what in Jira and Confluence before turning on Rovo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. AccessLens for Confluence and AccessLens for Jira, which we make, are read-only permission audits. They flag Confluence spaces open to anonymous users or to every logged-in user, spaces with no admin, and Jira projects open to everyone; list what a group or a person can reach; and snapshot the result before and after you tighten access. They do not read page content and do not control Rovo."
+              "text": "Yes. AccessLens for Confluence and AccessLens for Jira, which we make, are read-only permission audits. They flag Confluence spaces open to anonymous users or to every logged-in user, spaces with no admin, and Jira spaces open to everyone; list what a group or a person can reach across the whole site; and snapshot the result before and after you tighten access. They do not read page content and do not control Rovo."
             }
           }
         ]
@@ -135,9 +143,11 @@
         </ul>
         <ol class="manual__toc-chapters">
           <li><a href="#what-rovo-sees">What Rovo can see</a></li>
+          <li><a href="#large-sites">Why large sites have more to find</a></li>
           <li><a href="#what-to-check">Five things to check</a></li>
-          <li><a href="#confluence">Check Confluence</a></li>
+          <li><a href="#confluence">Check Confluence across the whole site</a></li>
           <li><a href="#jira">Check Jira</a></li>
+          <li><a href="#test-with-rovo">Test it with Rovo itself</a></li>
           <li><a href="#rovo-settings">Settings for Rovo itself</a></li>
           <li><a href="#order">A rollout checklist</a></li>
           <li><a href="#faq">Questions</a></li>
@@ -151,20 +161,28 @@
         </p>
 
         <h1>Before you turn on Rovo: check who can see what in Jira and Confluence</h1>
-        <p class="manual__meta">Jira and Confluence Cloud · Updated <time datetime="2026-10-16">16 October 2026</time></p>
+        <p class="manual__meta">Jira and Confluence Cloud · Updated <time datetime="2026-12-16">16 December 2026</time></p>
 
         <p class="manual__lede">
           Rovo, and AI tools such as Claude, Cursor or ChatGPT connected through the
-          Atlassian MCP server, only show people what they can already see. That sounds
-          safe, and it is, as long as your permissions are right. The problem is old
-          over-sharing: a space that was open to everyone for years, but nobody found it.
-          With AI search, people find it with one question. This guide lists what to check
-          in Confluence and Jira before you roll Rovo out, how to check it with the built-in
-          screens, and which settings you have for Rovo itself.
+          Atlassian MCP server, show people only what they can already see. On a large site,
+          plenty is already visible to the wrong people. A Confluence space opened to everyone years ago
+          so people could find things, a Jira permission scheme shared by forty spaces, a
+          group that slowly picked up contractors: none of it mattered much while people had
+          to know where to look. With Rovo, one question pulls the answer out of any of them.
+          This guide covers what to check, how to check it with Atlassian’s own reports when
+          you have hundreds of spaces, and which Rovo settings help.
         </p>
         <p>
-          We build AccessLens, a permission audit app, so read the last section with that in
-          mind. Everything before it works without any app.
+          Atlassian
+          <a href="https://www.atlassian.com/software/rovo/guides/admin-guide/rovo-activation">turns Rovo on automatically</a>
+          for Standard, Premium and Enterprise plans, so on many sites “before” has already
+          passed. The checks work the same after rollout.
+        </p>
+        <p>
+          We build AccessLens, a read-only permission audit app for Jira and Confluence, so
+          read the last section with that in mind. Everything before it uses only Atlassian’s
+          own screens and reports.
         </p>
 
         <h2 id="what-rovo-sees">What Rovo can see</h2>
@@ -178,8 +196,7 @@
           already view.
         </p>
         <p>
-          So Rovo does not open anything new. But it changes how easy it is to find what is
-          already open:
+          So Rovo opens nothing new. It changes how easy it is to find what is already open:
         </p>
         <ul>
           <li>
@@ -188,14 +205,40 @@
             read, in any space.
           </li>
           <li>
-            A space open to every logged-in user is open to every Rovo user, and to every
+            A space open to every Confluence user is open to every Rovo user, and to every
             AI tool those users connect.
           </li>
           <li>
-            Rovo enforces permissions, it does not repair them. If a page should not be
-            readable by everyone, the fix is the permission, not a Rovo setting.
+            Rovo enforces permissions and does not repair them. If a page should not be
+            readable by everyone, the fix is the permission. No Rovo setting changes that.
           </li>
         </ul>
+
+        <h2 id="large-sites">Why large sites have more to find</h2>
+        <ul>
+          <li>
+            <strong>Spaces outlive their owners.</strong> When the person who set up a space
+            leaves, nobody is left to notice that it is open to the whole company.
+          </li>
+          <li>
+            <strong>Jira permission schemes are shared.</strong> One broad
+            <strong>Browse spaces</strong> grant in a shared scheme opens every space that
+            uses it.
+          </li>
+          <li>
+            <strong>Groups drift.</strong> People change teams and keep their old groups.
+            Contractors get added to whichever group gave them access fastest.
+          </li>
+          <li>
+            <strong>Defaults repeat old decisions.</strong> If every Confluence user is in the
+            defaults for new spaces, every new space starts open.
+          </li>
+        </ul>
+        <p>
+          On a site with twenty spaces you can check all of this by hand in an afternoon. With
+          three hundred, start from the site-wide reports below and open single spaces only
+          where a report points you.
+        </p>
 
         <h2 id="what-to-check">Five things to check</h2>
         <ol>
@@ -204,15 +247,14 @@
             read them, and so can every user’s AI tools.
           </li>
           <li>
-            <strong>Confluence spaces open to all logged-in users.</strong> Often set years
-            ago “so people can find things”. Check that HR, finance, security, legal and
-            customer spaces are not among them.
+            <strong>Confluence spaces open to every Confluence user.</strong> Check that HR,
+            finance, security, legal and customer spaces are not among them.
           </li>
           <li>
             <strong>Jira spaces (projects) open to the public or to everyone with Jira.</strong>
-            Permission schemes are often shared by many spaces and give browse access to
-            everyone with Jira. That is fine for most work and wrong for an HR or security
-            space.
+            That covers permission schemes that give <strong>Browse spaces</strong> to
+            everyone, and team-managed spaces set to <strong>Open</strong> or
+            <strong>Limited</strong>.
           </li>
           <li>
             <strong>Who is in the groups that reach sensitive content.</strong> A group named
@@ -224,37 +266,82 @@
           </li>
         </ol>
 
-        <h2 id="confluence">Check Confluence</h2>
-        <p><strong>Anonymous access, site level.</strong></p>
-        <ol>
-          <li>Open Confluence administration from the cog in the top-right corner.</li>
-          <li>Go to <strong>Settings</strong>, then <strong>Security</strong>, then the <strong>Anonymous access</strong> tab.</li>
-          <li>
-            If <strong>Use Confluence</strong> is off, no space can be public. If it is on,
-            each space decides for itself.
-          </li>
-        </ol>
+        <h2 id="confluence">Check Confluence across the whole site</h2>
+        <p><strong>Site switch for anonymous access.</strong></p>
         <p>
-          Atlassian’s page on
-          <a href="https://support.atlassian.com/confluence-cloud/docs/set-up-public-access/">controlling anonymous access</a>
-          tells you to check which spaces have it before you change the site setting, but it
-          does not describe a list of those spaces. You check them one by one.
+          Open Confluence administration from the cog in the top-right corner, then
+          <strong>Settings</strong>, <strong>Security</strong> and the
+          <strong>Anonymous access</strong> tab. If <strong>Use Confluence</strong> is off, no
+          space can be public. If it is on, each space decides for itself
+          (<a href="https://support.atlassian.com/confluence-cloud/docs/set-up-public-access/">Atlassian’s page</a>).
         </p>
-        <p><strong>Each space.</strong></p>
+
+        <p><strong>Space report: anonymous access and public links for every space.</strong></p>
         <ol>
-          <li>In the space sidebar, open <strong>More actions</strong> (•••), then <strong>Space settings</strong>.</li>
+          <li>In Confluence administration, open <strong>Data management</strong>, then <strong>Space reports</strong>.</li>
+          <li>Select <strong>Create report</strong>, then <strong>Download</strong>.</li>
           <li>
-            Open <strong>Users</strong>. Look for the <strong>Anonymous users</strong> class
-            and for grants to all logged-in users, and check which groups have access.
+            Sort by the <strong>Anonymous access</strong> column. Then look at
+            <strong>Public link permission status</strong> and
+            <strong>Number of public links</strong>: a public link makes a page readable by
+            anyone who has the link.
           </li>
-          <li>Note any space where nobody holds the admin permission.</li>
+          <li>
+            Check <strong>Last viewed</strong>. An open space nobody has viewed in a year is
+            easier to archive than to review.
+          </li>
         </ol>
         <p>
-          Page restrictions only narrow what the space allows; they never open a page to
-          more people. So start with space permissions. The restrictions inside a space
-          matter for the next step: a sensitive page in an open space is only safe if it is
-          restricted. And in Confluence Cloud a view restriction is passed down to child
-          pages, but an edit restriction is not
+          The report has no column for space permissions or admins
+          (<a href="https://support.atlassian.com/confluence-cloud/docs/download-a-spaces-report/">Download a spaces report</a>),
+          so it answers the first question on the list and none of the others.
+        </p>
+
+        <p><strong>User access: every space one user or group can reach.</strong></p>
+        <ol>
+          <li>
+            In Confluence administration, open <strong>User access</strong> (on some sites it
+            sits under <strong>Admin tools</strong>).
+          </li>
+          <li>Search for a group or a person, then download the space permissions report.</li>
+        </ol>
+        <p>
+          Each row is a space with <strong>admin</strong> or <strong>user</strong> access. Run
+          it for the groups that guard sensitive content, and once for an ordinary account
+          that holds only the default groups. Every space that ordinary account can reach is
+          open to everyone with those defaults, which on most sites means the whole company.
+        </p>
+        <p>
+          Three limits, from
+          <a href="https://confluence.atlassian.com/confkb/how-to-check-which-spaces-someone-has-access-to-with-the-user-access-feature-in-confluence-cloud-1608056874.html">Atlassian’s own article</a>:
+          the report covers only spaces that you, the admin running it, can access; it takes one
+          user or group per run; and there is no batch API for it. It is on Standard, Premium and
+          Enterprise.
+        </p>
+
+        <p><strong>Defaults for new spaces.</strong></p>
+        <p>
+          From the cog, open <strong>Security</strong>, <strong>Space permissions</strong>,
+          then <strong>Defaults for new spaces</strong>
+          (<a href="https://support.atlassian.com/confluence-cloud/docs/set-default-access-for-all-new-spaces-created/">Atlassian’s page</a>).
+          If <strong>All Confluence users</strong> holds a role there, every space created from
+          now on starts open. Decide whether that is what you want before you fix the old ones.
+        </p>
+
+        <p><strong>Single spaces.</strong></p>
+        <p>
+          For each space a report flagged, open <strong>Space settings</strong>, then
+          <strong>Users</strong>. On sites that use
+          <a href="https://support.atlassian.com/confluence-cloud/docs/what-are-confluences-roles/">space roles</a>
+          (Admin, Manager, Collaborator, Viewer), everyone-type access shows as a role given
+          to a user class such as <strong>All Confluence users</strong>. Note any space where
+          nobody holds the admin role.
+        </p>
+        <p>
+          Page restrictions only narrow what the space allows; they never open a page to more
+          people. So fix space access first. Inside spaces that stay open, a sensitive page is
+          safe only if it is restricted. In Confluence Cloud a view restriction is passed down
+          to child pages, but an edit restriction is not
           (<a href="https://jira.atlassian.com/browse/CONFCLOUD-5095">CONFCLOUD-5095</a>).
         </p>
 
@@ -263,72 +350,111 @@
           Jira now calls projects <em>spaces</em> and issues <em>work items</em> in its
           menus, so the steps use those words.
         </p>
+        <p><strong>Company-managed spaces.</strong></p>
         <ol>
           <li>
             Select <strong>Settings</strong>, then <strong>Work items</strong>. Under
-            <strong>Work item attributes</strong>, open <strong>Permission schemes</strong>
-            (near the bottom of the list).
+            <strong>Work item attributes</strong>, open <strong>Permission schemes</strong>.
           </li>
           <li>
             For each scheme, select <strong>Permissions</strong> and look at who holds
-            <strong>Browse spaces</strong>. Watch for the broad holders:
-            <strong>Public</strong> (anyone on the web), <strong>Any logged in user</strong>
-            and <strong>Application access</strong> (everyone with Jira).
+            <strong>Browse spaces</strong>. Watch for <strong>Public</strong> (anyone on the
+            web), <strong>Any logged in user</strong> and <strong>Application access</strong>
+            (everyone with Jira).
           </li>
           <li>
-            Note which spaces use each scheme. One scheme is often shared by many spaces, so
-            one broad grant can cover fifty of them.
+            Note which spaces use each scheme. On a large site, fix the shared schemes first:
+            one change there covers every space that uses it.
           </li>
-          <li>
-            In each sensitive space, open its settings and check who is in each role.
-          </li>
+          <li>In each sensitive space, open its settings and check who is in each role.</li>
         </ol>
+        <p><strong>Team-managed spaces.</strong></p>
         <p>
-          See Atlassian’s
-          <a href="https://support.atlassian.com/jira-cloud-administration/docs/grant-or-revoke-permissions-in-a-scheme/">Grant or revoke permissions in a scheme</a>.
+          These do not use permission schemes. In the space, open <strong>Space settings</strong>,
+          then <strong>Access</strong>. <strong>Open</strong> lets anyone on the site view,
+          create and edit work items; <strong>Limited</strong> lets anyone view and comment;
+          <strong>Private</strong> keeps the space to Jira admins and the people you add
+          (<a href="https://support.atlassian.com/jira-software-cloud/docs/manage-how-people-access-your-team-managed-project">Atlassian’s page</a>).
+        </p>
+        <p><strong>Sensitive work items in open spaces.</strong></p>
+        <p>
+          A space can stay open while single work items, such as HR cases, are hidden with
+          work item security levels. They are not available on Free plans.
+        </p>
+        <p>
           Jira has no screen that starts from a group and lists every space it can reach
           (<a href="https://jira.atlassian.com/browse/JRACLOUD-71967">JRACLOUD-71967</a>).
           Our <a href="/guides/jira-permission-audit/">Jira permission audit guide</a> shows the
           native screens, a REST API script and an app side by side.
         </p>
 
+        <h2 id="test-with-rovo">Test it with Rovo itself</h2>
+        <p>
+          After the fixes, sign in as the ordinary account from the User access step and ask
+          Rovo what you would not want a new starter to find: salary bands, open security
+          incidents, a deal that has not been announced, one customer’s contract value. Rovo
+          answers from what that account can see, so every answer you get points to a page or
+          work item that is still open. Follow the source link, and fix that page’s permission.
+          The account needs a Jira and Confluence licence while you test.
+        </p>
+
         <h2 id="rovo-settings">Settings for Rovo itself</h2>
         <p>Rovo has a few controls of its own. None of them replace fixing permissions.</p>
         <ul>
           <li>
-            <strong>Rovo MCP server.</strong> In Atlassian Administration, open
-            <strong>Rovo</strong>, then <strong>Rovo MCP server</strong>, then
-            <strong>Permissions</strong>. You can allow or block read, write and search, for
-            each app such as Jira or Confluence
+            <strong>Which apps use Rovo.</strong> In Atlassian Administration, open
+            <strong>AI and Rovo</strong>, then <strong>Access</strong>, and block the apps
+            that are not ready, for example Confluence while you finish its review. Shared Jira
+            features such as search and chat stay on while any Jira app on the site still has
+            Rovo
+            (<a href="https://support.atlassian.com/organization-administration/docs/manage-rovo-access/">Manage Rovo access</a>).
+          </li>
+          <li>
+            <strong>Who gets Rovo first.</strong> On Enterprise you can give Rovo to groups,
+            which suits a pilot. Premium and Enterprise can also try it in a sandbox first
+            (<a href="https://support.atlassian.com/organization-administration/docs/ai-and-rovo-governance-guide/">AI and Rovo governance guide</a>).
+          </li>
+          <li>
+            <strong>Rovo MCP server.</strong> Under <strong>Rovo</strong>,
+            <strong>Rovo MCP server</strong>, <strong>Permissions</strong>, you can allow or
+            block read, write and search for each app such as Jira or Confluence
             (<a href="https://support.atlassian.com/security-and-access-policies/docs/Configure-Atlassian-Rovo-MCP-server-permission/">Atlassian’s guide</a>).
           </li>
           <li>
-            <strong>Connectors.</strong> For some connectors, such as Google Drive and
-            SharePoint, you can block folders or sites from being indexed.
+            <strong>MCP access for single spaces.</strong> With Atlassian Guard Standard, a
+            data security policy can block AI tools from reading content through the MCP
+            server for the whole organization, one site, or chosen spaces and projects; Guard
+            Premium adds classification levels. It covers the MCP server only, not Rovo search
+            and chat inside Jira and Confluence, and it is enforced for OAuth connections, not
+            for API tokens
+            (<a href="https://support.atlassian.com/security-and-access-policies/docs/prevent-atlassian-rovo-mcp-server-access/">Prevent Atlassian MCP server access</a>).
           </li>
           <li>
-            <strong>One space or project.</strong> As of October 2026 there is no setting to
-            keep Rovo out of a single space or project. The request is
-            <a href="https://jira.atlassian.com/browse/ROVO-974">ROVO-974</a>. Until then, the
-            only way to keep a space out of Rovo answers is to limit who can see it.
+            <strong>Rovo inside one space or project.</strong> As of December 2026 there is no
+            setting to keep Rovo out of a single space or project. The request,
+            <a href="https://jira.atlassian.com/browse/ROVO-974">ROVO-974</a>, is at
+            “Gathering Interest”. Until it ships, the only way to keep a space out of Rovo
+            answers is to limit who can see it.
           </li>
           <li>
-            <strong>Sensitive data.</strong> Atlassian Guard Premium, a paid add-on, can scan
-            content for sensitive data and label it. It looks at what pages contain, not at
-            who can open them, so it is a second check, not a replacement for the five above.
+            <strong>Sensitive data.</strong> Guard Premium’s
+            <a href="https://support.atlassian.com/organization-administration/docs/what-is-rovo-security/">Rovo security</a>
+            can block or redact sensitive data in Rovo Chat, and keep sensitive files from
+            connectors such as Google Drive out of the index. It looks at what content says,
+            not at who can open it, so it adds to the five checks above.
           </li>
         </ul>
 
         <h2 id="order">A rollout checklist</h2>
         <ol>
           <li>
-            <strong>Record today’s state.</strong> Export or note the permissions of every
-            Confluence and Jira space before you change anything, so you can show what you fixed.
+            <strong>Record today’s state.</strong> Download the space report and the User
+            access reports, and note the Jira permission schemes, before you change anything.
           </li>
           <li><strong>Close anonymous access</strong> wherever it is not meant to be public.</li>
           <li>
-            <strong>Remove “everyone” from sensitive spaces</strong> and give
-            access to named groups instead.
+            <strong>Remove everyone-type access from sensitive spaces</strong> and give access
+            to named groups instead. In Jira, start with the shared schemes.
           </li>
           <li>
             <strong>Read the members of those groups</strong> with the owners of the content.
@@ -336,86 +462,103 @@
           </li>
           <li><strong>Give each space without an admin an owner.</strong></li>
           <li>
-            <strong>Restrict the pages that must stay private</strong> inside spaces that stay
-            open.
+            <strong>Restrict the pages and work items that must stay private</strong> inside
+            spaces that stay open.
           </li>
+          <li><strong>Check the defaults for new spaces</strong> so the problem does not come back.</li>
           <li>
             <strong>Record the state again,</strong> compare it with step 1, and keep both.
           </li>
           <li>
-            <strong>Then turn on Rovo,</strong> or allow the MCP server, for a pilot group
-            first.
+            <strong>Test with an ordinary account,</strong> then give Rovo, or the MCP server,
+            to a pilot group before everyone.
           </li>
         </ol>
 
         <h2 id="faq">Questions</h2>
         <h3>Can Rovo see content a user does not have permission to see?</h3>
         <p>
-          Atlassian says no: Rovo follows the permissions in Jira, Confluence and
-          connected apps, so users only see content they already have access to. The
-          Atlassian MCP server, which connects tools such as Claude, Cursor and
-          ChatGPT, also only reaches data the user can already view. The risk is
-          content that is already open to more people than it should be, which AI
-          search makes much easier to find.
+          Atlassian says no: Rovo follows the permissions in Jira, Confluence and connected
+          apps, so users only see content they already have access to. The Atlassian MCP
+          server, which connects tools such as Claude, Cursor and ChatGPT, also only reaches
+          data the user can already view. The risk is content that is already open to more
+          people than it should be, which AI search makes much easier to find.
+        </p>
+        <h3>Is Rovo already turned on for my site?</h3>
+        <p>
+          Probably. Atlassian turns Rovo on automatically for Standard, Premium and Enterprise
+          plans. Organization admins can block it for individual apps in Atlassian
+          Administration under AI and Rovo, then Access, and Enterprise admins can limit it
+          to groups.
         </p>
         <h3>What should I check before turning on Rovo?</h3>
         <p>
-          Check which Confluence spaces allow anonymous access or are open to every
-          logged-in user, which Jira projects are open to the public or to every
-          licensed user, who is in the groups that reach sensitive spaces and
-          projects, which spaces have no admin, and whether guests and people who left
-          still have access.
-        </p>
-        <h3>Can I keep Rovo out of one Confluence space or Jira project?</h3>
-        <p>
-          Not as of October 2026. Rovo follows each user’s permissions, and there is
-          no setting to exclude a single space or project; the request is ROVO-974. To
-          keep content out of Rovo answers, restrict who can see it.
+          Check which Confluence spaces allow anonymous access or are open to every Confluence
+          user, which Jira spaces are open to the public or to everyone with Jira (including
+          team-managed spaces set to Open or Limited), who is in the groups that reach
+          sensitive content, which spaces have no admin, and whether guests and people who
+          left still have access.
         </p>
         <h3>How do I find every Confluence space with anonymous access?</h3>
         <p>
-          Confluence administration, Settings, Security, Anonymous access shows
-          whether anonymous access is allowed on the site. Atlassian’s documentation
-          describes no site-wide list of the spaces that use it, so you check each
-          space’s settings under Users, or use an audit app that reads every space,
-          such as <a href="/accesslens-confluence/">AccessLens for Confluence</a>,
-          which we make.
+          Download a space report: Confluence administration, Data management, Space reports,
+          Create report. It has an Anonymous access column for every space, plus public link
+          counts. It does not list who else can see each space; for that, use the User access
+          report one group at a time, or an audit app such as
+          <a href="/accesslens-confluence/">AccessLens for Confluence</a>, which we make.
+        </p>
+        <h3>Can I keep Rovo out of one Confluence space or Jira project?</h3>
+        <p>
+          Not inside Rovo itself, as of December 2026; the request is ROVO-974. For AI tools
+          that connect through the Atlassian MCP server, a Guard Standard data security policy
+          can block chosen spaces and projects. To keep content out of Rovo answers in Jira and
+          Confluence, restrict who can see it.
         </p>
         <h3>Is there an app that shows who can see what in Jira and Confluence before turning on Rovo?</h3>
         <p>
           Yes. <a href="/accesslens-confluence/">AccessLens for Confluence</a> and
           <a href="/accesslens/">AccessLens for Jira</a>, which we make, are read-only
-          permission audits. They flag Confluence spaces open to anonymous users or to
-          every logged-in user, spaces with no admin, and Jira projects open to
-          everyone; list what a group or a person can reach; and snapshot the result
-          before and after you tighten access. They do not read page content and do
-          not control Rovo.
+          permission audits. They flag Confluence spaces open to anonymous users or to every
+          logged-in user, spaces with no admin, and Jira spaces open to everyone; list what a
+          group or a person can reach across the whole site; and snapshot the result before and
+          after you tighten access. They do not read page content and do not control Rovo.
         </p>
 
         <h2 id="accesslens">Where AccessLens fits</h2>
         <p>
+          Each native report above answers one question. The space report shows anonymous
+          access but not who else is granted. User access runs for one user or group at a time,
+          over the spaces you can see. Jira has no screen that starts from a group. On a site
+          with hundreds of spaces you end up joining several CSV files by hand, and doing it
+          again after every fix.
+        </p>
+        <p>
           <a href="/accesslens-confluence/">AccessLens for Confluence</a> reads every
-          non-personal space in one scan and flags spaces that anonymous users can read,
-          spaces granted to every logged-in user, and spaces with no admin. It answers which
-          spaces a group or a person can reach, with group membership expanded, and lists
-          restricted pages with what locks them.
-          <a href="/accesslens/">AccessLens for Jira</a> flags projects (spaces) that
-          anonymous users can browse or that are granted to every licensed user, and lists
-          every project a group or person can reach.
+          non-personal space in one scan, including spaces on space roles, and flags spaces
+          that anonymous users can read, spaces granted to every logged-in user, and spaces
+          with no admin. It answers which spaces a group or a person can reach, with group
+          membership expanded, and lists restricted pages with what locks them.
+        </p>
+        <p>
+          <a href="/accesslens/">AccessLens for Jira</a> flags spaces that anonymous users can
+          browse, spaces granted to every licensed user and spaces open to service desk portal
+          customers, and lists every space a group or person can reach. For one group it also
+          shows the members and where the group is used: product access, permission schemes
+          and roles, notification schemes, filters and dashboards. It lists the places it cannot
+          read, such as global permissions and work item security levels, so an empty answer is
+          never taken for “not used”.
         </p>
         <p>
           Both take a snapshot before you start and another when you finish, and show the
-          difference one row per space or project and group. That is the “record today’s
-          state” and “record it again” steps above, with a signed review if you need one for
-          an auditor.
+          difference one row per space and group. That covers the first and the eighth steps of
+          the checklist, with a signed review if you need one for an auditor.
         </p>
         <p>
-          What they do not do: they do not read page content for sensitive data, they do
-          not change any setting (both are read-only), and they do not control Rovo.
-          Personal spaces are skipped, and on some Confluence sites anonymous access cannot
-          be read through the API; AccessLens then says so instead of reporting “none”. Both
-          run on Atlassian Forge with no external calls and are free for sites of up to 10
-          users.
+          What they do not do: they do not read page content for sensitive data, they do not
+          change any setting (both are read-only), and they do not control Rovo. Personal
+          spaces are skipped, and on some Confluence sites anonymous access cannot be read
+          through the API; AccessLens then says so instead of reporting “none”. Both run on
+          Atlassian Forge with no external calls.
         </p>
         <p>
           <a class="btn" href="https://marketplace.atlassian.com/apps/2097025605/accesslens-space-page-permission-audit?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=guides-rovo-permission-check&amp;utm_content=body">Try AccessLens for Confluence</a>
