@@ -37,6 +37,7 @@ Each app below answers one question that the Atlassian product does not answer o
 - [How to see Jira Cloud storage by project and find the largest attachments](https://keelapps.app/guides/jira-storage-by-project/)
 - [How to find restricted pages in Confluence Cloud](https://keelapps.app/guides/confluence-restricted-pages/)
 - [How to move attachments between pages in Confluence Cloud](https://keelapps.app/guides/confluence-move-attachments/)
+- [How to sort a Confluence page tree alphabetically, and keep it sorted](https://keelapps.app/guides/confluence-sort-page-tree/)
 - [How to customize Jira Cloud notification emails](https://keelapps.app/guides/jira-custom-email-notifications/)
 - [How to email people who aren't watchers when a Jira issue changes status](https://keelapps.app/guides/jira-status-change-notifications/)
 - [How to create recurring tasks in Jira Cloud](https://keelapps.app/guides/jira-recurring-tasks/)
