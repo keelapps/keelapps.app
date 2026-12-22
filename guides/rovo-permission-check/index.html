@@ -64,7 +64,7 @@
             "name": "How do I find every Confluence space with anonymous access?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Download a space report: Confluence administration, Data management, Space reports, Create report. It has an Anonymous access column for every space, plus public link counts. It does not list who else can see each space; for that, use the User access report one group at a time, or an audit app such as AccessLens for Confluence, which we make."
+              "text": "Download a space report: Confluence administration, Data management, Space reports, Create report. It has an Anonymous access column for every space, plus public link counts. It does not list who else can see each space; for that, use the permissions export if your site still has it, the User access report one group at a time, or an audit app such as AccessLens for Confluence, which we make."
             }
           },
           {
@@ -161,7 +161,7 @@
         </p>
 
         <h1>Before you turn on Rovo: check who can see what in Jira and Confluence</h1>
-        <p class="manual__meta">Jira and Confluence Cloud · Updated <time datetime="2026-12-16">16 December 2026</time></p>
+        <p class="manual__meta">Jira and Confluence Cloud · Updated <time datetime="2026-12-22">22 December 2026</time></p>
 
         <p class="manual__lede">
           Rovo, and AI tools such as Claude, Cursor or ChatGPT connected through the
@@ -284,7 +284,9 @@
             Sort by the <strong>Anonymous access</strong> column. Then look at
             <strong>Public link permission status</strong> and
             <strong>Number of public links</strong>: a public link makes a page readable by
-            anyone who has the link.
+            anyone who has the link. Turn links off, or block them for a space, under
+            <strong>Security</strong>, <strong>Access links</strong>
+            (<a href="https://support.atlassian.com/confluence-cloud/docs/manage-public-links-across-confluence-cloud/">Atlassian’s page</a>).
           </li>
           <li>
             Check <strong>Last viewed</strong>. An open space nobody has viewed in a year is
@@ -295,6 +297,18 @@
           The report has no column for space permissions or admins
           (<a href="https://support.atlassian.com/confluence-cloud/docs/download-a-spaces-report/">Download a spaces report</a>),
           so it answers the first question on the list and none of the others.
+        </p>
+
+        <p><strong>Permissions export: who holds what in every space.</strong></p>
+        <p>
+          In Confluence settings, open <strong>Admin tools</strong>, then
+          <strong>Export permissions data</strong>. Under
+          <strong>Export all user permissions in spaces</strong>, choose the spaces and start
+          the export. It lists each user or group with its role or permissions, space by space,
+          so you can filter for everyone-type access and for spaces where nobody is an admin.
+          Atlassian offers it only on sites that have not fully moved to role-based access
+          (<a href="https://support.atlassian.com/confluence-cloud/docs/export-permissions-data-to-understand-access-across-your-site/">Export permissions data</a>).
+          If your site no longer has it, use User access below.
         </p>
 
         <p><strong>User access: every space one user or group can reach.</strong></p>
@@ -403,10 +417,12 @@
         <ul>
           <li>
             <strong>Which apps use Rovo.</strong> In Atlassian Administration, open
-            <strong>AI and Rovo</strong>, then <strong>Access</strong>, and block the apps
-            that are not ready, for example Confluence while you finish its review. Shared Jira
-            features such as search and chat stay on while any Jira app on the site still has
-            Rovo
+            <strong>AI and Rovo</strong>, then <strong>Access</strong>, to block Rovo in
+            chosen apps. This removes the Rovo features from those apps. It is not a way to
+            keep their content out of answers: Atlassian says that while AI is on for any app
+            on a site, it can use data from every app there. So don’t count on blocking
+            Confluence alone to buy time for its review. If you need Rovo off until the review
+            is done, block every app, then check with an ordinary account that it is gone
             (<a href="https://support.atlassian.com/organization-administration/docs/manage-rovo-access/">Manage Rovo access</a>).
           </li>
           <li>
@@ -415,9 +431,9 @@
             (<a href="https://support.atlassian.com/organization-administration/docs/ai-and-rovo-governance-guide/">AI and Rovo governance guide</a>).
           </li>
           <li>
-            <strong>Rovo MCP server.</strong> Under <strong>Rovo</strong>,
-            <strong>Rovo MCP server</strong>, <strong>Permissions</strong>, you can allow or
-            block read, write and search for each app such as Jira or Confluence
+            <strong>Atlassian MCP server.</strong> In Atlassian Administration, under
+            <strong>Connectors</strong>, <strong>Atlassian MCP server</strong>,
+            <strong>Permissions</strong>, you can allow or block read, write and search for each app such as Jira or Confluence
             (<a href="https://support.atlassian.com/security-and-access-policies/docs/Configure-Atlassian-Rovo-MCP-server-permission/">Atlassian’s guide</a>).
           </li>
           <li>
@@ -448,8 +464,8 @@
         <h2 id="order">A rollout checklist</h2>
         <ol>
           <li>
-            <strong>Record today’s state.</strong> Download the space report and the User
-            access reports, and note the Jira permission schemes, before you change anything.
+            <strong>Record today’s state.</strong> Download the space report and the
+            permissions export or User access reports, and note the Jira permission schemes, before you change anything.
           </li>
           <li><strong>Close anonymous access</strong> wherever it is not meant to be public.</li>
           <li>
@@ -503,8 +519,9 @@
         <p>
           Download a space report: Confluence administration, Data management, Space reports,
           Create report. It has an Anonymous access column for every space, plus public link
-          counts. It does not list who else can see each space; for that, use the User access
-          report one group at a time, or an audit app such as
+          counts. It does not list who else can see each space; for that, use the permissions
+          export if your site still has it, the User access report one group at a time, or an
+          audit app such as
           <a href="/accesslens-confluence/">AccessLens for Confluence</a>, which we make.
         </p>
         <h3>Can I keep Rovo out of one Confluence space or Jira project?</h3>
@@ -527,7 +544,8 @@
         <h2 id="accesslens">Where AccessLens fits</h2>
         <p>
           Each native report above answers one question. The space report shows anonymous
-          access but not who else is granted. User access runs for one user or group at a time,
+          access but not who else is granted. The permissions export lists every grant, but
+          only on sites that have not fully moved to role-based access. User access runs for one user or group at a time,
           over the spaces you can see. Jira has no screen that starts from a group. On a site
           with hundreds of spaces you end up joining several CSV files by hand, and doing it
           again after every fix.
