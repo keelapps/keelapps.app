@@ -330,6 +330,62 @@
 }
 
 
+/* Two screens of the app at work, before the list of what it does. The same
+   window on the same plate as an app card's picture. */
+
+.screens {
+  display: grid;
+  gap: var(--space-large) 2rem;
+  margin-bottom: var(--space-x-large);
+}
+
+@media (min-width: 44em) {
+  .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.screen {
+  margin: 0;
+}
+
+.screen__plate {
+  background:
+    linear-gradient(#fff, #fff) right bottom / 1.5rem 1.5rem no-repeat,
+    linear-gradient(160deg, rgb(var(--rgb-navy-soft)), rgb(var(--rgb-navy)) 70%);
+  border-radius: var(--radius-large);
+  display: block;
+  overflow: hidden;
+  padding: 6% 0 0 6%;
+}
+
+@media (prefers-color-scheme: dark) {
+  .screen__plate {
+    background-color: var(--color-tint);
+    background-image: linear-gradient(#fff, #fff);
+  }
+}
+
+.screen__plate img {
+  background: #fff;
+  border-radius: var(--radius) 0 0 0;
+  box-shadow: 0 0.25rem 1.25rem rgb(var(--rgb-navy) / 0.5);
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.screen figcaption {
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-small);
+  margin-top: var(--space-small);
+}
+
+.screen figcaption strong {
+  color: var(--color-ink);
+  display: block;
+  font-weight: 600;
+}
+
+
 /* Capability grid. No card chrome — a rule above each entry, numbered as
    stations. */
 
@@ -360,7 +416,7 @@
 .card::before,
 .steps li::before {
   color: var(--color-ink-faint);
-  content: "st." counter(capability, decimal-leading-zero);
+  content: counter(capability, decimal-leading-zero);
   display: block;
   font-family: var(--font-family-mono);
   font-size: var(--font-size-x-small);
@@ -455,6 +511,71 @@
 
 .absent {
   color: var(--color-ink-muted);
+}
+
+/* On a phone our own column, the last, would sit off the right edge. Each row
+   becomes a block instead: the question, then one labelled line per option.
+   The labels are the column headings, written by tools/make-chrome. */
+
+@media (max-width: 43.99em) {
+  .compare,
+  .compare tbody,
+  .compare tr,
+  .compare th,
+  .compare td {
+    display: block;
+    width: auto;
+  }
+
+  .table-wrap .compare {
+    min-width: 0;
+  }
+
+  .compare thead {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  .compare tbody tr {
+    border-bottom: var(--rule-gauge) solid var(--color-rule-strong);
+    padding-block: var(--space-medium);
+  }
+
+  .compare tbody tr td {
+    border: 0;
+    padding: var(--space-x-small) 0 0;
+  }
+
+  .compare tbody td:first-child {
+    font-weight: 600;
+    padding-top: 0;
+  }
+
+  .compare tbody td:not(:first-child) {
+    display: grid;
+    gap: var(--space-medium);
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+  }
+
+  .compare tbody td:not(:first-child)::before {
+    color: var(--color-ink-muted);
+    content: attr(data-label);
+    font-size: var(--font-size-small);
+  }
+
+  .compare tbody td:last-child::before {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .answer {
+    justify-self: start;
+    white-space: normal;
+  }
 }
 
 

@@ -195,7 +195,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/PHvveXIMOTc"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/PHvveXIMOTc?autoplay=1' aria-label='Play the Satchel for Jira product demo'><img src='/assets/screenshots/satchel-issue-panel.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/PHvveXIMOTc?autoplay=1' aria-label='Play the Satchel for Jira product demo'><img src='/assets/screenshots/satchel-issue-panel.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 1:04</span></a>"
           width="1840"
           height="900"
           title="Satchel for Jira — zip every attachment in a JQL search or project (product demo)"
@@ -233,6 +233,16 @@
       <section class="section">
         <p class="eyebrow">Capabilities</p>
         <h2>What it does</h2>
+        <div class="screens">
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/satchel-1.webp" alt="Satchel's file list with three PDF files selected and a Zip 3 selected button" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Pick files across a project</strong> Filter by name, type and size, then zip the selection or export the list as CSV.</figcaption>
+          </figure>
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/satchel-2.webp" alt="Satchel's Storage tab: 96 attachments, 113 MB, and the largest files" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Storage, for one project</strong> How many files, how much space, and which files are the largest.</figcaption>
+          </figure>
+        </div>
         <div class="grid">
           <div class="card">
             <h3>One zip for the whole issue</h3>
@@ -339,40 +349,40 @@
             </thead>
             <tbody>
               <tr>
-                <td>Download every attachment on an issue?</td>
-                <td>Yes, with Download all</td>
-                <td>Yes</td>
-                <td><span class="answer">One zip</span></td>
+                <td data-label="Question">Download every attachment on an issue?</td>
+                <td data-label="Native Jira">Yes, with Download all</td>
+                <td data-label="Download-only apps">Yes</td>
+                <td data-label="Satchel"><span class="answer">One zip</span></td>
               </tr>
               <tr>
-                <td>Across a JQL result or a project?</td>
-                <td class="absent">—</td>
-                <td>Sometimes</td>
-                <td><span class="answer">Foldered by issue key</span></td>
+                <td data-label="Question">Across a JQL result or a project?</td>
+                <td data-label="Native Jira" class="absent">—</td>
+                <td data-label="Download-only apps">Sometimes</td>
+                <td data-label="Satchel"><span class="answer">Foldered by issue key</span></td>
               </tr>
               <tr>
-                <td>What is eating the storage?</td>
-                <td class="absent">One site-wide number</td>
-                <td class="absent">—</td>
-                <td><span class="answer">By uploader, type, age, size</span></td>
+                <td data-label="Question">What is eating the storage?</td>
+                <td data-label="Native Jira" class="absent">One site-wide number</td>
+                <td data-label="Download-only apps" class="absent">—</td>
+                <td data-label="Satchel"><span class="answer">By uploader, type, age, size</span></td>
               </tr>
               <tr>
-                <td>Which files are duplicated?</td>
-                <td class="absent">—</td>
-                <td class="absent">—</td>
-                <td><span class="answer">Candidates, with reclaimable bytes</span></td>
+                <td data-label="Question">Which files are duplicated?</td>
+                <td data-label="Native Jira" class="absent">—</td>
+                <td data-label="Download-only apps" class="absent">—</td>
+                <td data-label="Satchel"><span class="answer">Candidates, with reclaimable bytes</span></td>
               </tr>
               <tr>
-                <td>Delete in bulk, with a record?</td>
-                <td class="absent">Per issue, or by an Automation rule, with no preview or confirmation</td>
-                <td class="absent">—</td>
-                <td><span class="answer">Dry run, confirmation, audit</span></td>
+                <td data-label="Question">Delete in bulk, with a record?</td>
+                <td data-label="Native Jira" class="absent">Per issue, or by an Automation rule, with no preview or confirmation</td>
+                <td data-label="Download-only apps" class="absent">—</td>
+                <td data-label="Satchel"><span class="answer">Dry run, confirmation, audit</span></td>
               </tr>
               <tr>
-                <td>Do the files pass through a vendor server?</td>
-                <td>—</td>
-                <td class="absent">Often</td>
-                <td><span class="answer">Never: built in your browser</span></td>
+                <td data-label="Question">Do the files pass through a vendor server?</td>
+                <td data-label="Native Jira">—</td>
+                <td data-label="Download-only apps" class="absent">Often</td>
+                <td data-label="Satchel"><span class="answer">Never: built in your browser</span></td>
               </tr>
             </tbody>
           </table>
@@ -468,12 +478,12 @@
           <li class="guide-item">
             <p class="guide-item__meta">Jira Cloud · <time datetime="2026-12-03">3 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/jira-storage-by-project/">How to see Jira Cloud storage by project and find the largest attachments</a></h3>
-            <p class="guide-item__summary">Jira Cloud shows storage for the whole site, not per project.</p>
+            <p class="guide-item__summary">Jira Cloud shows storage for the whole site, not per project. A browser snippet that totals attachments per project and lists the largest files, what Automation can delete, and what cannot be undone.</p>
           </li>
           <li class="guide-item">
             <p class="guide-item__meta">Jira Cloud · <time datetime="2026-10-07">7 October 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/jira-download-all-attachments/">How to download all attachments from Jira Cloud</a></h3>
-            <p class="guide-item__summary">Jira Cloud downloads attachments one issue at a time.</p>
+            <p class="guide-item__summary">Jira Cloud downloads attachments one issue at a time. Four ways to get every attachment from a JQL search or a whole project, a script you can run today, how they compare, and how to find what is using your storage.</p>
           </li>
         </ol>
       </section>
@@ -520,37 +530,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/accesslens/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/accesslens.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Permission audit</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Permission audit</span></p>
             <h3 class="app-card__problem"><a href="/accesslens/">Prove who had access to what in Jira, with dated snapshots.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="28" height="28" />AccessLens for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="28" height="28" />AccessLens for Jira</span></p>
             <p class="app-card__links">
-              <a href="/accesslens/">Product page</a>
-              <a href="/accesslens/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a href="/accesslens/docs/">Docs</a>
+              <a href="/accesslens/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/4182244448/accesslens-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=satchel&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/recur/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/recur.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span></p>
             <h3 class="app-card__problem"><a href="/recur/">The work that has to happen every month, happening every month.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span></p>
             <p class="app-card__links">
-              <a href="/recur/">Product page</a>
-              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a href="/recur/docs/">Docs</a>
+              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/3262138887/recur-recurring-tasks-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=satchel&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/prefill/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/prefill.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Intake links</span><span class="app-card__status">Live</span></p>
-            <h3 class="app-card__problem"><a href="/prefill/">Give a colleague one link instead of a Jira tutorial</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/prefill.svg" alt="" width="28" height="28" />Prefill for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Intake links</span></p>
+            <h3 class="app-card__problem"><a href="/prefill/">Give a colleague one link instead of a Jira tutorial.</a></h3>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/prefill.svg" alt="" width="28" height="28" />Prefill for Jira</span></p>
             <p class="app-card__links">
-              <a href="/prefill/">Product page</a>
-              <a href="/prefill/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:11</a>
               <a href="/prefill/docs/">Docs</a>
+              <a href="/prefill/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:11</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/3380543121/prefill-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=satchel&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>

@@ -195,7 +195,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/gwu1JIIsDrQ"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/gwu1JIIsDrQ?autoplay=1' aria-label='Play the Satchel for Confluence product demo'><img src='/assets/screenshots/satchel-confluence-move.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/gwu1JIIsDrQ?autoplay=1' aria-label='Play the Satchel for Confluence product demo'><img src='/assets/screenshots/satchel-confluence-move.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 1:10</span></a>"
           width="1840"
           height="900"
           title="Satchel for Confluence — move attachments in bulk, zip files from any page (product demo)"
@@ -235,6 +235,16 @@
       <section class="section">
         <p class="eyebrow">Capabilities</p>
         <h2>What it does</h2>
+        <div class="screens">
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/satchel-confluence-1.webp" alt="Satchel's attachment list after saving a zip of three files" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Files from several pages, one zip</strong> Search the whole space, tick the files you want, and save one archive.</figcaption>
+          </figure>
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/satchel-confluence-2.webp" alt="Satchel's Storage tab: 28 attachments, 109 MB, by page" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Where a space's storage went</strong> Total size and file count, then the same broken down page by page.</figcaption>
+          </figure>
+        </div>
         <div class="grid">
           <div class="card">
             <h3>Move attachments between pages</h3>
@@ -339,40 +349,40 @@
             </thead>
             <tbody>
               <tr>
-                <td>Move attachments to another page?</td>
-                <td class="absent">One file at a time, via Properties</td>
-                <td class="absent">—</td>
-                <td><span class="answer">Dry run, per-file report, undo</span></td>
+                <td data-label="Question">Move attachments to another page?</td>
+                <td data-label="Native Confluence" class="absent">One file at a time, via Properties</td>
+                <td data-label="Download-only apps" class="absent">—</td>
+                <td data-label="Satchel"><span class="answer">Dry run, per-file report, undo</span></td>
               </tr>
               <tr>
-                <td>See every page attachment in a space at once?</td>
-                <td class="absent">A list in space settings</td>
-                <td>Partly</td>
-                <td><span class="answer">One searchable table</span></td>
+                <td data-label="Question">See every page attachment in a space at once?</td>
+                <td data-label="Native Confluence" class="absent">A list in space settings</td>
+                <td data-label="Download-only apps">Partly</td>
+                <td data-label="Satchel"><span class="answer">One searchable table</span></td>
               </tr>
               <tr>
-                <td>Download a whole space's files?</td>
-                <td class="absent">Only inside a space-admin export</td>
-                <td>Yes</td>
-                <td><span class="answer">Up to 2,000 files or 2 GB a zip, foldered by page</span></td>
+                <td data-label="Question">Download a whole space's files?</td>
+                <td data-label="Native Confluence" class="absent">Only inside a space-admin export</td>
+                <td data-label="Download-only apps">Yes</td>
+                <td data-label="Satchel"><span class="answer">Up to 2,000 files or 2 GB a zip, foldered by page</span></td>
               </tr>
               <tr>
-                <td>Which files is nothing using?</td>
-                <td class="absent">—</td>
-                <td class="absent">—</td>
-                <td><span class="answer">Four buckets, honestly labelled</span></td>
+                <td data-label="Question">Which files is nothing using?</td>
+                <td data-label="Native Confluence" class="absent">—</td>
+                <td data-label="Download-only apps" class="absent">—</td>
+                <td data-label="Satchel"><span class="answer">Four buckets, honestly labelled</span></td>
               </tr>
               <tr>
-                <td>Where did the space's storage go?</td>
-                <td class="absent">One total per space (Standard and up)</td>
-                <td class="absent">—</td>
-                <td><span class="answer">By page, uploader and type</span></td>
+                <td data-label="Question">Where did the space's storage go?</td>
+                <td data-label="Native Confluence" class="absent">One total per space (Standard and up)</td>
+                <td data-label="Download-only apps" class="absent">—</td>
+                <td data-label="Satchel"><span class="answer">By page, uploader and type</span></td>
               </tr>
               <tr>
-                <td>Do attachment bytes pass through a vendor server?</td>
-                <td>—</td>
-                <td class="absent">Often</td>
-                <td><span class="answer">Never: built in your browser</span></td>
+                <td data-label="Question">Do attachment bytes pass through a vendor server?</td>
+                <td data-label="Native Confluence">—</td>
+                <td data-label="Download-only apps" class="absent">Often</td>
+                <td data-label="Satchel"><span class="answer">Never: built in your browser</span></td>
               </tr>
             </tbody>
           </table>
@@ -481,7 +491,7 @@
           <li class="guide-item">
             <p class="guide-item__meta">Confluence Cloud · <time datetime="2026-10-09">9 October 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/confluence-move-attachments/">How to move attachments between pages in Confluence Cloud</a></h3>
-            <p class="guide-item__summary">Confluence Cloud moves an attachment to another page one file at a time.</p>
+            <p class="guide-item__summary">Confluence Cloud moves an attachment to another page one file at a time. The built-in steps, a REST call that moves many files and keeps their history, what a move breaks, and when to move the page instead.</p>
           </li>
         </ol>
       </section>
@@ -521,37 +531,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/curator/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/curator.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk page governance</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk page governance</span></p>
             <h3 class="app-card__problem"><a href="/curator/">Change three hundred pages at once, and put them back if it went wrong.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/curator.svg" alt="" width="28" height="28" />Curator for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/curator.svg" alt="" width="28" height="28" />Curator for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/curator/">Product page</a>
-              <a href="/curator/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:05</a>
               <a href="/curator/docs/">Docs</a>
+              <a href="/curator/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:05</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/33303578/curator-bulk-page-label-governance?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=satchel-confluence&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/evergreen/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/evergreen.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Content freshness</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Content freshness</span></p>
             <h3 class="app-card__problem"><a href="/evergreen/">A page that was right two years ago still looks right today.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="28" height="28" />Evergreen for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="28" height="28" />Evergreen for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/evergreen/">Product page</a>
-              <a href="/evergreen/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:56</a>
               <a href="/evergreen/docs/">Docs</a>
+              <a href="/evergreen/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:56</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/1279909983?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=satchel-confluence&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/signoff/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/signoff.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span></p>
             <h3 class="app-card__problem"><a href="/signoff/">Who approved this version of this page, and does that approval still hold?</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/signoff/">Product page</a>
-              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a href="/signoff/docs/">Docs</a>
+              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/2487832225/signoff-page-approvals-for-confluence?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=satchel-confluence&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>

@@ -195,7 +195,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/AFHzfpYM3-4"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/AFHzfpYM3-4?autoplay=1' aria-label='Play the Sort Pages product demo'><img src='/assets/screenshots/sort-pages-preview.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/AFHzfpYM3-4?autoplay=1' aria-label='Play the Sort Pages product demo'><img src='/assets/screenshots/sort-pages-preview.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 1:04</span></a>"
           width="1840"
           height="900"
           title="Sort Pages for Confluence — page trees that stay sorted as pages are added (product demo)"
@@ -234,6 +234,16 @@
       <section class="section">
         <p class="eyebrow">Capabilities</p>
         <h2>What it does</h2>
+        <div class="screens">
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/sort-pages-1.webp" alt="The Sort child pages dialog saying the pages are kept sorted A to Z" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Sorted, and kept that way</strong> New, renamed and moved pages fall into place within a minute.</figcaption>
+          </figure>
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/sort-pages-2.webp" alt="Sort Pages rules for two page trees in one space" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Different rules in one space</strong> Meeting notes newest first, the handbook A to Z.</figcaption>
+          </figure>
+        </div>
         <div class="grid">
           <div class="card">
             <h3>Rules that stick</h3>
@@ -336,29 +346,29 @@
             </thead>
             <tbody>
               <tr>
-                <td>Stay sorted after someone adds a page?</td>
-                <td class="absent">No — the A to Z sort is one-off</td>
-                <td><span class="answer">Yes, within a minute</span></td>
+                <td data-label="Question">Stay sorted after someone adds a page?</td>
+                <td data-label="Native Confluence" class="absent">No — the A to Z sort is one-off</td>
+                <td data-label="Sort Pages"><span class="answer">Yes, within a minute</span></td>
               </tr>
               <tr>
-                <td>Z to A, or newest first?</td>
-                <td class="absent">A to Z only</td>
-                <td><span class="answer">A to Z, Z to A, newest or oldest first</span></td>
+                <td data-label="Question">Z to A, or newest first?</td>
+                <td data-label="Native Confluence" class="absent">A to Z only</td>
+                <td data-label="Sort Pages"><span class="answer">A to Z, Z to A, newest or oldest first</span></td>
               </tr>
               <tr>
-                <td>Every level of a space at once?</td>
-                <td class="absent">One list at a time</td>
-                <td><span class="answer">Whole space, with exceptions</span></td>
+                <td data-label="Question">Every level of a space at once?</td>
+                <td data-label="Native Confluence" class="absent">One list at a time</td>
+                <td data-label="Sort Pages"><span class="answer">Whole space, with exceptions</span></td>
               </tr>
               <tr>
-                <td>A page that cannot be moved?</td>
-                <td class="absent">The sort can fail without an error (CONFCLOUD-82423)</td>
-                <td><span class="answer">It stays put, the rest are sorted around it, and the log says so</span></td>
+                <td data-label="Question">A page that cannot be moved?</td>
+                <td data-label="Native Confluence" class="absent">The sort can fail without an error (CONFCLOUD-82423)</td>
+                <td data-label="Sort Pages"><span class="answer">It stays put, the rest are sorted around it, and the log says so</span></td>
               </tr>
               <tr>
-                <td>Back to how it was?</td>
-                <td>Undo Sorting, on the Reorder page</td>
-                <td><span class="answer">Restore the order from before the first sort, at any time</span></td>
+                <td data-label="Question">Back to how it was?</td>
+                <td data-label="Native Confluence">Undo Sorting, on the Reorder page</td>
+                <td data-label="Sort Pages"><span class="answer">Restore the order from before the first sort, at any time</span></td>
               </tr>
             </tbody>
           </table>
@@ -439,7 +449,7 @@
           <li class="guide-item">
             <p class="guide-item__meta">Confluence Cloud · <time datetime="2026-12-17">17 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/confluence-sort-page-tree/">How to sort a Confluence page tree alphabetically, and keep it sorted</a></h3>
-            <p class="guide-item__summary">Confluence Cloud sorts one page's children A to Z from Space settings, once.</p>
+            <p class="guide-item__summary">Confluence Cloud sorts one page's children A to Z from Space settings, once. What that button does and doesn't do, why new pages land at the bottom, the permission trap, and how to keep a page tree in order.</p>
           </li>
         </ol>
       </section>
@@ -475,37 +485,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/curator/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/curator.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk page governance</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk page governance</span></p>
             <h3 class="app-card__problem"><a href="/curator/">Change three hundred pages at once, and put them back if it went wrong.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/curator.svg" alt="" width="28" height="28" />Curator for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/curator.svg" alt="" width="28" height="28" />Curator for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/curator/">Product page</a>
-              <a href="/curator/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:05</a>
               <a href="/curator/docs/">Docs</a>
+              <a href="/curator/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:05</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/33303578/curator-bulk-page-label-governance?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=sort-pages&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/evergreen/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/evergreen.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Content freshness</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Content freshness</span></p>
             <h3 class="app-card__problem"><a href="/evergreen/">A page that was right two years ago still looks right today.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="28" height="28" />Evergreen for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="28" height="28" />Evergreen for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/evergreen/">Product page</a>
-              <a href="/evergreen/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:56</a>
               <a href="/evergreen/docs/">Docs</a>
+              <a href="/evergreen/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:56</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/1279909983?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=sort-pages&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/signoff/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/signoff.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span></p>
             <h3 class="app-card__problem"><a href="/signoff/">Who approved this version of this page, and does that approval still hold?</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/signoff/">Product page</a>
-              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a href="/signoff/docs/">Docs</a>
+              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/2487832225/signoff-page-approvals-for-confluence?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=sort-pages&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>

@@ -192,7 +192,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/b61YI4x1itA"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/b61YI4x1itA?autoplay=1' aria-label='Play the Coverage for Bitbucket product demo'><img src='/assets/screenshots/coverage-preview.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/b61YI4x1itA?autoplay=1' aria-label='Play the Coverage for Bitbucket product demo'><img src='/assets/screenshots/coverage-preview.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 0:48</span></a>"
           width="1840"
           height="900"
           title="Coverage for Bitbucket — code coverage and test results on every pull request (product demo)"
@@ -345,24 +345,24 @@
             </thead>
             <tbody>
               <tr>
-                <td>Coverage on the pull request?</td>
-                <td class="absent">No — a Code Insights report only if you build one</td>
-                <td><span class="answer">Overall and changed-line coverage, in a panel and a card</span></td>
+                <td data-label="Question">Coverage on the pull request?</td>
+                <td data-label="Bitbucket Cloud" class="absent">No — a Code Insights report only if you build one</td>
+                <td data-label="Coverage for Bitbucket"><span class="answer">Overall and changed-line coverage, in a panel and a card</span></td>
               </tr>
               <tr>
-                <td>Which changed lines no test ran?</td>
-                <td class="absent">No</td>
-                <td><span class="answer">Marked in the diff</span></td>
+                <td data-label="Question">Which changed lines no test ran?</td>
+                <td data-label="Bitbucket Cloud" class="absent">No</td>
+                <td data-label="Coverage for Bitbucket"><span class="answer">Marked in the diff</span></td>
               </tr>
               <tr>
-                <td>Tests that passed?</td>
-                <td class="absent">A count; only failed cases are listed</td>
-                <td><span class="answer">Every test, with its output</span></td>
+                <td data-label="Question">Tests that passed?</td>
+                <td data-label="Bitbucket Cloud" class="absent">A count; only failed cases are listed</td>
+                <td data-label="Coverage for Bitbucket"><span class="answer">Every test, with its output</span></td>
               </tr>
               <tr>
-                <td>Block a merge on coverage?</td>
-                <td class="absent">No</td>
-                <td><span class="answer">A merge check, with thresholds and an allowed drop (blocking on Premium)</span></td>
+                <td data-label="Question">Block a merge on coverage?</td>
+                <td data-label="Bitbucket Cloud" class="absent">No</td>
+                <td data-label="Coverage for Bitbucket"><span class="answer">A merge check, with thresholds and an allowed drop (blocking on Premium)</span></td>
               </tr>
             </tbody>
           </table>
@@ -461,37 +461,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="bitbucket">
             <a class="app-card__shot" href="/releases/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/releases.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/bitbucket.svg" alt="" width="16" height="16" />Bitbucket · Release notes</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/bitbucket.svg" alt="" width="16" height="16" />Bitbucket · Release notes</span></p>
             <h3 class="app-card__problem"><a href="/releases/">A tag should say what shipped, and who approved it.</a></h3>
             <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/releases.svg" alt="" width="28" height="28" />Releases for Bitbucket</span></p>
             <p class="app-card__links">
-              <a href="/releases/">Product page</a>
-              <a href="/releases/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:04</a>
               <a href="/releases/docs/">Docs</a>
+              <a href="/releases/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:04</a>
               <a class="app-card__get" href="/releases/install/">Install free</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/accesslens/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/accesslens.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Permission audit</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Permission audit</span></p>
             <h3 class="app-card__problem"><a href="/accesslens/">Prove who had access to what in Jira, with dated snapshots.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="28" height="28" />AccessLens for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="28" height="28" />AccessLens for Jira</span></p>
             <p class="app-card__links">
-              <a href="/accesslens/">Product page</a>
-              <a href="/accesslens/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a href="/accesslens/docs/">Docs</a>
+              <a href="/accesslens/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/4182244448/accesslens-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=coverage&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/recur/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/recur.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span></p>
             <h3 class="app-card__problem"><a href="/recur/">The work that has to happen every month, happening every month.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span></p>
             <p class="app-card__links">
-              <a href="/recur/">Product page</a>
-              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a href="/recur/docs/">Docs</a>
+              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/3262138887/recur-recurring-tasks-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=coverage&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>

@@ -8,9 +8,9 @@
 
 
 /* Above the waterline. The masthead carries the lockup, so the hero opens on
-   the offer: who these apps are for, and what they do. From 64em the shelf of
-   app icons stands beside it, and the terms every app shares run underneath
-   both. */
+   the offer: who these apps are for, and what they do. On the 404 page the
+   shelf of app icons stands beside it; the home page (.hero--home, below) puts
+   three app windows there and lays the shelf out as a row. */
 
 .hero {
   background: var(--color-tint);
@@ -152,6 +152,149 @@
 
 .shelf__apps a:hover .app-icon {
   translate: 0 -0.15rem;
+}
+
+
+/* The home page's own hero. The offer in its two lines with the lede beside
+   it; under both, three real app windows, one per Atlassian product and all the
+   same size, so none is the lead. The shelf and the facts follow as two compact
+   rows, and the windows and the shelf fit a 1440 by 900 screen. */
+
+.hero--home {
+  gap: var(--space-large);
+  padding-block: var(--space-x-large) var(--space-large);
+}
+
+.hero--home .hero__copy {
+  display: grid;
+}
+
+.hero--home .hero__title {
+  font-size: clamp(2.1rem, 1rem + 2.5vw, 3.2rem);
+}
+
+.hero__windows {
+  display: grid;
+  gap: var(--space-medium);
+  grid-auto-columns: minmax(15rem, 1fr);
+  grid-auto-flow: column;
+  margin-inline: calc(-1 * var(--bleed));
+  overflow-x: auto;
+  padding: 0.25rem var(--bleed) 1rem;
+  scroll-padding-inline: var(--bleed);
+  scroll-snap-type: x proximity;
+}
+
+.window {
+  background: rgb(var(--rgb-white));
+  border: var(--rule-gauge) solid var(--color-rule-strong);
+  border-radius: var(--radius-large);
+  box-shadow: 0 1.25rem 2.25rem -1.5rem rgb(var(--rgb-navy) / 0.6);
+  color: rgb(var(--rgb-navy));
+  display: block;
+  overflow: hidden;
+  scroll-snap-align: start;
+  text-decoration: none;
+  transition: translate var(--transition);
+}
+
+.window:hover {
+  translate: 0 -0.25rem;
+}
+
+.window__bar {
+  align-items: center;
+  border-bottom: var(--rule-gauge) solid rgb(var(--rgb-navy) / 0.14);
+  display: flex;
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  gap: 0.55em;
+  padding: 0.55em 0.8em;
+  white-space: nowrap;
+}
+
+.window__shot {
+  aspect-ratio: 3 / 2;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.hero--home .hero__shelf {
+  border-radius: var(--radius-large);
+  box-shadow: none;
+  padding: var(--space-medium) var(--space-large);
+}
+
+@media (min-width: 64em) {
+  .hero--home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero--home .hero__copy {
+    column-gap: var(--space-xx-large);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .hero--home .hero__title {
+    grid-row: 2 / 4;
+  }
+
+  .hero--home .hero__lede {
+    font-size: var(--font-size-large);
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin-top: 0;
+  }
+
+  .hero--home .hero__actions {
+    column-gap: var(--space-medium);
+    grid-column: 2;
+    margin-top: var(--space-medium);
+  }
+
+  .hero__windows {
+    gap: var(--space-large);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .hero--home .hero__shelf {
+    column-gap: var(--space-large);
+    grid-template-columns: 6fr 6fr 2.4fr;
+  }
+
+  .hero--home .shelf__group + .shelf__group {
+    border-left: var(--rule-gauge) solid var(--color-rule);
+    border-top: 0;
+    padding-left: var(--space-large);
+    padding-top: 0;
+  }
+
+  .hero--home .shelf__group:last-child .shelf__apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero--home .shelf__head {
+    white-space: nowrap;
+  }
+
+  .hero--home .shelf__apps .app-icon {
+    height: 2rem;
+    width: 2rem;
+  }
+}
+
+/* A phone gets every app's picture a scroll further down, so the shelf would
+   only stand between the offer and the apps. */
+
+@media (max-width: 39.99em) {
+  .hero--home .hero__shelf {
+    display: none;
+  }
 }
 
 
@@ -320,48 +463,21 @@
 }
 
 
-/* The catalog. One column of text on a phone — eleven screenshots stacked
-   would be a scroll of pictures — then two and three columns of full cards. */
+/* The catalog: one, two, then three columns of the same card. A phone gets
+   the pictures too; they are what tells fourteen apps apart. */
 
 .fleet__grid {
   display: grid;
-  gap: 0;
+  gap: var(--space-x-large) var(--space-large);
   list-style: none;
   margin-top: var(--space-x-large);
   padding: 0;
 }
 
-.fleet__grid .app-card {
-  border-top: var(--rule-gauge) solid var(--color-rule);
-  padding-block: var(--space-large);
-}
-
-.fleet__grid .app-card__shot {
-  display: none;
-}
-
-.fleet__grid .app-card__meta {
-  margin-top: 0;
-}
-
 @media (min-width: 40em) {
   .fleet__grid {
-    column-gap: var(--space-large);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: var(--space-xx-large);
-  }
-
-  .fleet__grid .app-card {
-    border-top: 0;
-    padding-block: 0;
-  }
-
-  .fleet__grid .app-card__shot {
-    display: block;
-  }
-
-  .fleet__grid .app-card__meta {
-    margin-top: var(--space-medium);
   }
 }
 
@@ -373,13 +489,22 @@
 }
 
 
-/* The film. One player across the measure, on the page itself: the same
-   click-to-load poster as a product demo (MAINTAINING.md, "Video embeds"),
-   with the navy end card as its poster. */
+/* The film, beside its introduction: the same click-to-load poster as a
+   product demo (MAINTAINING.md, "Video embeds"), with a frame that shows an app
+   as its poster. */
 
 .film {
   border-top: var(--rule-gauge) solid var(--color-rule);
-  padding: var(--space-xx-large) var(--bleed) var(--space-xxx-large);
+  display: grid;
+  gap: var(--space-large) var(--space-xx-large);
+  padding: var(--space-xx-large) var(--bleed);
+}
+
+@media (min-width: 64em) {
+  .film {
+    align-items: center;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
 }
 
 .film__intro {
@@ -394,7 +519,6 @@
 }
 
 .film__figure {
-  margin-top: var(--space-x-large);
   scroll-margin-top: var(--space-large);
 }
 
@@ -482,16 +606,9 @@
 .built__plan figcaption {
   border-top: var(--rule-gauge) solid var(--color-rule-strong);
   color: var(--color-ink-muted);
-  display: flex;
-  flex-wrap: wrap;
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-x-small);
-  gap: var(--space-x-small) var(--space-large);
-  justify-content: space-between;
-  letter-spacing: var(--tracking-wide);
+  font-size: var(--font-size-small);
   margin-top: var(--space-small);
   padding-top: var(--space-small);
-  text-transform: uppercase;
 }
 
 .built__intro {
@@ -537,7 +654,7 @@
 
 .principles li::before {
   color: var(--color-ink-faint);
-  content: "st." counter(principle, decimal-leading-zero);
+  content: counter(principle, decimal-leading-zero);
   display: block;
   font-family: var(--font-family-mono);
   font-size: var(--font-size-x-small);
@@ -672,6 +789,7 @@
   .hero__copy > :nth-child(3) { animation-delay: 0.14s; }
   .hero__copy > :nth-child(4) { animation-delay: 0.21s; }
 
+  .hero__windows,
   .hero__shelf {
     animation: settle 0.9s 0.3s cubic-bezier(0.33, 1, 0.68, 1) both;
   }

@@ -194,7 +194,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/8LjQwn5WD5k"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/8LjQwn5WD5k?autoplay=1' aria-label='Play the AccessLens product demo'><img src='/assets/screenshots/accesslens-reverse-lookup.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/8LjQwn5WD5k?autoplay=1' aria-label='Play the AccessLens product demo'><img src='/assets/screenshots/accesslens-reverse-lookup.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 1:06</span></a>"
           width="1840"
           height="900"
           title="AccessLens for Jira — who can access what, and sign it off (product demo)"
@@ -224,6 +224,16 @@
       <section class="section">
         <p class="eyebrow">Capabilities</p>
         <h2>What it does</h2>
+        <div class="screens">
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/accesslens-1.webp" alt="Two AccessLens snapshots compared: five access changes, all granted, listed by project" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>What changed between two snapshots</strong> Every grant and revocation, one row per project and group, with the totals above it.</figcaption>
+          </figure>
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/accesslens-2.webp" alt="A completed AccessLens access review: 121 projects, 120 confirmed, 1 needs remediation" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>A review, signed and frozen</strong> The reviewer, the time, and how many projects were confirmed or flagged.</figcaption>
+          </figure>
+        </div>
         <div class="grid">
           <div class="card">
             <h3>Reverse lookup, three ways</h3>
@@ -323,39 +333,39 @@
             </thead>
             <tbody>
               <tr>
-                <td>Which projects can this group access?</td>
-                <td class="absent">Not supported</td>
-                <td><span class="answer">Yes</span></td>
+                <td data-label="Question">Which projects can this group access?</td>
+                <td data-label="Native Jira" class="absent">Not supported</td>
+                <td data-label="AccessLens"><span class="answer">Yes</span></td>
               </tr>
               <tr>
-                <td>Who is in the groups my project uses?</td>
-                <td class="absent">Jira admins only</td>
-                <td><span class="answer">Project admins too</span></td>
+                <td data-label="Question">Who is in the groups my project uses?</td>
+                <td data-label="Native Jira" class="absent">Jira admins only</td>
+                <td data-label="AccessLens"><span class="answer">Project admins too</span></td>
               </tr>
               <tr>
-                <td>Where else is this group used before I delete it?</td>
-                <td class="absent">Screen by screen</td>
-                <td><span class="answer">One list</span></td>
+                <td data-label="Question">Where else is this group used before I delete it?</td>
+                <td data-label="Native Jira" class="absent">Screen by screen</td>
+                <td data-label="AccessLens"><span class="answer">One list</span></td>
               </tr>
               <tr>
-                <td>What could this user reach on 30 September?</td>
-                <td class="absent">Not supported</td>
-                <td><span class="answer">Yes</span></td>
+                <td data-label="Question">What could this user reach on 30 September?</td>
+                <td data-label="Native Jira" class="absent">Not supported</td>
+                <td data-label="AccessLens"><span class="answer">Yes</span></td>
               </tr>
               <tr>
-                <td>What changed since last quarter?</td>
-                <td class="absent">180-day event stream</td>
-                <td><span class="answer">Diff</span></td>
+                <td data-label="Question">What changed since last quarter?</td>
+                <td data-label="Native Jira" class="absent">180-day event stream</td>
+                <td data-label="AccessLens"><span class="answer">Diff</span></td>
               </tr>
               <tr>
-                <td>Who signed off on the review?</td>
-                <td class="absent">Not recorded</td>
-                <td><span class="answer">Recorded</span></td>
+                <td data-label="Question">Who signed off on the review?</td>
+                <td data-label="Native Jira" class="absent">Not recorded</td>
+                <td data-label="AccessLens"><span class="answer">Recorded</span></td>
               </tr>
               <tr>
-                <td>Which projects are publicly readable?</td>
-                <td class="absent">Scheme-by-scheme</td>
-                <td><span class="answer">Flagged</span></td>
+                <td data-label="Question">Which projects are publicly readable?</td>
+                <td data-label="Native Jira" class="absent">Scheme-by-scheme</td>
+                <td data-label="AccessLens"><span class="answer">Flagged</span></td>
               </tr>
             </tbody>
           </table>
@@ -418,17 +428,17 @@
           <li class="guide-item">
             <p class="guide-item__meta">Jira and Confluence Cloud · <time datetime="2026-12-22">22 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/rovo-permission-check/">Before you turn on Rovo: check who can see what in Jira and Confluence</a></h3>
-            <p class="guide-item__summary">Rovo and AI tools connected through the Atlassian MCP server show people only what they can already see, so old over-sharing becomes easy to find.</p>
+            <p class="guide-item__summary">Rovo and AI tools connected through the Atlassian MCP server show people only what they can already see, so old over-sharing becomes easy to find. What to check in Confluence and Jira, the site-wide reports that make it work on large sites, and the Rovo settings that help.</p>
           </li>
           <li class="guide-item">
             <p class="guide-item__meta">Jira Cloud · <time datetime="2026-10-08">8 October 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/jira-user-project-access/">Which Jira projects can a user access?</a></h3>
-            <p class="guide-item__summary">Jira Cloud has no screen that lists every project one person can reach.</p>
+            <p class="guide-item__summary">Jira Cloud has no screen that lists every project one person can reach. How to get the answer from Jira itself with one REST call, how to find out why, and what to capture before someone leaves.</p>
           </li>
           <li class="guide-item">
             <p class="guide-item__meta">Jira Cloud · <time datetime="2026-10-07">7 October 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/jira-group-project-access/">Which Jira projects can a group access?</a></h3>
-            <p class="guide-item__summary">Jira Cloud has no screen that starts from a group.</p>
+            <p class="guide-item__summary">Jira Cloud has no screen that starts from a group. How to find every project a group can reach with the REST API, the four traps that make scripts wrong, and what else to check before deleting a group.</p>
           </li>
           <li class="guide-item">
             <p class="guide-item__meta">Jira Cloud · <time datetime="2026-10-07">7 October 2026</time></p>
@@ -469,37 +479,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/recur/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/recur.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span></p>
             <h3 class="app-card__problem"><a href="/recur/">The work that has to happen every month, happening every month.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span></p>
             <p class="app-card__links">
-              <a href="/recur/">Product page</a>
-              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a href="/recur/docs/">Docs</a>
+              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/3262138887/recur-recurring-tasks-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=accesslens&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/digest/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/digest.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Scheduled reporting</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Scheduled reporting</span></p>
             <h3 class="app-card__problem"><a href="/digest/">Six emails about one issue, folded into one summary.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="28" height="28" />Digest for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="28" height="28" />Digest for Jira</span></p>
             <p class="app-card__links">
-              <a href="/digest/">Product page</a>
-              <a href="/digest/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:01</a>
               <a href="/digest/docs/">Docs</a>
+              <a href="/digest/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:01</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/978618646/digest-daily-weekly-summaries-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=accesslens&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/mail-templates/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/mail-templates.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Notification templates</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Notification templates</span></p>
             <h3 class="app-card__problem"><a href="/mail-templates/">Jira's notification email, in your words.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/mail-templates.svg" alt="" width="28" height="28" />Mail Templates for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/mail-templates.svg" alt="" width="28" height="28" />Mail Templates for Jira</span></p>
             <p class="app-card__links">
-              <a href="/mail-templates/">Product page</a>
-              <a href="/mail-templates/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a href="/mail-templates/docs/">Docs</a>
+              <a href="/mail-templates/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/948167511/mail-templates-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=accesslens&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>

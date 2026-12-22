@@ -165,7 +165,7 @@
       <section class="intro intro--straddle">
         <p class="intro__app"><img class="app-icon" src="/assets/apps/prefill.svg" alt="" width="48" height="48" />Prefill for Jira</p>
         <p class="eyebrow">For the colleague who has a Jira seat but not the training</p>
-        <h1>Give a colleague one link instead of a Jira tutorial</h1>
+        <h1>Give a colleague one link instead of a Jira tutorial.</h1>
         <div class="intro__split">
           <p class="lede">
             Paste it in Slack, an email signature, a runbook or a monitoring alert. It opens a
@@ -196,7 +196,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/FS1_ehRkMZo"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/FS1_ehRkMZo?autoplay=1' aria-label='Play the Prefill product demo'><img src='/assets/screenshots/prefill-request-form.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/FS1_ehRkMZo?autoplay=1' aria-label='Play the Prefill product demo'><img src='/assets/screenshots/prefill-request-form.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 1:11</span></a>"
           width="1840"
           height="900"
           title="Prefill for Jira — one link instead of a Jira tutorial (product demo)"
@@ -247,6 +247,16 @@
       <section class="section">
         <p class="eyebrow">Capabilities</p>
         <h2>What it does</h2>
+        <div class="screens">
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/prefill-1.webp" alt="A Prefill form's page with its link to share and its use counts" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>One link to share</strong> Copy it into Slack, an email or an intranet page, and see how often it is opened and used.</figcaption>
+          </figure>
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/prefill-2.webp" alt="Prefill's field settings, with a checkbox to hide a field and always use a fixed value" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>What the submitter sees, and what they don't</strong> Ask for a field, or hide it and always use the same value.</figcaption>
+          </figure>
+        </div>
         <div class="grid">
           <div class="card">
             <h3>Build a form once</h3>
@@ -353,34 +363,34 @@
             </thead>
             <tbody>
               <tr>
-                <td>What does the submitter see?</td>
-                <td class="absent">A short dialog or the full create screen, depending on the project — and they pick the project and issue type</td>
-                <td>The questions you put on the form</td>
-                <td><span class="answer">Only the fields you chose to ask</span></td>
+                <td data-label="Question">What does the submitter see?</td>
+                <td data-label="Jira&#x27;s create screen" class="absent">A short dialog or the full create screen, depending on the project — and they pick the project and issue type</td>
+                <td data-label="Jira&#x27;s own forms">The questions you put on the form</td>
+                <td data-label="Prefill"><span class="answer">Only the fields you chose to ask</span></td>
               </tr>
               <tr>
-                <td>Component, labels, priority, assignee</td>
-                <td class="absent">The submitter picks them</td>
-                <td class="absent">Asked as questions on the form</td>
-                <td><span class="answer">Fixed by you, never shown</span></td>
+                <td data-label="Question">Component, labels, priority, assignee</td>
+                <td data-label="Jira&#x27;s create screen" class="absent">The submitter picks them</td>
+                <td data-label="Jira&#x27;s own forms" class="absent">Asked as questions on the form</td>
+                <td data-label="Prefill"><span class="answer">Fixed by you, never shown</span></td>
               </tr>
               <tr>
-                <td>Can the link fill in answers?</td>
-                <td>Some fields, through a create URL anyone can edit</td>
-                <td class="absent">No — parameters on the link are ignored</td>
-                <td><span class="answer">Yes, for the fields you allow — never a hidden one</span></td>
+                <td data-label="Question">Can the link fill in answers?</td>
+                <td data-label="Jira&#x27;s create screen">Some fields, through a create URL anyone can edit</td>
+                <td data-label="Jira&#x27;s own forms" class="absent">No — parameters on the link are ignored</td>
+                <td data-label="Prefill"><span class="answer">Yes, for the fields you allow — never a hidden one</span></td>
               </tr>
               <tr>
-                <td>Who can submit?</td>
-                <td>Signed-in users</td>
-                <td>Your users, or anyone with the link if your admin allows it</td>
-                <td>Signed-in users who can create issues in the project</td>
+                <td data-label="Question">Who can submit?</td>
+                <td data-label="Jira&#x27;s create screen">Signed-in users</td>
+                <td data-label="Jira&#x27;s own forms">Your users, or anyone with the link if your admin allows it</td>
+                <td data-label="Prefill">Signed-in users who can create issues in the project</td>
               </tr>
               <tr>
-                <td>Attachments</td>
-                <td>Yes</td>
-                <td>Yes</td>
-                <td class="absent">No</td>
+                <td data-label="Question">Attachments</td>
+                <td data-label="Jira&#x27;s create screen">Yes</td>
+                <td data-label="Jira&#x27;s own forms">Yes</td>
+                <td data-label="Prefill" class="absent">No</td>
               </tr>
             </tbody>
           </table>
@@ -493,37 +503,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/mail-templates/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/mail-templates.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Notification templates</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Notification templates</span></p>
             <h3 class="app-card__problem"><a href="/mail-templates/">Jira's notification email, in your words.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/mail-templates.svg" alt="" width="28" height="28" />Mail Templates for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/mail-templates.svg" alt="" width="28" height="28" />Mail Templates for Jira</span></p>
             <p class="app-card__links">
-              <a href="/mail-templates/">Product page</a>
-              <a href="/mail-templates/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a href="/mail-templates/docs/">Docs</a>
+              <a href="/mail-templates/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/948167511/mail-templates-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=prefill&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/recur/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/recur.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span></p>
             <h3 class="app-card__problem"><a href="/recur/">The work that has to happen every month, happening every month.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span></p>
             <p class="app-card__links">
-              <a href="/recur/">Product page</a>
-              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a href="/recur/docs/">Docs</a>
+              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/3262138887/recur-recurring-tasks-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=prefill&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/digest/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/digest.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Scheduled reporting</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Scheduled reporting</span></p>
             <h3 class="app-card__problem"><a href="/digest/">Six emails about one issue, folded into one summary.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="28" height="28" />Digest for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="28" height="28" />Digest for Jira</span></p>
             <p class="app-card__links">
-              <a href="/digest/">Product page</a>
-              <a href="/digest/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:01</a>
               <a href="/digest/docs/">Docs</a>
+              <a href="/digest/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:01</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/978618646/digest-daily-weekly-summaries-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=prefill&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>

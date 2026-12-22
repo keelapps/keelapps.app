@@ -22,6 +22,8 @@ from the pages themselves:
     and <!-- app-guides:end -->: the guides that link to the app's listing;
   * each product page's "more apps" row, between <!-- related:begin --> and
     <!-- related:end -->;
+  * a data-label on every cell of a product page's comparison table, copied from
+    the column headings, which is what a phone shows once the rows stack;
   * in <head>: the theme colours (the tint the masthead sits on), the
     preloads for the two brand faces, and the Google tag with its
     ?internal=1 mark for our own visits;
@@ -43,7 +45,7 @@ assets/screenshots/cards/. Edit the product page and re-run this.
     tools/make-chrome --check     # exit non-zero if any page has drifted
 
 Adding an app: a row in APPS, its three pages, then this, tools/make-card-images
-and tools/make-sitemap. The home page's copy counts the fleet in words ("Twelve
+and tools/make-sitemap. The home page's copy counts the fleet in words ("Fourteen
 apps") — change those by hand.
 """
 
@@ -195,8 +197,9 @@ class App:
                     f'height="480" loading="lazy" decoding="async" />')
         else:
             shot = "<span>Screenshot at launch</span>"
-        status = ('<span class="app-card__status">Live</span>' if self.live or self.install else
-                  '<span class="app-card__status app-card__status--soon">Coming soon</span>')
+        # Live is the normal case and says nothing; only an app that is not out yet is marked.
+        status = ("" if self.live or self.install else
+                  '<span class="app-card__status">Coming soon</span>')
         demo = (f'\n    <a href="/{self.slug}/#demo">{PLAY}Demo {self.demo}</a>'
                 if self.demo else "")
         # The way in, on every card: the listing for a live app, the install
@@ -207,17 +210,13 @@ class App:
             get = f'\n    <a class="app-card__get" href="{self.install}">Install free</a>'
         else:
             get = ""
-        # Every live listing carries Atlassian's Runs on Atlassian badge: each app
-        # is Forge with no external permission, which is what earns it.
-        badge = ' <span class="app-card__badge">Runs on Atlassian</span>' if self.live else ""
         return f"""<li class="app-card" data-host="{self.product.lower()}">
   <a class="app-card__shot" href="/{self.slug}/" tabindex="-1" aria-hidden="true">{shot}</a>
   <p class="app-card__meta"><span>{product_icon(self.product)}{self.product} · {self.job}</span>{status}</p>
   <h3 class="app-card__problem"><a href="/{self.slug}/">{self.problem}</a></h3>
-  <p class="app-card__name"><span class="app-card__id">{app_icon(self.slug, 28)}{self.name}</span>{badge}</p>
+  <p class="app-card__name"><span class="app-card__id">{app_icon(self.slug, 28)}{self.name}</span></p>
   <p class="app-card__links">
-    <a href="/{self.slug}/">Product page</a>{demo}
-    <a href="/{self.slug}/docs/">Docs</a>{get}
+    <a href="/{self.slug}/docs/">Docs</a>{demo}{get}
   </p>
 </li>"""
 
@@ -401,12 +400,11 @@ class Guide:
         self.apps = [a.slug for a in FLEET
                      if a.listing_id in listed or (not a.live and a.slug in linked)]
 
-    def item(self, full):
-        summary = self.summary if full else re.split(r"(?<=\.) ", self.summary, maxsplit=1)[0]
+    def item(self):
         return f"""<li class="guide-item">
   <p class="guide-item__meta">{self.product} · <time datetime="{self.date}">{self.date_text}</time></p>
   <h3 class="guide-item__title"><a href="/guides/{self.slug}/">{self.title}</a></h3>
-  <p class="guide-item__summary">{summary}</p>
+  <p class="guide-item__summary">{self.summary}</p>
 </li>"""
 
 
@@ -416,7 +414,7 @@ GUIDES = sorted((Guide(p) for p in (ROOT / "guides").glob("*/index.html")),
 
 def guide_list(full):
     shown = GUIDES if full else GUIDES[:6]
-    items = "\n".join(g.item(full) for g in shown)
+    items = "\n".join(g.item() for g in shown)
     more = ("" if full else
             f'\n<p class="guides__more"><a href="/guides/">All {WORDS[len(GUIDES)]} guides</a></p>')
     return f"""<ol class="guide-list{"" if full else " guide-list--home"}">
@@ -432,7 +430,7 @@ def app_guides(app):
     shown = [g for g in GUIDES if app.slug in g.apps]
     if not shown:
         return ""
-    items = "\n".join(g.item(full=False) for g in shown)
+    items = "\n".join(g.item() for g in shown)
     return f"""<section class="section app-guides" aria-labelledby="app-guides-title">
   <p class="eyebrow">Guides</p>
   <h2 id="app-guides-title">Guides on {app.job.lower()}</h2>
@@ -510,6 +508,22 @@ class DocPage:
 
 def doc_pages(slug):
     return [DocPage(slug, sub, label) for sub, label in DOCS[slug]]
+
+
+def label_compare_cells(text):
+    """Give each cell of a comparison table its column's heading.
+
+    On a phone product.css stacks a row's cells under its question, where the
+    header row no longer names them; the label is what they show instead."""
+    def table(m):
+        heads = [plain(h) for h in re.findall(r"<th\b[^>]*>(.*?)</th>", m.group(0).split("</thead>")[0], re.S)]
+
+        def row(r):
+            cells = iter(heads)
+            return re.sub(r'<td( data-label="[^"]*")?',
+                          lambda _: f'<td data-label="{html.escape(next(cells), quote=True)}"', r.group(0))
+        return re.sub(r"<tr>.*?</tr>", row, m.group(0), flags=re.S)
+    return re.sub(r'<table class="compare">.*?</table>', table, text, flags=re.S)
 
 
 def docs_toc(slug, current):
@@ -722,6 +736,7 @@ def render(path):
     if app:
         text = region(text, "app-guides", app_guides(app), 6)
         text = region(text, "related", related(app), 6)
+        text = label_compare_cells(text)
     if app and rel[1:2] == ("docs",) and app.slug in DOCS:
         current = "/".join(rel[2:])
         if current not in [sub for sub, _ in DOCS[app.slug]]:

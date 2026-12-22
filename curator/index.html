@@ -196,7 +196,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/jYXQF3ahw28"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/jYXQF3ahw28?autoplay=1' aria-label='Play the Curator product demo'><img src='/assets/screenshots/curator-dry-run.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/jYXQF3ahw28?autoplay=1' aria-label='Play the Curator product demo'><img src='/assets/screenshots/curator-dry-run.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 1:05</span></a>"
           width="1840"
           height="900"
           title="Curator for Confluence — bulk changes you can read before, and undo after (product demo)"
@@ -237,6 +237,16 @@
       <section class="section">
         <p class="eyebrow">Capabilities</p>
         <h2>What it does</h2>
+        <div class="screens">
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/curator-1.webp" alt="Curator's history after an undo that put seven pages back" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Undo, from the history</strong> Every batch is listed with what it did, and undoing one is recorded as well.</figcaption>
+          </figure>
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/curator-2.webp" alt="Curator's dry run for merging one label into another" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>A dry run before anything changes</strong> Merging two labels, with the exact edit each page would get.</figcaption>
+          </figure>
+        </div>
         <div class="grid">
           <div class="card">
             <h3>Pick pages precisely</h3>
@@ -341,34 +351,34 @@
             </thead>
             <tbody>
               <tr>
-                <td>Add or remove a label on three hundred pages?</td>
-                <td class="absent">One page at a time</td>
-                <td><span class="answer">One previewed batch</span></td>
+                <td data-label="Question">Add or remove a label on three hundred pages?</td>
+                <td data-label="Native Confluence" class="absent">One page at a time</td>
+                <td data-label="Curator"><span class="answer">One previewed batch</span></td>
               </tr>
               <tr>
-                <td>Rename, merge or delete a label?</td>
-                <td class="absent">Not possible</td>
-                <td><span class="answer">Site-wide, previewed</span></td>
+                <td data-label="Question">Rename, merge or delete a label?</td>
+                <td data-label="Native Confluence" class="absent">Not possible</td>
+                <td data-label="Curator"><span class="answer">Site-wide, previewed</span></td>
               </tr>
               <tr>
-                <td>Move a chosen set of pages into another space?</td>
-                <td>One page and its tree at a time</td>
-                <td><span class="answer">Any filtered set, one batch</span></td>
+                <td data-label="Question">Move a chosen set of pages into another space?</td>
+                <td data-label="Native Confluence">One page and its tree at a time</td>
+                <td data-label="Curator"><span class="answer">Any filtered set, one batch</span></td>
               </tr>
               <tr>
-                <td>Archive pages in bulk?</td>
-                <td>Premium and Enterprise: up to 500 at once. Standard: one page, with its nested pages if you choose</td>
-                <td><span class="answer">Filtered batches, Standard and above</span></td>
+                <td data-label="Question">Archive pages in bulk?</td>
+                <td data-label="Native Confluence">Premium and Enterprise: up to 500 at once. Standard: one page, with its nested pages if you choose</td>
+                <td data-label="Curator"><span class="answer">Filtered batches, Standard and above</span></td>
               </tr>
               <tr>
-                <td>Take a batch back afterwards?</td>
-                <td class="absent">No batch to take back</td>
-                <td><span class="answer">Relabels and moves, in one click</span></td>
+                <td data-label="Question">Take a batch back afterwards?</td>
+                <td data-label="Native Confluence" class="absent">No batch to take back</td>
+                <td data-label="Curator"><span class="answer">Relabels and moves, in one click</span></td>
               </tr>
               <tr>
-                <td>Does anything leave Atlassian?</td>
-                <td>—</td>
-                <td><span class="answer">Never</span></td>
+                <td data-label="Question">Does anything leave Atlassian?</td>
+                <td data-label="Native Confluence">—</td>
+                <td data-label="Curator"><span class="answer">Never</span></td>
               </tr>
             </tbody>
           </table>
@@ -482,37 +492,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/evergreen/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/evergreen.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Content freshness</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Content freshness</span></p>
             <h3 class="app-card__problem"><a href="/evergreen/">A page that was right two years ago still looks right today.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="28" height="28" />Evergreen for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="28" height="28" />Evergreen for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/evergreen/">Product page</a>
-              <a href="/evergreen/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:56</a>
               <a href="/evergreen/docs/">Docs</a>
+              <a href="/evergreen/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:56</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/1279909983?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=curator&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/signoff/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/signoff.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span></p>
             <h3 class="app-card__problem"><a href="/signoff/">Who approved this version of this page, and does that approval still hold?</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/signoff/">Product page</a>
-              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a href="/signoff/docs/">Docs</a>
+              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/2487832225/signoff-page-approvals-for-confluence?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=curator&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/accesslens-confluence/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/accesslens-confluence.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Permission audit</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Permission audit</span></p>
             <h3 class="app-card__problem"><a href="/accesslens-confluence/">Which spaces can this group reach, and which pages are locked?</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens-confluence.svg" alt="" width="28" height="28" />AccessLens for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens-confluence.svg" alt="" width="28" height="28" />AccessLens for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/accesslens-confluence/">Product page</a>
-              <a href="/accesslens-confluence/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:10</a>
               <a href="/accesslens-confluence/docs/">Docs</a>
+              <a href="/accesslens-confluence/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:10</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/2097025605/accesslens-space-page-permission-audit?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=curator&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>

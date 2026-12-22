@@ -101,7 +101,7 @@
     </header>
 
     <main class="home" id="main">
-      <section class="hero">
+      <section class="hero hero--home">
         <div class="hero__copy">
           <p class="eyebrow">Apps for Jira, Confluence &amp; Bitbucket Cloud · Built on Atlassian Forge</p>
           <h1 class="hero__title">
@@ -117,6 +117,20 @@
             <a class="btn btn--large" href="#apps">See all fourteen apps<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10" /><path d="M3.5 8.5 8 13l4.5-4.5" /></svg></a>
             <a href="/guides/">Read the how-to guides</a>
           </p>
+        </div>
+        <div class="hero__windows">
+          <a class="window" href="/accesslens/">
+            <span class="window__bar"><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />AccessLens for Jira</span>
+            <img class="window__shot" src="/assets/screenshots/cards/accesslens.webp" alt="AccessLens showing which Jira projects the External Contractors group can reach" width="720" height="480" decoding="async" />
+          </a>
+          <a class="window" href="/signoff/">
+            <span class="window__bar"><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Signoff for Confluence</span>
+            <img class="window__shot" src="/assets/screenshots/cards/signoff.webp" alt="Signoff on a Confluence page: version 4 was approved, but the page has moved on" width="720" height="480" decoding="async" />
+          </a>
+          <a class="window" href="/coverage/">
+            <span class="window__bar"><img class="product-icon" src="/assets/atlassian/bitbucket.svg" alt="" width="16" height="16" />Coverage for Bitbucket</span>
+            <img class="window__shot" src="/assets/screenshots/cards/coverage.webp" alt="Coverage on a Bitbucket pull request: line coverage and test results" width="720" height="480" decoding="async" />
+          </a>
         </div>
         <div class="hero__shelf" aria-label="Every app, by product">
           <!-- shelf:begin -->
@@ -153,19 +167,19 @@
         </div>
         <ul class="hero__facts" aria-label="Every app">
           <li><strong>Atlassian Marketplace Partner</strong> Installed, billed and licensed through Atlassian</li>
-          <li><strong>Runs on Atlassian</strong> Built on Forge: your data stays in your Atlassian tenant</li>
-          <li><strong>Free for up to 10 users</strong> And a 30-day free trial above that</li>
-          <li><strong>Support from the people who build it</strong> On our Atlassian-hosted support portal</li>
+          <li><strong>Your data stays in Atlassian</strong> Every app is built on Forge, with no Keelapps server behind it</li>
+          <li><strong>Free for up to 10 users</strong> Then a 30-day free trial. The two Bitbucket apps are free for everyone</li>
+          <li><strong>Direct support</strong> The people who answer you are the people who build the apps</li>
         </ul>
       </section>
 
       <section class="fleet" id="apps" aria-labelledby="apps-title">
         <div class="fleet__intro">
-          <p class="eyebrow">The fleet</p>
+          <p class="eyebrow">The apps</p>
           <h2 id="apps-title">Fourteen apps, each for one job.</h2>
           <p>
-            Start from the gap you are trying to close. Every live app comes with a
-            one-minute demo, its own documentation and its own privacy policy.
+            Start from the gap you are trying to close. Every app has a one-minute demo and
+            its own documentation.
           </p>
         </div>
 
@@ -186,169 +200,155 @@
         <ol class="fleet__grid">
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/accesslens/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/accesslens.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Permission audit</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Permission audit</span></p>
             <h3 class="app-card__problem"><a href="/accesslens/">Prove who had access to what in Jira, with dated snapshots.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="28" height="28" />AccessLens for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="28" height="28" />AccessLens for Jira</span></p>
             <p class="app-card__links">
-              <a href="/accesslens/">Product page</a>
-              <a href="/accesslens/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a href="/accesslens/docs/">Docs</a>
+              <a href="/accesslens/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/4182244448/accesslens-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/accesslens-confluence/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/accesslens-confluence.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Permission audit</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Permission audit</span></p>
             <h3 class="app-card__problem"><a href="/accesslens-confluence/">Which spaces can this group reach, and which pages are locked?</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens-confluence.svg" alt="" width="28" height="28" />AccessLens for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens-confluence.svg" alt="" width="28" height="28" />AccessLens for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/accesslens-confluence/">Product page</a>
-              <a href="/accesslens-confluence/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:10</a>
               <a href="/accesslens-confluence/docs/">Docs</a>
+              <a href="/accesslens-confluence/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:10</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/2097025605/accesslens-space-page-permission-audit?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/satchel/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/satchel.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Bulk attachments</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Bulk attachments</span></p>
             <h3 class="app-card__problem"><a href="/satchel/">Jira zips one issue. Satchel zips the whole search.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/satchel.svg" alt="" width="28" height="28" />Satchel for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/satchel.svg" alt="" width="28" height="28" />Satchel for Jira</span></p>
             <p class="app-card__links">
-              <a href="/satchel/">Product page</a>
-              <a href="/satchel/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:04</a>
               <a href="/satchel/docs/">Docs</a>
+              <a href="/satchel/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:04</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/788499894/satchel-bulk-attachment-download-manager?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/satchel-confluence/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/satchel-confluence.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk attachments</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk attachments</span></p>
             <h3 class="app-card__problem"><a href="/satchel-confluence/">Confluence moves attachments one at a time. Satchel moves them in bulk.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/satchel-confluence.svg" alt="" width="28" height="28" />Satchel for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/satchel-confluence.svg" alt="" width="28" height="28" />Satchel for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/satchel-confluence/">Product page</a>
-              <a href="/satchel-confluence/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:10</a>
               <a href="/satchel-confluence/docs/">Docs</a>
+              <a href="/satchel-confluence/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:10</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/2701230997/satchel-bulk-attachments-for-confluence?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/mail-templates/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/mail-templates.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Notification templates</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Notification templates</span></p>
             <h3 class="app-card__problem"><a href="/mail-templates/">Jira's notification email, in your words.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/mail-templates.svg" alt="" width="28" height="28" />Mail Templates for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/mail-templates.svg" alt="" width="28" height="28" />Mail Templates for Jira</span></p>
             <p class="app-card__links">
-              <a href="/mail-templates/">Product page</a>
-              <a href="/mail-templates/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a href="/mail-templates/docs/">Docs</a>
+              <a href="/mail-templates/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/948167511/mail-templates-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/signoff/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/signoff.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span></p>
             <h3 class="app-card__problem"><a href="/signoff/">Who approved this version of this page, and does that approval still hold?</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/signoff/">Product page</a>
-              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a href="/signoff/docs/">Docs</a>
+              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/2487832225/signoff-page-approvals-for-confluence?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/recur/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/recur.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span></p>
             <h3 class="app-card__problem"><a href="/recur/">The work that has to happen every month, happening every month.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span></p>
             <p class="app-card__links">
-              <a href="/recur/">Product page</a>
-              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a href="/recur/docs/">Docs</a>
+              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/3262138887/recur-recurring-tasks-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/digest/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/digest.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Scheduled reporting</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Scheduled reporting</span></p>
             <h3 class="app-card__problem"><a href="/digest/">Six emails about one issue, folded into one summary.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="28" height="28" />Digest for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="28" height="28" />Digest for Jira</span></p>
             <p class="app-card__links">
-              <a href="/digest/">Product page</a>
-              <a href="/digest/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:01</a>
               <a href="/digest/docs/">Docs</a>
+              <a href="/digest/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:01</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/978618646/digest-daily-weekly-summaries-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/prefill/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/prefill.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Intake links</span><span class="app-card__status">Live</span></p>
-            <h3 class="app-card__problem"><a href="/prefill/">Give a colleague one link instead of a Jira tutorial</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/prefill.svg" alt="" width="28" height="28" />Prefill for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Intake links</span></p>
+            <h3 class="app-card__problem"><a href="/prefill/">Give a colleague one link instead of a Jira tutorial.</a></h3>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/prefill.svg" alt="" width="28" height="28" />Prefill for Jira</span></p>
             <p class="app-card__links">
-              <a href="/prefill/">Product page</a>
-              <a href="/prefill/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:11</a>
               <a href="/prefill/docs/">Docs</a>
+              <a href="/prefill/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:11</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/3380543121/prefill-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/evergreen/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/evergreen.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Content freshness</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Content freshness</span></p>
             <h3 class="app-card__problem"><a href="/evergreen/">A page that was right two years ago still looks right today.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="28" height="28" />Evergreen for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="28" height="28" />Evergreen for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/evergreen/">Product page</a>
-              <a href="/evergreen/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:56</a>
               <a href="/evergreen/docs/">Docs</a>
+              <a href="/evergreen/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:56</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/1279909983?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/curator/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/curator.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk page governance</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk page governance</span></p>
             <h3 class="app-card__problem"><a href="/curator/">Change three hundred pages at once, and put them back if it went wrong.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/curator.svg" alt="" width="28" height="28" />Curator for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/curator.svg" alt="" width="28" height="28" />Curator for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/curator/">Product page</a>
-              <a href="/curator/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:05</a>
               <a href="/curator/docs/">Docs</a>
+              <a href="/curator/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:05</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/33303578/curator-bulk-page-label-governance?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/sort-pages/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/sort-pages.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page tree order</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page tree order</span></p>
             <h3 class="app-card__problem"><a href="/sort-pages/">Sort a page tree once, and the next new page still lands at the bottom.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/sort-pages.svg" alt="" width="28" height="28" />Sort Pages for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/sort-pages.svg" alt="" width="28" height="28" />Sort Pages for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/sort-pages/">Product page</a>
-              <a href="/sort-pages/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:04</a>
               <a href="/sort-pages/docs/">Docs</a>
+              <a href="/sort-pages/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:04</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/2662088941/sort-pages-alphabetical-page-tree-order-for-confluence?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="bitbucket">
             <a class="app-card__shot" href="/coverage/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/coverage.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/bitbucket.svg" alt="" width="16" height="16" />Bitbucket · PR coverage</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/bitbucket.svg" alt="" width="16" height="16" />Bitbucket · PR coverage</span></p>
             <h3 class="app-card__problem"><a href="/coverage/">A pull request should say which of its new lines no test ran.</a></h3>
             <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/coverage.svg" alt="" width="28" height="28" />Coverage for Bitbucket</span></p>
             <p class="app-card__links">
-              <a href="/coverage/">Product page</a>
-              <a href="/coverage/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:48</a>
               <a href="/coverage/docs/">Docs</a>
+              <a href="/coverage/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:48</a>
               <a class="app-card__get" href="/coverage/install/">Install free</a>
             </p>
           </li>
           <li class="app-card" data-host="bitbucket">
             <a class="app-card__shot" href="/releases/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/releases.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/bitbucket.svg" alt="" width="16" height="16" />Bitbucket · Release notes</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/bitbucket.svg" alt="" width="16" height="16" />Bitbucket · Release notes</span></p>
             <h3 class="app-card__problem"><a href="/releases/">A tag should say what shipped, and who approved it.</a></h3>
             <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/releases.svg" alt="" width="28" height="28" />Releases for Bitbucket</span></p>
             <p class="app-card__links">
-              <a href="/releases/">Product page</a>
-              <a href="/releases/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:04</a>
               <a href="/releases/docs/">Docs</a>
+              <a href="/releases/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:04</a>
               <a class="app-card__get" href="/releases/install/">Install free</a>
             </p>
           </li>
@@ -358,18 +358,18 @@
 
       <section class="film" id="film" aria-labelledby="film-title">
         <div class="film__intro">
-          <p class="eyebrow">The film</p>
-          <h2 id="film-title">What we build.</h2>
+          <p class="eyebrow">In 55 seconds</p>
+          <h2 id="film-title">See the apps at work.</h2>
           <p>
-            Small apps for the admin work in Jira, Confluence and Bitbucket Cloud, shown on their
-            real screens. Every app runs inside your Atlassian site and is free for up to 10 users.
+            Fourteen questions admins get asked, and the app screen that answers each one. No
+            mock-ups: every screen is the real app.
           </p>
         </div>
         <figure class="film__figure">
           <iframe
             class="film__player"
             src="https://www.youtube-nocookie.com/embed/ZnQd2vr7508"
-            srcdoc="<style>@font-face{font-family:Mono;src:url(/assets/fonts/geist-mono-latin.woff2) format('woff2')}*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative;color:#F4EFE6;text-decoration:none;outline:none}img{display:block;width:100%;height:100%;object-fit:cover}.c{position:absolute;left:4%;bottom:5%;display:flex;align-items:center;gap:.8em;font:400 clamp(.65rem,1.6vw,.85rem)/1 Mono,monospace;letter-spacing:.08em}.r{display:grid;place-items:center;width:clamp(1.9rem,5.5vw,3.1rem);aspect-ratio:1;border:1.5px solid rgba(244,239,230,.7);border-radius:50%;transition:background .2s,color .2s,border-color .2s}.r svg{width:36%;margin-left:9%}a:hover .r,a:focus-visible .r{background:#F4EFE6;border-color:#F4EFE6;color:#0F2536}</style><a href='https://www.youtube-nocookie.com/embed/ZnQd2vr7508?autoplay=1' aria-label='Play the Keelapps film, 55 seconds'><img src='/assets/screenshots/keelapps-film-preview.webp' alt=''><span class='c' aria-hidden='true'><span class='r'><svg viewBox='0 0 16 16'><path d='M4 2.5 13.5 8 4 13.5Z' fill='currentColor'/></svg></span>0:55</span></a>"
+            srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/ZnQd2vr7508?autoplay=1' aria-label='Play the Keelapps film, 55 seconds'><img src='/assets/screenshots/keelapps-film-preview.webp' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the film, 0:55</span></a>"
             width="1600"
             height="900"
             title="Keelapps: steady tools, built below the waterline (film)"
@@ -379,8 +379,7 @@
             referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
           <figcaption>
-            Every screen in it is a real app screen.
-            <a href="https://www.youtube.com/watch?v=ZnQd2vr7508">Watch on YouTube</a>.
+            <a href="https://www.youtube.com/watch?v=ZnQd2vr7508">Watch on YouTube</a>
           </figcaption>
         </figure>
       </section>
@@ -388,9 +387,9 @@
       <section class="guides" id="guides" aria-labelledby="guides-title">
         <div class="guides__intro">
           <p class="eyebrow">Guides</p>
-          <h2 id="guides-title">How-to guides for Jira and Confluence admins.</h2>
+          <h2 id="guides-title">How-to guides for Jira, Confluence and Bitbucket admins.</h2>
           <p>
-            Each one starts with what Jira or Confluence can do on its own, then the
+            Each one starts with what the product can do on its own, then the
             workarounds, and only then the apps that help.
           </p>
         </div>
@@ -400,32 +399,32 @@
           <li class="guide-item">
             <p class="guide-item__meta">Jira and Confluence Cloud · <time datetime="2026-12-22">22 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/rovo-permission-check/">Before you turn on Rovo: check who can see what in Jira and Confluence</a></h3>
-            <p class="guide-item__summary">Rovo and AI tools connected through the Atlassian MCP server show people only what they can already see, so old over-sharing becomes easy to find.</p>
+            <p class="guide-item__summary">Rovo and AI tools connected through the Atlassian MCP server show people only what they can already see, so old over-sharing becomes easy to find. What to check in Confluence and Jira, the site-wide reports that make it work on large sites, and the Rovo settings that help.</p>
           </li>
           <li class="guide-item">
             <p class="guide-item__meta">Confluence Cloud · <time datetime="2026-12-17">17 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/confluence-sort-page-tree/">How to sort a Confluence page tree alphabetically, and keep it sorted</a></h3>
-            <p class="guide-item__summary">Confluence Cloud sorts one page's children A to Z from Space settings, once.</p>
+            <p class="guide-item__summary">Confluence Cloud sorts one page's children A to Z from Space settings, once. What that button does and doesn't do, why new pages land at the bottom, the permission trap, and how to keep a page tree in order.</p>
           </li>
           <li class="guide-item">
             <p class="guide-item__meta">Bitbucket Cloud · <time datetime="2026-12-14">14 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/bitbucket-release-notes/">How to make release notes from tags in Bitbucket Cloud</a></h3>
-            <p class="guide-item__summary">Bitbucket Cloud has no release page for a tag.</p>
+            <p class="guide-item__summary">Bitbucket Cloud has no release page for a tag. What it gives you instead, a Pipelines script that writes notes with every pull request and its approvers on each tag, and where an app fits.</p>
           </li>
           <li class="guide-item">
             <p class="guide-item__meta">Jira Cloud · <time datetime="2026-12-10">10 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/jira-status-change-notifications/">How to email people who aren't watchers when a Jira issue changes status</a></h3>
-            <p class="guide-item__summary">Jira emails the assignee, reporter and watchers by default.</p>
+            <p class="guide-item__summary">Jira emails the assignee, reporter and watchers by default. How to add a group or one person for a single status with a notification scheme and a custom event, what team-managed spaces allow, and what an Automation rule costs in steps.</p>
           </li>
           <li class="guide-item">
             <p class="guide-item__meta">Jira Cloud · <time datetime="2026-12-10">10 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/jira-custom-email-notifications/">How to customize Jira Cloud notification emails</a></h3>
-            <p class="guide-item__summary">Jira Cloud's notification emails cannot be edited.</p>
+            <p class="guide-item__summary">Jira Cloud's notification emails cannot be edited. What you can change natively, how Automation's email action works as a template, the costs of each approach, and how to avoid duplicate mail.</p>
           </li>
           <li class="guide-item">
             <p class="guide-item__meta">Jira Cloud · <time datetime="2026-12-03">3 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/jira-storage-by-project/">How to see Jira Cloud storage by project and find the largest attachments</a></h3>
-            <p class="guide-item__summary">Jira Cloud shows storage for the whole site, not per project.</p>
+            <p class="guide-item__summary">Jira Cloud shows storage for the whole site, not per project. A browser snippet that totals attachments per project and lists the largest files, what Automation can delete, and what cannot be undone.</p>
           </li>
         </ol>
         <p class="guides__more"><a href="/guides/">All fourteen guides</a></p>
@@ -434,7 +433,7 @@
 
       <section class="built" id="built" aria-labelledby="built-title">
         <div class="built__intro">
-          <p class="eyebrow">Below the waterline</p>
+          <p class="eyebrow">How we build</p>
           <h2 id="built-title">Every app is built the same way, whichever gap it fills.</h2>
           <p>
             Admin tools touch permissions, pages and people's inboxes. These four things
@@ -479,7 +478,7 @@
           <line x1="362.2" y1="70.0" x2="357.1" y2="79.8"></line><ellipse cx="362.2" cy="70.0" rx="7.5" ry="3.2" transform="rotate(-152.5 362.2 70.0)" stroke="none"></ellipse>
           </g>
           </svg>
-          <figcaption><span>Plan · 14 stations</span><span>14 weights, one fair curve</span></figcaption>
+          <figcaption>One hull line, held by fourteen weights: one for each app</figcaption>
         </figure>
         <ol class="principles">
           <li>
@@ -492,21 +491,21 @@
           <li>
             <h3>Installed and billed through Atlassian</h3>
             <p>
-              Every live app is free for sites up to 10 users. Above that it is priced per
-              user and billed by Atlassian, not by us. <a href="/pricing/">See every price</a>.
+              Jira and Confluence apps are free for sites up to 10 users, then priced per user
+              and billed by Atlassian. The Bitbucket apps are free. <a href="/pricing/">See every price</a>.
             </p>
           </li>
           <li>
             <h3>Honest about its limits</h3>
             <p>
-              Each product page compares the app with native Jira or Confluence and the
-              alternatives, and says what it does not do.
+              Each product page compares the app with what Atlassian already gives you, and
+              says what it does not do.
             </p>
           </li>
           <li>
             <h3>A demo before you install</h3>
             <p>
-              A one-minute demo for every live app, recorded on a production install rather
+              A one-minute demo for every app, recorded on a production install rather
               than mocked up.
             </p>
           </li>
@@ -518,8 +517,8 @@
           <p class="eyebrow">Availability</p>
           <h2 id="cta-title">Free for sites up to 10 users.</h2>
           <p>
-            Every live app has a 30-day free trial. Above ten users it is priced per user and
-            billed by Atlassian, on the same invoice as Jira and Confluence.
+            Larger sites get a 30-day free trial, then pay per user on the same Atlassian invoice
+            as Jira and Confluence. The two Bitbucket apps are free on every workspace.
           </p>
         </div>
         <p class="cta__actions">

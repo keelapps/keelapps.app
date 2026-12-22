@@ -197,7 +197,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/jfN5tsPwhNk"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/jfN5tsPwhNk?autoplay=1' aria-label='Play the AccessLens for Confluence product demo'><img src='/assets/screenshots/accesslens-confluence-restrictions.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/jfN5tsPwhNk?autoplay=1' aria-label='Play the AccessLens for Confluence product demo'><img src='/assets/screenshots/accesslens-confluence-restrictions.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 1:10</span></a>"
           width="1840"
           height="900"
           title="AccessLens for Confluence — which spaces a group reaches, and which pages are locked (product demo)"
@@ -207,8 +207,7 @@
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
         <figcaption>
-          Two pages with no restriction of their own, each hidden by the same locked parent,
-          found in one pass.
+          Pick a group and see every space it reaches, at what level, and where that access comes from.
           <a href="https://www.youtube.com/watch?v=jfN5tsPwhNk">Watch on YouTube</a>.
         </figcaption>
       </figure>
@@ -239,6 +238,16 @@
       <section class="section">
         <p class="eyebrow">Capabilities</p>
         <h2>What it does</h2>
+        <div class="screens">
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/accesslens-confluence-1.webp" alt="AccessLens listing the five spaces one user can reach" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Everything one person can reach</strong> Each space with the access they hold, then the restricted pages that name them.</figcaption>
+          </figure>
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/accesslens-confluence-2.webp" alt="A completed AccessLens space review marked complete and frozen" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>A review, signed and frozen</strong> The record says who signed, when, and what its snapshot could not see.</figcaption>
+          </figure>
+        </div>
         <div class="grid">
           <div class="card">
             <h3>Answer who can reach what</h3>
@@ -348,44 +357,44 @@
             </thead>
             <tbody>
               <tr>
-                <td>Which spaces can this group reach?</td>
-                <td class="absent">User access report: admin or user</td>
-                <td><span class="answer">By group, user or space</span></td>
+                <td data-label="Question">Which spaces can this group reach?</td>
+                <td data-label="Native Confluence" class="absent">User access report: admin or user</td>
+                <td data-label="AccessLens"><span class="answer">By group, user or space</span></td>
               </tr>
               <tr>
-                <td>Is that answer effective access or just the grant list?</td>
-                <td class="absent">For a person: direct and through groups</td>
-                <td><span class="answer">Membership expanded</span></td>
+                <td data-label="Question">Is that answer effective access or just the grant list?</td>
+                <td data-label="Native Confluence" class="absent">For a person: direct and through groups</td>
+                <td data-label="AccessLens"><span class="answer">Membership expanded</span></td>
               </tr>
               <tr>
-                <td>Which restricted pages name this group, and does that let it in?</td>
-                <td class="absent">One page at a time, for a person or a group (Premium)</td>
-                <td><span class="answer">Listed, with what stands in the way</span></td>
+                <td data-label="Question">Which restricted pages name this group, and does that let it in?</td>
+                <td data-label="Native Confluence" class="absent">One page at a time, for a person or a group (Premium)</td>
+                <td data-label="AccessLens"><span class="answer">Listed, with what stands in the way</span></td>
               </tr>
               <tr>
-                <td>Which pages are restricted?</td>
-                <td class="absent">Per space, in space settings</td>
-                <td><span class="answer">Per space, with findings</span></td>
+                <td data-label="Question">Which pages are restricted?</td>
+                <td data-label="Native Confluence" class="absent">Per space, in space settings</td>
+                <td data-label="AccessLens"><span class="answer">Per space, with findings</span></td>
               </tr>
               <tr>
-                <td>Is this page hidden by itself or by an ancestor?</td>
-                <td class="absent">Per page, in the share dialog</td>
-                <td><span class="answer">Named, per page</span></td>
+                <td data-label="Question">Is this page hidden by itself or by an ancestor?</td>
+                <td data-label="Native Confluence" class="absent">Per page, in the share dialog</td>
+                <td data-label="AccessLens"><span class="answer">Named, per page</span></td>
               </tr>
               <tr>
-                <td>What did access look like last quarter?</td>
-                <td class="absent">Event log, not state</td>
-                <td><span class="answer">Snapshots and diffs</span></td>
+                <td data-label="Question">What did access look like last quarter?</td>
+                <td data-label="Native Confluence" class="absent">Event log, not state</td>
+                <td data-label="AccessLens"><span class="answer">Snapshots and diffs</span></td>
               </tr>
               <tr>
-                <td>Evidence a reviewer signed?</td>
-                <td class="absent">—</td>
-                <td><span class="answer">Account id and UTC timestamp</span></td>
+                <td data-label="Question">Evidence a reviewer signed?</td>
+                <td data-label="Native Confluence" class="absent">—</td>
+                <td data-label="AccessLens"><span class="answer">Account id and UTC timestamp</span></td>
               </tr>
               <tr>
-                <td>Does audit data leave Atlassian?</td>
-                <td>—</td>
-                <td><span class="answer">Never, and read-only</span></td>
+                <td data-label="Question">Does audit data leave Atlassian?</td>
+                <td data-label="Native Confluence">—</td>
+                <td data-label="AccessLens"><span class="answer">Never, and read-only</span></td>
               </tr>
             </tbody>
           </table>
@@ -477,12 +486,12 @@
           <li class="guide-item">
             <p class="guide-item__meta">Jira and Confluence Cloud · <time datetime="2026-12-22">22 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/rovo-permission-check/">Before you turn on Rovo: check who can see what in Jira and Confluence</a></h3>
-            <p class="guide-item__summary">Rovo and AI tools connected through the Atlassian MCP server show people only what they can already see, so old over-sharing becomes easy to find.</p>
+            <p class="guide-item__summary">Rovo and AI tools connected through the Atlassian MCP server show people only what they can already see, so old over-sharing becomes easy to find. What to check in Confluence and Jira, the site-wide reports that make it work on large sites, and the Rovo settings that help.</p>
           </li>
           <li class="guide-item">
             <p class="guide-item__meta">Confluence Cloud · <time datetime="2026-11-26">26 November 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/confluence-restricted-pages/">How to find restricted pages in Confluence Cloud</a></h3>
-            <p class="guide-item__summary">Confluence Cloud lists restricted pages one space at a time.</p>
+            <p class="guide-item__summary">Confluence Cloud lists restricted pages one space at a time. Where that list is, a REST script for the whole site, why inherited restrictions hide pages the list leaves out, and what nobody can see.</p>
           </li>
         </ol>
       </section>
@@ -518,37 +527,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/signoff/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/signoff.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span></p>
             <h3 class="app-card__problem"><a href="/signoff/">Who approved this version of this page, and does that approval still hold?</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/signoff/">Product page</a>
-              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a href="/signoff/docs/">Docs</a>
+              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/2487832225/signoff-page-approvals-for-confluence?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=accesslens-confluence&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/evergreen/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/evergreen.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Content freshness</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Content freshness</span></p>
             <h3 class="app-card__problem"><a href="/evergreen/">A page that was right two years ago still looks right today.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="28" height="28" />Evergreen for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="28" height="28" />Evergreen for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/evergreen/">Product page</a>
-              <a href="/evergreen/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:56</a>
               <a href="/evergreen/docs/">Docs</a>
+              <a href="/evergreen/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:56</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/1279909983?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=accesslens-confluence&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/curator/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/curator.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk page governance</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk page governance</span></p>
             <h3 class="app-card__problem"><a href="/curator/">Change three hundred pages at once, and put them back if it went wrong.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/curator.svg" alt="" width="28" height="28" />Curator for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/curator.svg" alt="" width="28" height="28" />Curator for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/curator/">Product page</a>
-              <a href="/curator/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:05</a>
               <a href="/curator/docs/">Docs</a>
+              <a href="/curator/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:05</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/33303578/curator-bulk-page-label-governance?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=accesslens-confluence&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
