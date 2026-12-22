@@ -121,6 +121,11 @@
   text-decoration-color: transparent;
 }
 
+/* The row is already small; the button must not shrink its label again. */
+.masthead__nav .btn {
+  font-size: 100%;
+}
+
 .masthead__nav a:not(.btn):hover {
   color: var(--color-ink);
   text-decoration-color: currentColor;
@@ -281,11 +286,15 @@
    bottom edges, so twelve different screens read as one set. The plate is
    deep water, the ground the Marketplace cards and the demo posters use, so
    the site, the listings and the videos show an app the same way. Only the
-   interface is a picture; the plate is drawn here. */
+   interface is a picture; the plate is drawn here. The white square behind the
+   bottom right corner keeps the plate from showing as a dark hairline around
+   the picture's rounded edge. */
 
 .app-card__shot {
   aspect-ratio: 16 / 10;
-  background: linear-gradient(160deg, rgb(var(--rgb-navy-soft)), rgb(var(--rgb-navy)) 70%);
+  background:
+    linear-gradient(#fff, #fff) right bottom / 1.5rem 1.5rem no-repeat,
+    linear-gradient(160deg, rgb(var(--rgb-navy-soft)), rgb(var(--rgb-navy)) 70%);
   border-radius: var(--radius-large);
   display: block;
   overflow: hidden;
@@ -298,7 +307,8 @@
 
 @media (prefers-color-scheme: dark) {
   .app-card__shot {
-    background: var(--color-tint);
+    background-color: var(--color-tint);
+    background-image: linear-gradient(#fff, #fff);
   }
 }
 
@@ -396,12 +406,7 @@
 }
 
 .app-card__status {
-  color: var(--color-ink);
   flex: none;
-}
-
-.app-card__status--soon {
-  color: var(--color-ink-muted);
 }
 
 .app-card__problem {
@@ -427,23 +432,6 @@
   gap: var(--space-x-small) var(--space-small);
   justify-content: space-between;
   margin-top: var(--space-x-small);
-}
-
-/* The Marketplace's own trust badge, repeated where people pick an app. A
-   ruled label in the station voice, so it reads as a fact about the hull
-   rather than a sticker on it. */
-
-.app-card__badge {
-  border: var(--rule-gauge) solid var(--color-rule-strong);
-  border-radius: var(--radius);
-  color: var(--color-ink);
-  flex: none;
-  font-family: var(--font-family-mono);
-  font-size: 0.82em;
-  letter-spacing: var(--tracking-wide);
-  line-height: 1;
-  padding: 0.35em 0.55em;
-  text-transform: uppercase;
 }
 
 .app-card__id {

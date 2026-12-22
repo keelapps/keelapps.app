@@ -117,10 +117,12 @@ Two kinds of icon tie the site to the Marketplace, and neither is drawn here:
   same tile here. A new app needs its icon copied in.
 
 A card carries no copy of its own. Its headline is the product page's `<h1>`,
-its demo length the page's `VideoObject` duration, its status — and its Runs on Atlassian
-badge — whether the page's intro links to a Marketplace listing, and its picture whatever
-`tools/make-card-images` made from the app's card source. Edit the product
-page, then:
+its demo length the page's `VideoObject` duration, its way in — "Get it on
+Marketplace", "Install free" or a "Coming soon" mark — whether the page's intro
+links to a listing or an install page, and its picture whatever
+`tools/make-card-images` made from the app's card source. What is true of every
+app is not repeated on every card; the hero says it once. Edit the product page,
+then:
 
 ```sh
 tools/make-card-images          # only if a card source changed
@@ -146,7 +148,24 @@ window onto the app, and the window is fixed.
 - **The frame** is `site.css`: a deep-water plate — the ground the Marketplace
   cards and the demo posters use, lifted to the tint on the dark plate — with
   the interface set 7% in from the left and 10% down, running off the right
-  and bottom edges. Nothing about the frame is baked into the image.
+  and bottom edges. Nothing about the frame is baked into the image. A phone
+  gets the pictures too.
+
+The home page's hero shows three of the same images as windows: one app for each
+Atlassian product, all the same size, so that no app reads as the lead.
+
+### The product page's two screens
+
+Under "What it does", each product page shows two more screens
+(`.screens` in `product.css`), on the same plate and by the same rules as a card
+source: 560 × 373 CSS pixels at a device scale of 2, production install, current
+release, demo data only. They live in `assets/screenshots/features/<slug>-1.webp`
+and `-2.webp`. Pick the two screens the demo poster does not show, and caption
+each with what the reader is looking at. Coverage and Releases carry their
+second picture further down instead.
+
+When an app's interface changes, replace its card source, its demo poster and
+these two together, or the page shows two versions of the app at once.
 
 Adding an app is a row in `APPS` at the top of `tools/make-chrome`, its three
 pages, a card source, and those two scripts. The home page counts the fleet in words ("Fourteen
@@ -213,7 +232,8 @@ A product demo is embedded as an `<iframe>` carrying **both** `src` and `srcdoc`
 Browsers render the `srcdoc` document and never fetch `src`, so the page loads
 with no third-party request; the `srcdoc` is a same-origin page — `about:srcdoc`
 inherits this site's base URL — holding the app's screenshot from
-`assets/screenshots/` and a play glyph, wrapped in a link to the embed URL with
+`assets/screenshots/` and a "Watch the demo, 1:06" button in one corner, clear of
+the screen's own content, all wrapped in a link to the embed URL with
 `autoplay=1`. Clicking navigates the iframe itself to YouTube. That click is the
 first and only request to a third party, and it is the visitor's.
 
@@ -231,6 +251,14 @@ The `srcdoc` document cannot see `root.css`, so its two colours are written out:
 `#0F2536` (navy) and `#F4EFE6` (cream) — the same two materials, nothing new.
 Cream is the tint the hero sits on, so the poster still matches the band it
 straddles.
+
+## Comparison tables
+
+On a phone a table with four or five columns would push our own column off the
+right edge, so under 44em `product.css` stacks each row: the question, then one
+line per option. The label on each line is a `data-label` attribute that
+`tools/make-chrome` copies from the column headings. Write the table as a plain
+`<table class="compare">` and run the script.
 
 ## Search engines
 
@@ -343,8 +371,8 @@ Two consequences worth knowing before editing:
 - **`--color-ink-faint` is 2.8:1 and must not carry text.** It is for the
   generated station numbers and list markers, which repeat what is beside them.
   Use `--color-ink-muted` (5.2:1) for anything a person has to read. Decoration
-  that has to be faint — the slash in the masthead, the `st.00` / `wl +0`
-  marks on the home page's waterline — is generated content, not text.
+  that has to be faint — the slash in the masthead, the station
+  numbers — is generated content, not text.
 - **The deep band has its own dilutions.** On the inverted plate the ground is
   ink, so muted and faint text there is `--color-canvas-muted` and
   `--color-canvas-faint`, the ground at the same alphas.

@@ -190,7 +190,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/Slo16FXN7kw"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/Slo16FXN7kw?autoplay=1' aria-label='Play the Releases for Bitbucket product demo'><img src='/assets/screenshots/releases-preview.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/Slo16FXN7kw?autoplay=1' aria-label='Play the Releases for Bitbucket product demo'><img src='/assets/screenshots/releases-preview.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 1:04</span></a>"
           width="1840"
           height="900"
           title="Releases for Bitbucket — release notes and evidence for every tag (product demo)"
@@ -339,24 +339,24 @@
             </thead>
             <tbody>
               <tr>
-                <td>Release notes on a tag?</td>
-                <td class="absent">No — the tag message only in git</td>
-                <td><span class="answer">From the tag or the changelog, on a release page</span></td>
+                <td data-label="Question">Release notes on a tag?</td>
+                <td data-label="Bitbucket Cloud" class="absent">No — the tag message only in git</td>
+                <td data-label="Releases for Bitbucket"><span class="answer">From the tag or the changelog, on a release page</span></td>
               </tr>
               <tr>
-                <td>What changed since the last release?</td>
-                <td class="absent">Compare two refs by hand</td>
-                <td><span class="answer">Pull requests and direct commits, per release</span></td>
+                <td data-label="Question">What changed since the last release?</td>
+                <td data-label="Bitbucket Cloud" class="absent">Compare two refs by hand</td>
+                <td data-label="Releases for Bitbucket"><span class="answer">Pull requests and direct commits, per release</span></td>
               </tr>
               <tr>
-                <td>Who approved what shipped?</td>
-                <td class="absent">Open each pull request</td>
-                <td><span class="answer">Approvers per pull request, self-merges flagged</span></td>
+                <td data-label="Question">Who approved what shipped?</td>
+                <td data-label="Bitbucket Cloud" class="absent">Open each pull request</td>
+                <td data-label="Releases for Bitbucket"><span class="answer">Approvers per pull request, self-merges flagged</span></td>
               </tr>
               <tr>
-                <td>Files attached to a release?</td>
-                <td class="absent">No — Downloads is one flat list</td>
-                <td><span class="answer">Matched to the release by version</span></td>
+                <td data-label="Question">Files attached to a release?</td>
+                <td data-label="Bitbucket Cloud" class="absent">No — Downloads is one flat list</td>
+                <td data-label="Releases for Bitbucket"><span class="answer">Matched to the release by version</span></td>
               </tr>
             </tbody>
           </table>
@@ -424,7 +424,7 @@
           <li class="guide-item">
             <p class="guide-item__meta">Bitbucket Cloud · <time datetime="2026-12-14">14 December 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/bitbucket-release-notes/">How to make release notes from tags in Bitbucket Cloud</a></h3>
-            <p class="guide-item__summary">Bitbucket Cloud has no release page for a tag.</p>
+            <p class="guide-item__summary">Bitbucket Cloud has no release page for a tag. What it gives you instead, a Pipelines script that writes notes with every pull request and its approvers on each tag, and where an app fits.</p>
           </li>
         </ol>
       </section>
@@ -460,37 +460,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="bitbucket">
             <a class="app-card__shot" href="/coverage/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/coverage.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/bitbucket.svg" alt="" width="16" height="16" />Bitbucket · PR coverage</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/bitbucket.svg" alt="" width="16" height="16" />Bitbucket · PR coverage</span></p>
             <h3 class="app-card__problem"><a href="/coverage/">A pull request should say which of its new lines no test ran.</a></h3>
             <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/coverage.svg" alt="" width="28" height="28" />Coverage for Bitbucket</span></p>
             <p class="app-card__links">
-              <a href="/coverage/">Product page</a>
-              <a href="/coverage/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:48</a>
               <a href="/coverage/docs/">Docs</a>
+              <a href="/coverage/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 0:48</a>
               <a class="app-card__get" href="/coverage/install/">Install free</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/accesslens/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/accesslens.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Permission audit</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Permission audit</span></p>
             <h3 class="app-card__problem"><a href="/accesslens/">Prove who had access to what in Jira, with dated snapshots.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="28" height="28" />AccessLens for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="28" height="28" />AccessLens for Jira</span></p>
             <p class="app-card__links">
-              <a href="/accesslens/">Product page</a>
-              <a href="/accesslens/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a href="/accesslens/docs/">Docs</a>
+              <a href="/accesslens/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/4182244448/accesslens-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=releases&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/digest/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/digest.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Scheduled reporting</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Scheduled reporting</span></p>
             <h3 class="app-card__problem"><a href="/digest/">Six emails about one issue, folded into one summary.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="28" height="28" />Digest for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="28" height="28" />Digest for Jira</span></p>
             <p class="app-card__links">
-              <a href="/digest/">Product page</a>
-              <a href="/digest/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:01</a>
               <a href="/digest/docs/">Docs</a>
+              <a href="/digest/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:01</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/978618646/digest-daily-weekly-summaries-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=releases&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>

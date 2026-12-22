@@ -288,6 +288,64 @@
   font-weight: 600;
 }
 
+/* On a phone the calculator's answer, the last two columns, would sit off the
+   right edge. The app's name takes a line of its own and the five numbers
+   share the one below it, under a heading row set the same way. */
+
+@media (max-width: 39.99em) {
+  .table-wrap .pricing__table {
+    display: block;
+    min-width: 0;
+  }
+
+  .pricing__table thead,
+  .pricing__table tbody {
+    display: block;
+  }
+
+  .pricing__table tr {
+    border-bottom: var(--rule-gauge) solid var(--color-rule);
+    display: grid;
+    gap: 0 var(--space-x-small);
+    align-items: end;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr) minmax(0, 1.3fr);
+    padding-block: var(--space-small);
+  }
+
+  .pricing__table th,
+  .pricing__table td {
+    border: 0;
+    font-size: var(--font-size-x-small);
+    letter-spacing: 0;
+    padding: 0;
+  }
+
+  .pricing__table th:first-child {
+    font-size: 100%;
+    grid-column: 1 / -1;
+    margin-bottom: var(--space-x-small);
+  }
+
+  .pricing__table thead th:first-child {
+    display: none;
+  }
+
+  .pricing__table thead th {
+    white-space: normal;
+  }
+
+  .pricing__table tbody th {
+    position: relative;
+  }
+
+  .pricing__table .pricing__try {
+    margin: 0;
+    position: absolute;
+    right: 0;
+    top: 0.3em;
+  }
+}
+
 
 @media print {
 

@@ -197,7 +197,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/e0-q80E77Yw"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/e0-q80E77Yw?autoplay=1' aria-label='Play the Digest product demo'><img src='/assets/screenshots/digest-detail.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/e0-q80E77Yw?autoplay=1' aria-label='Play the Digest product demo'><img src='/assets/screenshots/digest-detail.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 1:01</span></a>"
           width="1840"
           height="900"
           title="Digest for Jira — fold a week of changes into one summary (product demo)"
@@ -229,6 +229,16 @@
       <section class="section">
         <p class="eyebrow">Capabilities</p>
         <h2>What it does</h2>
+        <div class="screens">
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/digest-1.webp" alt="Digest's Subscriptions tab with two active weekly digests" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Your subscriptions</strong> The query, the schedule and the next run for each digest, with a button to run it now.</figcaption>
+          </figure>
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/digest-2.webp" alt="Digest's form for editing a subscription: name, JQL, frequency, day, hour and time zone" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Setting one up</strong> Any JQL, a day and an hour in your own time zone, grouped the way you read it.</figcaption>
+          </figure>
+        </div>
         <div class="grid">
           <div class="card">
             <h3>One subscription, one summary</h3>
@@ -331,46 +341,46 @@
             </thead>
             <tbody>
               <tr>
-                <td>One issue changes six times in a week?</td>
-                <td class="absent">Six emails</td>
-                <td class="absent">Listed once, without the changes</td>
-                <td class="absent">Not addressed</td>
-                <td><span class="answer">One entry</span></td>
+                <td data-label="Question">One issue changes six times in a week?</td>
+                <td data-label="Jira notifications" class="absent">Six emails</td>
+                <td data-label="Filter subscription" class="absent">Listed once, without the changes</td>
+                <td data-label="Reporting suites" class="absent">Not addressed</td>
+                <td data-label="Digest"><span class="answer">One entry</span></td>
               </tr>
               <tr>
-                <td>Everything that changed against a JQL, as one list?</td>
-                <td class="absent">Not supported</td>
-                <td class="absent">The matching issues, not what changed</td>
-                <td class="absent">A dashboard you go and check</td>
-                <td><span class="answer">Delivered</span></td>
+                <td data-label="Question">Everything that changed against a JQL, as one list?</td>
+                <td data-label="Jira notifications" class="absent">Not supported</td>
+                <td data-label="Filter subscription" class="absent">The matching issues, not what changed</td>
+                <td data-label="Reporting suites" class="absent">A dashboard you go and check</td>
+                <td data-label="Digest"><span class="answer">Delivered</span></td>
               </tr>
               <tr>
-                <td>Your own cadence, your own time zone?</td>
-                <td class="absent">As events happen</td>
-                <td>On a schedule you set</td>
-                <td class="absent">Whenever you look</td>
-                <td><span class="answer">Per subscription</span></td>
+                <td data-label="Question">Your own cadence, your own time zone?</td>
+                <td data-label="Jira notifications" class="absent">As events happen</td>
+                <td data-label="Filter subscription">On a schedule you set</td>
+                <td data-label="Reporting suites" class="absent">Whenever you look</td>
+                <td data-label="Digest"><span class="answer">Per subscription</span></td>
               </tr>
               <tr>
-                <td>Comments that @mention you, called out?</td>
-                <td class="absent">One email each</td>
-                <td class="absent">Not tracked</td>
-                <td class="absent">Not tracked</td>
-                <td><span class="answer">Own category</span></td>
+                <td data-label="Question">Comments that @mention you, called out?</td>
+                <td data-label="Jira notifications" class="absent">One email each</td>
+                <td data-label="Filter subscription" class="absent">Not tracked</td>
+                <td data-label="Reporting suites" class="absent">Not tracked</td>
+                <td data-label="Digest"><span class="answer">Own category</span></td>
               </tr>
               <tr>
-                <td>A quiet week — deliberate or broken?</td>
-                <td class="absent">Cannot tell</td>
-                <td>Opt-in</td>
-                <td class="absent">Cannot tell</td>
-                <td><span class="answer">Opt-in</span></td>
+                <td data-label="Question">A quiet week — deliberate or broken?</td>
+                <td data-label="Jira notifications" class="absent">Cannot tell</td>
+                <td data-label="Filter subscription">Opt-in</td>
+                <td data-label="Reporting suites" class="absent">Cannot tell</td>
+                <td data-label="Digest"><span class="answer">Opt-in</span></td>
               </tr>
               <tr>
-                <td>Does issue data leave Atlassian?</td>
-                <td>No</td>
-                <td>No</td>
-                <td class="absent">Often — external servers</td>
-                <td><span class="answer">Never</span></td>
+                <td data-label="Question">Does issue data leave Atlassian?</td>
+                <td data-label="Jira notifications">No</td>
+                <td data-label="Filter subscription">No</td>
+                <td data-label="Reporting suites" class="absent">Often — external servers</td>
+                <td data-label="Digest"><span class="answer">Never</span></td>
               </tr>
             </tbody>
           </table>
@@ -445,37 +455,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/recur/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/recur.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Recurring tasks</span></p>
             <h3 class="app-card__problem"><a href="/recur/">The work that has to happen every month, happening every month.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/recur.svg" alt="" width="28" height="28" />Recur for Jira</span></p>
             <p class="app-card__links">
-              <a href="/recur/">Product page</a>
-              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a href="/recur/docs/">Docs</a>
+              <a href="/recur/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:00</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/3262138887/recur-recurring-tasks-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=digest&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/mail-templates/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/mail-templates.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Notification templates</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Notification templates</span></p>
             <h3 class="app-card__problem"><a href="/mail-templates/">Jira's notification email, in your words.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/mail-templates.svg" alt="" width="28" height="28" />Mail Templates for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/mail-templates.svg" alt="" width="28" height="28" />Mail Templates for Jira</span></p>
             <p class="app-card__links">
-              <a href="/mail-templates/">Product page</a>
-              <a href="/mail-templates/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a href="/mail-templates/docs/">Docs</a>
+              <a href="/mail-templates/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/948167511/mail-templates-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=digest&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/prefill/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/prefill.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Intake links</span><span class="app-card__status">Live</span></p>
-            <h3 class="app-card__problem"><a href="/prefill/">Give a colleague one link instead of a Jira tutorial</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/prefill.svg" alt="" width="28" height="28" />Prefill for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Intake links</span></p>
+            <h3 class="app-card__problem"><a href="/prefill/">Give a colleague one link instead of a Jira tutorial.</a></h3>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/prefill.svg" alt="" width="28" height="28" />Prefill for Jira</span></p>
             <p class="app-card__links">
-              <a href="/prefill/">Product page</a>
-              <a href="/prefill/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:11</a>
               <a href="/prefill/docs/">Docs</a>
+              <a href="/prefill/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:11</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/3380543121/prefill-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=digest&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>

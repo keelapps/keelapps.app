@@ -196,7 +196,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/Wu7nFwtqXIg"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/Wu7nFwtqXIg?autoplay=1' aria-label='Play the Evergreen product demo'><img src='/assets/screenshots/evergreen-byline.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/Wu7nFwtqXIg?autoplay=1' aria-label='Play the Evergreen product demo'><img src='/assets/screenshots/evergreen-byline.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 0:56</span></a>"
           width="1840"
           height="900"
           title="Evergreen for Confluence — find the pages that are no longer true (product demo)"
@@ -232,6 +232,16 @@
       <section class="section">
         <p class="eyebrow">Capabilities</p>
         <h2>What it does</h2>
+        <div class="screens">
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/evergreen-1.webp" alt="Evergreen's site defaults: aging after 90 days, stale after 180" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Defaults for the whole site</strong> When a page counts as aging or stale, and the label that exempts it.</figcaption>
+          </figure>
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/evergreen-2.webp" alt="Evergreen's list of stale pages with three selected and a Mark as fresh button" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Work through what went stale</strong> Confirm, exclude or assign several pages at once.</figcaption>
+          </figure>
+        </div>
         <div class="grid">
           <div class="card">
             <h3>A badge on every page</h3>
@@ -334,40 +344,40 @@
             </thead>
             <tbody>
               <tr>
-                <td>Can a reader tell a stale page from a current one?</td>
-                <td>The updated date, and Verified where someone set it</td>
-                <td>After configuration</td>
-                <td><span class="answer">Badge on every page</span></td>
+                <td data-label="Question">Can a reader tell a stale page from a current one?</td>
+                <td data-label="Confluence on its own">The updated date, and Verified where someone set it</td>
+                <td data-label="Lifecycle suites">After configuration</td>
+                <td data-label="Evergreen"><span class="answer">Badge on every page</span></td>
               </tr>
               <tr>
-                <td>Can an owner vouch for a page without editing it?</td>
-                <td>Yes: the Verified status (owners and admins)</td>
-                <td class="absent">Usually a workflow step</td>
-                <td><span class="answer">One click, for anyone who reads it</span></td>
+                <td data-label="Question">Can an owner vouch for a page without editing it?</td>
+                <td data-label="Confluence on its own">Yes: the Verified status (owners and admins)</td>
+                <td data-label="Lifecycle suites" class="absent">Usually a workflow step</td>
+                <td data-label="Evergreen"><span class="answer">One click, for anyone who reads it</span></td>
               </tr>
               <tr>
-                <td>A list of what needs attention, per space?</td>
-                <td>The content manager filters by last activity; no status</td>
-                <td>After configuration</td>
-                <td><span class="answer">Aging and stale, worst first</span></td>
+                <td data-label="Question">A list of what needs attention, per space?</td>
+                <td data-label="Confluence on its own">The content manager filters by last activity; no status</td>
+                <td data-label="Lifecycle suites">After configuration</td>
+                <td data-label="Evergreen"><span class="answer">Aging and stale, worst first</span></td>
               </tr>
               <tr>
-                <td>Time from install to first insight?</td>
-                <td class="absent">—</td>
-                <td class="absent">Days of setup</td>
-                <td><span class="answer">One daily scan</span></td>
+                <td data-label="Question">Time from install to first insight?</td>
+                <td data-label="Confluence on its own" class="absent">—</td>
+                <td data-label="Lifecycle suites" class="absent">Days of setup</td>
+                <td data-label="Evergreen"><span class="answer">One daily scan</span></td>
               </tr>
               <tr>
-                <td>Can it archive or delete something you still need?</td>
-                <td>Only when a person or a rule does</td>
-                <td class="absent">Yes — the top complaint</td>
-                <td><span class="answer">Cannot; no such code</span></td>
+                <td data-label="Question">Can it archive or delete something you still need?</td>
+                <td data-label="Confluence on its own">Only when a person or a rule does</td>
+                <td data-label="Lifecycle suites" class="absent">Yes — the top complaint</td>
+                <td data-label="Evergreen"><span class="answer">Cannot; no such code</span></td>
               </tr>
               <tr>
-                <td>Does page data leave Atlassian?</td>
-                <td>No</td>
-                <td class="absent">Sometimes — external servers</td>
-                <td><span class="answer">Never</span></td>
+                <td data-label="Question">Does page data leave Atlassian?</td>
+                <td data-label="Confluence on its own">No</td>
+                <td data-label="Lifecycle suites" class="absent">Sometimes — external servers</td>
+                <td data-label="Evergreen"><span class="answer">Never</span></td>
               </tr>
             </tbody>
           </table>
@@ -442,37 +452,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/signoff/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/signoff.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Page approvals</span></p>
             <h3 class="app-card__problem"><a href="/signoff/">Who approved this version of this page, and does that approval still hold?</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="28" height="28" />Signoff for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/signoff/">Product page</a>
-              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a href="/signoff/docs/">Docs</a>
+              <a href="/signoff/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:03</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/2487832225/signoff-page-approvals-for-confluence?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=evergreen&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/curator/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/curator.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk page governance</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Bulk page governance</span></p>
             <h3 class="app-card__problem"><a href="/curator/">Change three hundred pages at once, and put them back if it went wrong.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/curator.svg" alt="" width="28" height="28" />Curator for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/curator.svg" alt="" width="28" height="28" />Curator for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/curator/">Product page</a>
-              <a href="/curator/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:05</a>
               <a href="/curator/docs/">Docs</a>
+              <a href="/curator/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:05</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/33303578/curator-bulk-page-label-governance?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=evergreen&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="confluence">
             <a class="app-card__shot" href="/accesslens-confluence/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/accesslens-confluence.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Permission audit</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/confluence.svg" alt="" width="16" height="16" />Confluence · Permission audit</span></p>
             <h3 class="app-card__problem"><a href="/accesslens-confluence/">Which spaces can this group reach, and which pages are locked?</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens-confluence.svg" alt="" width="28" height="28" />AccessLens for Confluence</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens-confluence.svg" alt="" width="28" height="28" />AccessLens for Confluence</span></p>
             <p class="app-card__links">
-              <a href="/accesslens-confluence/">Product page</a>
-              <a href="/accesslens-confluence/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:10</a>
               <a href="/accesslens-confluence/docs/">Docs</a>
+              <a href="/accesslens-confluence/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:10</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/2097025605/accesslens-space-page-permission-audit?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=evergreen&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>

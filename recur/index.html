@@ -182,7 +182,7 @@
               Atlassian. <a href="https://marketplace.atlassian.com/apps/3262138887/recur-recurring-tasks-for-jira?tab=pricing&amp;utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=recur&amp;utm_content=pricing">See pricing on the Marketplace</a>.
             </p>
             <p class="intro__note">No egress. Nothing leaves your Atlassian tenant.</p>
-            <a class="intro__demo" href="#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Watch the 1:05 demo</a>
+            <a class="intro__demo" href="#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Watch the 1:00 demo</a>
           </div>
         </div>
         <dl class="facts">
@@ -197,7 +197,7 @@
         <iframe
           class="showcase__player"
           src="https://www.youtube-nocookie.com/embed/Bl6iqwmDh1M"
-          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}span{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;border-radius:50%;background:rgba(15,37,54,.86);color:#F4EFE6;display:grid;place-items:center;font:2rem/1 sans-serif}a:hover span{background:rgba(15,37,54,1)}</style><a href='https://www.youtube-nocookie.com/embed/Bl6iqwmDh1M?autoplay=1' aria-label='Play the Recur product demo'><img src='/assets/screenshots/recur-demo-poster.png' alt=''><span>&#9654;</span></a>"
+          srcdoc="<style>*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#0F2536}a{display:block;height:100%;position:relative}img{display:block;width:100%;height:100%;object-fit:cover}@font-face{font-family:Outfit;src:url(/assets/fonts/outfit-latin.woff2) format('woff2');font-weight:100 900}span{position:absolute;right:3%;bottom:6%;display:flex;align-items:center;gap:.6em;padding:.7em 1.3em .7em 1.1em;border-radius:3em;background:#0F2536;color:#F4EFE6;font:500 clamp(.8rem,2.4vw,1.05rem)/1 Outfit,sans-serif;white-space:nowrap;box-shadow:0 .4em 1.6em rgba(15,37,54,.35)}svg{width:.8em;height:.8em}a:hover span,a:focus-visible span{background:#1C3A52}</style><a href='https://www.youtube-nocookie.com/embed/Bl6iqwmDh1M?autoplay=1' aria-label='Play the Recur product demo'><img src='/assets/screenshots/recur-demo-poster.png' alt=''><span aria-hidden='true'><svg viewBox='0 0 10 10'><path d='M1 0 10 5 1 10Z' fill='currentColor'/></svg>Watch the demo, 1:00</span></a>"
           width="1840"
           height="900"
           title="Recur for Jira — recurring tasks on a schedule (product demo)"
@@ -230,6 +230,16 @@
       <section class="section">
         <p class="eyebrow">Capabilities</p>
         <h2>What it does</h2>
+        <div class="screens">
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/recur-1.webp" alt="Recur's three choices for when the last issue is still open, and the next ten runs" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Decide what happens to unfinished work</strong> Create anyway, skip, or wait for the last one to close, with the next ten runs listed below.</figcaption>
+          </figure>
+          <figure class="screen">
+            <span class="screen__plate"><img src="/assets/screenshots/features/recur-2.webp" alt="A Recur template's history: one run failed, one skipped, one created" width="1120" height="747" loading="lazy" decoding="async" /></span>
+            <figcaption><strong>Every run, accounted for</strong> Created, skipped or failed, each with the reason beside it.</figcaption>
+          </figure>
+        </div>
         <div class="grid">
           <div class="card">
             <h3>Never pile up the same task twice</h3>
@@ -324,40 +334,40 @@
             </thead>
             <tbody>
               <tr>
-                <td>Every three months, or every six weeks?</td>
-                <td class="absent">Up to monthly, or every 2 weeks</td>
-                <td>Yes, one rule per task</td>
-                <td><span class="answer">Any interval</span></td>
+                <td data-label="Question">Every three months, or every six weeks?</td>
+                <td data-label="Jira&#x27;s Set to recur" class="absent">Up to monthly, or every 2 weeks</td>
+                <td data-label="An Automation rule you build">Yes, one rule per task</td>
+                <td data-label="Recur"><span class="answer">Any interval</span></td>
               </tr>
               <tr>
-                <td>The first Monday of the month?</td>
-                <td class="absent">A date, or the last day</td>
-                <td>Yes</td>
-                <td><span class="answer">Yes</span></td>
+                <td data-label="Question">The first Monday of the month?</td>
+                <td data-label="Jira&#x27;s Set to recur" class="absent">A date, or the last day</td>
+                <td data-label="An Automation rule you build">Yes</td>
+                <td data-label="Recur"><span class="answer">Yes</span></td>
               </tr>
               <tr>
-                <td>At 09:00 in your time zone?</td>
-                <td class="absent">At the time of day you set it up</td>
-                <td>A time and a time zone</td>
-                <td><span class="answer">Yes, across daylight saving</span></td>
+                <td data-label="Question">At 09:00 in your time zone?</td>
+                <td data-label="Jira&#x27;s Set to recur" class="absent">At the time of day you set it up</td>
+                <td data-label="An Automation rule you build">A time and a time zone</td>
+                <td data-label="Recur"><span class="answer">Yes, across daylight saving</span></td>
               </tr>
               <tr>
-                <td>What if the last one is still open?</td>
-                <td>Its two modes, Scheduled or Completed</td>
-                <td>A condition you write into the rule</td>
-                <td><span class="answer">Create, skip or wait, per template</span></td>
+                <td data-label="Question">What if the last one is still open?</td>
+                <td data-label="Jira&#x27;s Set to recur">Its two modes, Scheduled or Completed</td>
+                <td data-label="An Automation rule you build">A condition you write into the rule</td>
+                <td data-label="Recur"><span class="answer">Create, skip or wait, per template</span></td>
               </tr>
               <tr>
-                <td>Why was no issue created on Monday?</td>
-                <td>The Automation audit log</td>
-                <td>The Automation audit log</td>
-                <td><span class="answer">Per template, with the reason</span></td>
+                <td data-label="Question">Why was no issue created on Monday?</td>
+                <td data-label="Jira&#x27;s Set to recur">The Automation audit log</td>
+                <td data-label="An Automation rule you build">The Automation audit log</td>
+                <td data-label="Recur"><span class="answer">Per template, with the reason</span></td>
               </tr>
               <tr>
-                <td>Uses your Automation allowance?</td>
-                <td class="absent">Yes, every run</td>
-                <td class="absent">Yes, every run</td>
-                <td><span class="answer">No</span></td>
+                <td data-label="Question">Uses your Automation allowance?</td>
+                <td data-label="Jira&#x27;s Set to recur" class="absent">Yes, every run</td>
+                <td data-label="An Automation rule you build" class="absent">Yes, every run</td>
+                <td data-label="Recur"><span class="answer">No</span></td>
               </tr>
             </tbody>
           </table>
@@ -414,7 +424,7 @@
           <li class="guide-item">
             <p class="guide-item__meta">Jira Cloud · <time datetime="2026-10-12">12 October 2026</time></p>
             <h3 class="guide-item__title"><a href="/guides/jira-recurring-tasks/">How to create recurring tasks in Jira Cloud</a></h3>
-            <p class="guide-item__summary">Jira Cloud's Set to recur repeats a work item up to monthly.</p>
+            <p class="guide-item__summary">Jira Cloud's Set to recur repeats a work item up to monthly. How to set it up, how to build quarterly, yearly or first-Monday tasks with an Automation rule, what each costs, and how to stop recurring tasks piling up.</p>
           </li>
         </ol>
       </section>
@@ -450,37 +460,34 @@
         <ul class="related__grid">
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/digest/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/digest.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Scheduled reporting</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Scheduled reporting</span></p>
             <h3 class="app-card__problem"><a href="/digest/">Six emails about one issue, folded into one summary.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="28" height="28" />Digest for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="28" height="28" />Digest for Jira</span></p>
             <p class="app-card__links">
-              <a href="/digest/">Product page</a>
-              <a href="/digest/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:01</a>
               <a href="/digest/docs/">Docs</a>
+              <a href="/digest/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:01</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/978618646/digest-daily-weekly-summaries-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=recur&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/prefill/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/prefill.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Intake links</span><span class="app-card__status">Live</span></p>
-            <h3 class="app-card__problem"><a href="/prefill/">Give a colleague one link instead of a Jira tutorial</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/prefill.svg" alt="" width="28" height="28" />Prefill for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Intake links</span></p>
+            <h3 class="app-card__problem"><a href="/prefill/">Give a colleague one link instead of a Jira tutorial.</a></h3>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/prefill.svg" alt="" width="28" height="28" />Prefill for Jira</span></p>
             <p class="app-card__links">
-              <a href="/prefill/">Product page</a>
-              <a href="/prefill/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:11</a>
               <a href="/prefill/docs/">Docs</a>
+              <a href="/prefill/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:11</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/3380543121/prefill-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=recur&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
           <li class="app-card" data-host="jira">
             <a class="app-card__shot" href="/accesslens/" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/cards/accesslens.webp" alt="" width="720" height="480" loading="lazy" decoding="async" /></a>
-            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Permission audit</span><span class="app-card__status">Live</span></p>
+            <p class="app-card__meta"><span><img class="product-icon" src="/assets/atlassian/jira.svg" alt="" width="16" height="16" />Jira · Permission audit</span></p>
             <h3 class="app-card__problem"><a href="/accesslens/">Prove who had access to what in Jira, with dated snapshots.</a></h3>
-            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="28" height="28" />AccessLens for Jira</span> <span class="app-card__badge">Runs on Atlassian</span></p>
+            <p class="app-card__name"><span class="app-card__id"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="28" height="28" />AccessLens for Jira</span></p>
             <p class="app-card__links">
-              <a href="/accesslens/">Product page</a>
-              <a href="/accesslens/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a href="/accesslens/docs/">Docs</a>
+              <a href="/accesslens/#demo"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1.2 8.6 5 2 8.8Z" fill="currentColor" /></svg>Demo 1:06</a>
               <a class="app-card__get" href="https://marketplace.atlassian.com/apps/4182244448/accesslens-for-jira?utm_source=keelapps.app&amp;utm_medium=referral&amp;utm_campaign=recur&amp;utm_content=card">Get it on Marketplace</a>
             </p>
           </li>
