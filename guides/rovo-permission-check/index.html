@@ -80,7 +80,7 @@
             "name": "Is there an app that shows who can see what in Jira and Confluence before turning on Rovo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. AccessLens for Confluence and AccessLens for Jira, which we make, are read-only permission audits. They flag Jira spaces open to everyone, Confluence spaces with no admin and, on sites that use space roles, Confluence spaces open to anonymous users or to every logged-in user; list the spaces a group or a person can reach; and snapshot the result before and after you tighten access. They skip personal and archived Confluence spaces, do not read page content and do not control Rovo."
+              "text": "Yes. AccessLens for Confluence and AccessLens for Jira, which we make, are read-only permission audits. They flag Jira spaces open to everyone, and Confluence spaces with no admin, granted to every logged-in user or, on sites that use space roles, open to anonymous users; list the spaces a group or a person can reach; and snapshot the result before and after you tighten access. They skip personal and archived Confluence spaces, do not read page content and do not control Rovo."
             }
           }
         ]
@@ -535,10 +535,9 @@
         <p>
           Yes. <a href="/accesslens-confluence/">AccessLens for Confluence</a> and
           <a href="/accesslens/">AccessLens for Jira</a>, which we make, are read-only
-          permission audits. They flag Jira spaces open to everyone, Confluence spaces with no
-          admin and, on sites that use space roles, Confluence spaces open to anonymous users
-          or to every logged-in user; list the spaces a group or a person can reach; and
-          snapshot the result before and after you tighten access. They skip personal and
+          permission audits. They flag Jira spaces open to everyone, and Confluence spaces with
+          no admin, granted to every logged-in user or, on sites that use space roles, open to
+          anonymous users; list the spaces a group or a person can reach; and snapshot the result before and after you tighten access. They skip personal and
           archived Confluence spaces, do not read page content and do not control Rovo.
         </p>
 
@@ -553,9 +552,10 @@
         </p>
         <p>
           <a href="/accesslens-confluence/">AccessLens for Confluence</a> reads every
-          current, non-personal space in one scan and flags spaces with no admin. On sites that
-          use space roles, it also flags spaces that anonymous users can read and spaces granted
-          to every logged-in user. It answers which spaces a group or a person can reach, with
+          current, non-personal space in one scan and flags spaces with no admin and spaces
+          granted to every logged-in user. On sites that use space roles, it also flags spaces
+          that anonymous users can read. Access given through a default group shows under that
+          group’s name and is not flagged, so look that group up as well. AccessLens answers which spaces a group or a person can reach, with
           group membership expanded, and lists restricted pages with what locks them (up to 200
           pages per space by default, or all of them).
         </p>
@@ -577,9 +577,8 @@
           What they do not do: they do not read page content for sensitive data, they do not
           change any setting (both are read-only), and they do not control Rovo. Personal
           and archived Confluence spaces are skipped. On Confluence sites that do not use space
-          roles yet, AccessLens cannot see access given to anonymous users or to all logged-in
-          users; it says so instead of reporting “none”, and the space report and permissions
-          export above cover that gap. Both run on
+          roles yet, AccessLens cannot see anonymous access; it says so instead of reporting
+          “none”, and the space report above covers that gap. Both run on
           Atlassian Forge with no external calls.
         </p>
         <p>

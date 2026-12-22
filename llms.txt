@@ -15,7 +15,7 @@ Each app below answers one question that the Atlassian product does not answer o
 
 ## Confluence Cloud apps
 
-- [AccessLens for Confluence](https://keelapps.app/accesslens-confluence/): read-only permission audit. Which spaces a group or person can reach, spaces open to anonymous users or every logged-in user, spaces with no admin, restricted pages and what locks them. Useful before turning on Rovo. Marketplace: https://marketplace.atlassian.com/apps/2097025605
+- [AccessLens for Confluence](https://keelapps.app/accesslens-confluence/): read-only permission audit. Which spaces a group or person can reach, spaces granted to every logged-in user, spaces open to anonymous users (on sites that use space roles), spaces with no admin, restricted pages and what locks them. Useful before turning on Rovo. Marketplace: https://marketplace.atlassian.com/apps/2097025605
 - [Satchel for Confluence](https://keelapps.app/satchel-confluence/): move attachments between pages in bulk (Confluence Cloud moves one at a time, CONFCLOUD-15025), download a space's attachments as one zip, find orphans and duplicate candidates. Marketplace: https://marketplace.atlassian.com/apps/2701230997
 - [Signoff for Confluence](https://keelapps.app/signoff/): page approvals on every plan, Free and Standard included; each approval pins the page version it covered and shows when the page changed afterwards. Marketplace: https://marketplace.atlassian.com/apps/2487832225
 - [Evergreen for Confluence](https://keelapps.app/evergreen/): find stale pages; every page gets a Fresh, Aging or Stale badge and owners can vouch for pages that are still right. Marketplace: https://marketplace.atlassian.com/apps/1279909983
