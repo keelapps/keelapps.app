@@ -262,13 +262,15 @@ while url:
         folder.mkdir(parents=True, exist_ok=True)
         file = get(f'{site}/wiki{a["_links"]["download"]}')
         if file.ok:
-            (folder / a["title"].replace("/", "_")).write_bytes(file.content)
+            name = re.sub(r'[\\/:*?"&lt;&gt;|]', "_", a["title"])
+            (folder / name).write_bytes(file.content)
             saved += 1
         else:
             failed.append(f'{parent["title"]} / {a["title"]}: HTTP {file.status_code}')
     nxt = data["_links"].get("next")
     url, params = (f"{site}/wiki{nxt}" if nxt else None), None
 
+pathlib.Path("export").mkdir(exist_ok=True)
 pathlib.Path("export", "failed.txt").write_text("\n".join(failed))
 print(f"{saved} files saved, {len(failed)} failed (see export/failed.txt)")</code></pre>
         <p>
