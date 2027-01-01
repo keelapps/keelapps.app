@@ -162,7 +162,7 @@
               <tr><td><strong>Summary</strong></td><td>Supports <code>{{date}}</code> and <code>{{n}}</code>.</td></tr>
               <tr><td><strong>Description</strong></td><td>Plain text. Blank lines start a new paragraph; it is converted to Atlassian Document Format when the issue is created.</td></tr>
               <tr><td><strong>Assignee</strong></td><td><em>Unassigned</em>, <em>fixed person</em>, <em>default</em> (leaves it for the project's own rule), or <em>rotate through a list</em>.</td></tr>
-              <tr><td><strong>Priority, labels, components</strong></td><td>Optional.</td></tr>
+              <tr><td><strong>Priority, labels, components</strong></td><td>Optional, unless the project requires them.</td></tr>
               <tr><td><strong>Due in N days</strong></td><td>The due date is set to the creation date plus N days, counted in the template's time zone.</td></tr>
               <tr><td><strong>Fields this project requires</strong></td><td>Shown when the project requires more than the fields above for the issue type you picked. See <a href="#required-fields">below</a>.</td></tr>
             </tbody>
@@ -384,8 +384,9 @@
           Everything lives in Forge storage inside your own Atlassian tenant: template
           configuration and its runtime state (next run, run count, last issue key, any held
           occurrence), run history, the due index, the scheduler cursor, per-run idempotency
-          records, the cached licence state, and the account ids of whoever created a template
-          or is picked as an assignee. No issue content, email addresses, IP addresses or
+          records, the cached licence state, and the account ids of whoever created a template,
+          is picked as an assignee or is picked in a required people field. The values you enter
+          for required fields are part of the template configuration. No issue content, email addresses, IP addresses or
           analytics. When the app is uninstalled, Atlassian deletes it after 28 days. Full text:
           <a href="/recur/privacy/">privacy policy</a>.
         </p>
