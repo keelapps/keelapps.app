@@ -84,6 +84,7 @@
           <li><a href="/changelog/" aria-current="page">What's new</a></li>
         </ul>
         <ol class="manual__toc-chapters">
+          <li><a href="#january-2027">January 2027</a></li>
           <li><a href="#december-2026">December 2026</a></li>
           <li><a href="#november-2026">November 2026</a></li>
           <li><a href="#october-2026">October 2026</a></li>
@@ -107,6 +108,45 @@
           something you need, <a href="https://keelapps.atlassian.net/helpcenter/support/">tell us
           what it is</a>. Whoever answers your request also writes the code.
         </p>
+
+        <h2 id="january-2027">January 2027</h2>
+        <ol class="changes">
+          <li class="change">
+            <p class="change__kind">Improved</p>
+            <div>
+              <p class="change__apps"><a href="/accesslens/"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="20" height="20" />AccessLens for Jira</a></p>
+              <p class="change__text">A snapshot reads up to 5,000 members of a group. For a larger group AccessLens now says so instead of showing a list that looks complete: a notice names the group with a count such as "5,000 of 12,340 members", looking up a person lists the large groups they may also be in, and CSV exports and comparisons carry the same warning. See <a href="/accesslens/docs/incomplete-results/#large-groups">a group with more than 5,000 members</a>.</p>
+            </div>
+          </li>
+          <li class="change">
+            <p class="change__kind">Fixed</p>
+            <div>
+              <p class="change__apps"><a href="/mail-templates/"><img class="app-icon" src="/assets/apps/mail-templates.svg" alt="" width="20" height="20" />Mail Templates for Jira</a><a href="/prefill/"><img class="app-icon" src="/assets/apps/prefill.svg" alt="" width="20" height="20" />Prefill for Jira</a><a href="/digest/"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="20" height="20" />Digest for Jira</a><a href="/accesslens-confluence/"><img class="app-icon" src="/assets/apps/accesslens-confluence.svg" alt="" width="20" height="20" />AccessLens for Confluence</a><a href="/signoff/"><img class="app-icon" src="/assets/apps/signoff.svg" alt="" width="20" height="20" />Signoff for Confluence</a><a href="/curator/"><img class="app-icon" src="/assets/apps/curator.svg" alt="" width="20" height="20" />Curator for Confluence</a><a href="/evergreen/"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="20" height="20" />Evergreen for Confluence</a></p>
+              <p class="change__text">Typing quickly into a text box could lose letters: a key pressed right after another one was sometimes overwritten. Every text box in these apps now keeps each key you press, however fast you type.</p>
+            </div>
+          </li>
+          <li class="change">
+            <p class="change__kind">Fixed</p>
+            <div>
+              <p class="change__apps"><a href="/accesslens/"><img class="app-icon" src="/assets/apps/accesslens.svg" alt="" width="20" height="20" />AccessLens for Jira</a><a href="/accesslens-confluence/"><img class="app-icon" src="/assets/apps/accesslens-confluence.svg" alt="" width="20" height="20" />AccessLens for Confluence</a></p>
+              <p class="change__text">Cancel pressed in the first seconds of a scan was undone and the scan ran to the end; it now stays cancelled. In AccessLens for Jira, a scan that died part-way stayed "scanning" and blocked every later snapshot, scheduled ones included: it is now marked failed after 30 minutes without progress, with the reason. Also in Jira, a group of about 2,900 people or more could not be stored, so its members were missing from the snapshot; such groups are now kept in full up to the 5,000-member limit.</p>
+            </div>
+          </li>
+          <li class="change">
+            <p class="change__kind">Fixed</p>
+            <div>
+              <p class="change__apps"><a href="/digest/"><img class="app-icon" src="/assets/apps/digest.svg" alt="" width="20" height="20" />Digest for Jira</a></p>
+              <p class="change__text">A digest saved, edited or resumed for a time later in the same hour could stop for good while still showing as Active. It now runs at its time, and a digest that was lost this way starts again the next time its owner opens Digest.</p>
+            </div>
+          </li>
+          <li class="change">
+            <p class="change__kind">Fixed</p>
+            <div>
+              <p class="change__apps"><a href="/evergreen/"><img class="app-icon" src="/assets/apps/evergreen.svg" alt="" width="20" height="20" />Evergreen for Confluence</a></p>
+              <p class="change__text">The dashboard kept a page owner's old name after the person was renamed; a full rebuild now looks every name up again. An exempt label added to a page nobody had edited took up to a week to count, and now counts at the next daily scan. Exempt labels on blog posts are honoured when blog posts are tracked.</p>
+            </div>
+          </li>
+        </ol>
 
         <h2 id="december-2026">December 2026</h2>
         <ol class="changes">

@@ -140,6 +140,11 @@
           cancel it. Cancelling keeps whatever was already collected and marks the snapshot
           <code>cancelled</code>, so partial data is never mistaken for a complete picture.
         </p>
+        <p>
+          A scan that makes no progress for 30 minutes is marked <code>failed</code>, with the
+          reason shown under its badge. It does not hold up the next snapshot, a scheduled one
+          included.
+        </p>
         <div class="aside" data-label="Note">
           <p>
             A full-site scan is not transactional. Permissions changed <em>during</em> the scan
