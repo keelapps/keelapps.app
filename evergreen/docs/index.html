@@ -289,8 +289,10 @@
 
         <h2 id="scanning">Scanning</h2>
         <p>
-          A daily scan finds what changed in each space; a weekly full rebuild reconciles
-          what an incremental scan cannot see (deleted pages, new restrictions). Long scans
+          A daily scan finds what changed in each space and applies the current exempt labels
+          to every page, edited or not; a weekly full rebuild reconciles
+          what an incremental scan cannot see (deleted pages, new restrictions) and looks
+          every owner's name up again. Long scans
           split themselves into resumable chunks, so a very large space is simply a
           longer chain (indexing caps at 100,000 pages per space, and scans at that scale have
           not yet been exercised on a production-size site) — and the dashboard keeps serving the previous scan's numbers until

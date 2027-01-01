@@ -127,6 +127,28 @@
             The diff export shows the warning on screen only.</li>
         </ul>
 
+        <h2 id="large-groups">A group has more than 5,000 members</h2>
+        <p>
+          A snapshot reads up to 5,000 members of a group. For a larger group it keeps the
+          first 5,000 and records that the list was cut, with the group's real size when Jira
+          reports it.
+        </p>
+        <ul>
+          <li>A notice above the results names each such group, for example
+            <em>5,000 of 12,340 members</em>. The group picker and the by-project view show the
+            same count.</li>
+          <li>Looking up a person lists the large groups they may also be in, because the
+            snapshot cannot tell whether they are past the cut.</li>
+          <li>CSV exports carry an <code>INCOMPLETE MEMBER LISTS</code> line at the top.</li>
+          <li>Comparing two snapshots warns that membership changes are incomplete for those
+            groups. Someone shown there as added or removed may only have moved in or out of the
+            part the snapshot holds.</li>
+        </ul>
+        <p>
+          What the group itself can access is still complete. Snapshots taken before
+          January 2027 do not carry the notice.
+        </p>
+
         <h2 id="partial">A project could not be read</h2>
         <p>
           A project whose permission scheme could not be read is recorded as
