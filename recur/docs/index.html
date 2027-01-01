@@ -89,10 +89,12 @@
         <ol class="manual__toc-chapters">
           <li><a href="#getting-started">Getting started</a></li>
           <li><a href="#what-a-template-contains">What a template contains</a></li>
+          <li><a href="#required-fields">Fields your project requires</a></li>
           <li><a href="#variables">Variables</a></li>
           <li><a href="#assignee-rotation">Assignee rotation</a></li>
           <li><a href="#schedules-and-time-zones">Schedules and time zones</a></li>
           <li><a href="#when-issues-appear">When exactly an issue appears</a></li>
+          <li><a href="#create-one-now">Create one now</a></li>
           <li><a href="#last-one-still-open">When the last one is still open</a></li>
           <li><a href="#run-history">Run history</a></li>
           <li><a href="#administration">Administration</a></li>
@@ -141,7 +143,8 @@
           </li>
           <li>
             Save. The template appears in the table with its cadence, its next run and, from then
-            on, the last issue it created.
+            on, the last issue it created. A banner offers <strong>Create the first one now</strong>,
+            so you can see what the template produces without waiting for its first run.
           </li>
         </ol>
         <p>
@@ -161,9 +164,42 @@
               <tr><td><strong>Assignee</strong></td><td><em>Unassigned</em>, <em>fixed person</em>, <em>default</em> (leaves it for the project's own rule), or <em>rotate through a list</em>.</td></tr>
               <tr><td><strong>Priority, labels, components</strong></td><td>Optional.</td></tr>
               <tr><td><strong>Due in N days</strong></td><td>The due date is set to the creation date plus N days, counted in the template's time zone.</td></tr>
+              <tr><td><strong>Fields this project requires</strong></td><td>Shown when the project requires more than the fields above for the issue type you picked. See <a href="#required-fields">below</a>.</td></tr>
             </tbody>
           </table>
         </div>
+
+        <h2 id="required-fields">Fields your project requires</h2>
+        <p>
+          Some projects do not let an issue be created without a custom field, a dropdown
+          <em>Service team</em> for example. When you pick an issue type, the editor asks Jira
+          which fields the project requires for it and lists them under
+          <strong>Fields this project requires</strong>. Every issue from the template gets the
+          values you enter there.
+        </p>
+        <ul>
+          <li>
+            Supported: short text, paragraph, number, date, date and time, single and multiple
+            choice, versions, one or several people, and labels.
+          </li>
+          <li>
+            Text values take <code>{{date}}</code> and <code>{{n}}</code>. A date is entered as a
+            number of days after the issue is created.
+          </li>
+          <li>
+            A template cannot be saved while a required field is empty. That also covers
+            description, priority, labels, components and due date when the project requires them.
+          </li>
+          <li>
+            Cascading selects, team, sprint and parent fields cannot be filled yet. The editor
+            names them in a warning, because issues of that type will fail until the field is
+            optional or has a default value in Jira.
+          </li>
+        </ul>
+        <p>
+          If a project starts requiring a field after the template was saved, the next run fails
+          and its history entry says to open the template and save it again.
+        </p>
 
         <h2 id="variables">Variables</h2>
         <ul>
@@ -228,6 +264,24 @@
           passed. On a site checked at :20, an occurrence due at 09:00 appears at 09:20, and one
           due at 09:45 appears at 10:20 — not at 09:20, before its time.
         </p>
+
+        <h2 id="create-one-now">Create one now</h2>
+        <p>
+          A template saved today for next Monday creates nothing until next Monday. To see what
+          it produces straight away, use <strong>Create the first one now</strong> in the banner
+          after saving, or <strong>Create one now</strong> on the row of any active template.
+          Project administrators see both.
+        </p>
+        <ul>
+          <li>The issue appears in a few seconds and is listed in the run history like any other.</li>
+          <li>The schedule does not move: the next run, and an end after a number of issues, stay as they were.</li>
+          <li><code>{{n}}</code> counts this issue too.</li>
+          <li>
+            For <em>skip</em> and <em>wait</em> below, the "last one" is the last issue the
+            schedule created. An issue made by hand is not checked.
+          </li>
+          <li>Two presses within half a minute create one issue, not two.</li>
+        </ul>
 
         <h2 id="last-one-still-open">When the last one is still open</h2>
         <p>
