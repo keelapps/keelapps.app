@@ -160,6 +160,13 @@
               <p class="change__text">The dashboard kept a page owner's old name after the person was renamed; a full rebuild now looks every name up again. An exempt label added to a page nobody had edited took up to a week to count, and now counts at the next daily scan. Exempt labels on blog posts are honoured when blog posts are tracked.</p>
             </div>
           </li>
+          <li class="change">
+            <p class="change__kind">Fixed</p>
+            <div>
+              <p class="change__apps"><a href="/releases/"><img class="app-icon" src="/assets/apps/releases.svg" alt="" width="20" height="20" />Releases for Bitbucket</a></p>
+              <p class="change__text">A version with four numbers, such as <code>1.2.3.4</code>, was read as a pre-release: every tag in such a repository carried the Pre-release label, none was marked Latest, and a release could list changes that had already shipped. A fourth number is now part of the version and orders it.</p>
+            </div>
+          </li>
         </ol>
 
         <h2 id="december-2026">December 2026</h2>
